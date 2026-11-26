@@ -55,7 +55,7 @@ export default function PublicCertificatesPage() {
       <LandingHeader />
       <main className="mx-auto max-w-5xl px-4 pb-20 pt-28">
         <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#FF4B1A]">
-          PetroCademia
+          PetroAcademy
         </p>
         <h1 className="mt-2 text-3xl font-semibold tracking-tight">Certificate tracker</h1>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-neutral-500 dark:text-muted-foreground">
@@ -157,7 +157,7 @@ export default function PublicCertificatesPage() {
                               ? "Previous platform"
                               : row.source === "ielts"
                                 ? "IELTS prep"
-                                : "PetroCademia"}
+                                : "PetroAcademy"}
                           </Badge>
                         </td>
                         <td className="px-4 py-3 text-sm text-neutral-500">

@@ -15,7 +15,7 @@ export default function VerifyCertificatePage() {
       <LandingHeader />
       <main className="mx-auto max-w-lg px-4 pb-20 pt-28">
         <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#FF4B1A]">
-          PetroCademia
+          PetroAcademy
         </p>
         <h1 className="mt-2 text-3xl font-semibold tracking-tight">Verify a certificate</h1>
         <p className="mt-2 text-sm leading-6 text-neutral-500 dark:text-muted-foreground">

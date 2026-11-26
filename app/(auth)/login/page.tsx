@@ -50,7 +50,7 @@ export default function LoginPage() {
             <div className="flex items-center gap-2.5">
               <SphereXLogo className="h-9 w-auto" priority />
               <p className="text-[15px] font-semibold tracking-[-0.03em] text-neutral-950">
-                Petro<span className="text-[#FF4B1A]">Cademia</span>
+                Petro<span className="text-[#FF4B1A]">Academy</span>
               </p>
             </div>
 
@@ -59,7 +59,7 @@ export default function LoginPage() {
                 Welcome back
               </h1>
               <p className="mt-4 text-[15px] leading-7 text-neutral-500">
-                Sign in to manage courses, organizations, lessons, and learner progress in PetroCademia.
+                Sign in to manage courses, organizations, lessons, and learner progress in PetroAcademy.
               </p>
             </div>
 
@@ -151,7 +151,7 @@ export default function LoginPage() {
             </form>
           </section>
 
-          <AuthMarketingPanel title="Organize learning, track progress, and manage every organization in PetroCademia." />
+          <AuthMarketingPanel title="Organize learning, track progress, and manage every organization in PetroAcademy." />
         </div>
       </div>
     </div>

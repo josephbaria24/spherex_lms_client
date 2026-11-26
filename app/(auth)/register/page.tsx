@@ -62,7 +62,7 @@ export default function RegisterPage() {
             <div className="flex items-center gap-2.5">
               <SphereXLogo className="h-9 w-auto" priority />
               <p className="text-[15px] font-semibold tracking-[-0.03em] text-neutral-950">
-                Petro<span className="text-[#FF4B1A]">Cademia</span>
+                Petro<span className="text-[#FF4B1A]">Academy</span>
               </p>
             </div>
 
@@ -71,7 +71,7 @@ export default function RegisterPage() {
                 Create your account
               </h1>
               <p className="mt-4 text-[15px] leading-7 text-neutral-500">
-                Join PetroCademia to enroll in courses, track progress, and earn certificates. We will
+                Join PetroAcademy to enroll in courses, track progress, and earn certificates. We will
                 email a 6-digit code to confirm your address.
               </p>
             </div>
@@ -201,8 +201,8 @@ export default function RegisterPage() {
           </section>
 
           <AuthMarketingPanel
-            badge="Join PetroCademia"
-            title="Start learning, track progress, and grow with your organization on PetroCademia."
+            badge="Join PetroAcademy"
+            title="Start learning, track progress, and grow with your organization on PetroAcademy."
           />
         </div>
       </div>

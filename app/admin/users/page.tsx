@@ -59,6 +59,15 @@ import { apiDelete, apiGet, apiPatch, apiPost } from "@/lib/api"
 import { toast } from "sonner"
 import { cn } from "@/lib/utils"
 
+interface UserCourse {
+  course_id: string
+  title: string
+  progress_percent: number
+  completed: boolean
+  certificate_id: string | null
+  certificate_status: "held" | "released" | null
+}
+
 interface User {
   id: string
   full_name: string | null
@@ -73,6 +82,7 @@ interface User {
   last_seen_at?: string | null
   is_online?: boolean
   active_course?: { id: string; title: string | null } | null
+  courses?: UserCourse[]
 }
 
 const ROLE_OPTIONS = [
@@ -115,6 +125,8 @@ export default function AdminUsersPage() {
   const [loading, setLoading] = useState(true)
   const [searchTerm, setSearchTerm] = useState("")
   const [roleFilter, setRoleFilter] = useState("all")
+  const [courseFilter, setCourseFilter] = useState("all")
+  const [certBusyId, setCertBusyId] = useState<string | null>(null)
   const [activityUser, setActivityUser] = useState<User | null>(null)
   const [editUser, setEditUser] = useState<User | null>(null)
   const [passwordUser, setPasswordUser] = useState<User | null>(null)
@@ -280,14 +292,46 @@ export default function AdminUsersPage() {
     }
   }
 
+  async function setCertificateHold(certificateId: string, held: boolean) {
+    setCertBusyId(certificateId)
+    try {
+      await apiPost(`/certificates/admin/${certificateId}/${held ? "hold" : "release"}`, {})
+      setUsers((prev) =>
+        prev.map((user) => ({
+          ...user,
+          courses: (user.courses ?? []).map((course) =>
+            course.certificate_id === certificateId
+              ? { ...course, certificate_status: held ? "held" : "released" }
+              : course,
+          ),
+        })),
+      )
+      toast.success(held ? "Certificate put on hold" : "Certificate released")
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Could not update the certificate")
+    } finally {
+      setCertBusyId(null)
+    }
+  }
+
   const filteredUsers = users.filter((user) => {
     const q = searchTerm.toLowerCase()
     const matchesSearch =
       !q ||
       user.email.toLowerCase().includes(q) ||
-      (user.full_name ?? user.name ?? "").toLowerCase().includes(q)
+      (user.full_name ?? user.name ?? "").toLowerCase().includes(q) ||
+      (user.courses ?? []).some((course) => course.title.toLowerCase().includes(q))
     const matchesRole = roleFilter === "all" || user.role === roleFilter
-    return matchesSearch && matchesRole
+    const courses = user.courses ?? []
+    const matchesCourse =
+      courseFilter === "all" ||
+      (courseFilter === "enrolled" && courses.length > 0) ||
+      (courseFilter === "in_progress" && courses.some((course) => !course.completed)) ||
+      (courseFilter === "completed" && courses.some((course) => course.completed)) ||
+      (courseFilter === "released" &&
+        courses.some((course) => course.certificate_status === "released")) ||
+      (courseFilter === "held" && courses.some((course) => course.certificate_status === "held"))
+    return matchesSearch && matchesRole && matchesCourse
   })
 
   return (
@@ -339,6 +383,19 @@ export default function AdminUsersPage() {
                 <SelectItem value="user">Users</SelectItem>
               </SelectContent>
             </Select>
+            <Select value={courseFilter} onValueChange={setCourseFilter}>
+              <SelectTrigger className="h-9 w-full sm:w-[190px]">
+                <SelectValue placeholder="All courses" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">All courses</SelectItem>
+                <SelectItem value="enrolled">Has a course</SelectItem>
+                <SelectItem value="in_progress">In progress</SelectItem>
+                <SelectItem value="completed">Completed</SelectItem>
+                <SelectItem value="released">Certificate released</SelectItem>
+                <SelectItem value="held">Certificate on hold</SelectItem>
+              </SelectContent>
+            </Select>
           </div>
 
           {loading ? (
@@ -355,7 +412,7 @@ export default function AdminUsersPage() {
                   <div
                     key={user.id}
                     className={cn(
-                      "flex items-center gap-3 px-3 py-2.5",
+                      "flex items-start gap-3 px-3 py-2.5",
                       index > 0 && "border-t border-border/70",
                       online && "bg-emerald-50/40 dark:bg-emerald-950/15",
                     )}
@@ -413,6 +470,60 @@ export default function AdminUsersPage() {
                           {user.enrollment_count === 1 ? "" : "s"}
                         </span>
                       </div>
+                      {(user.courses ?? []).length > 0 ? (
+                        <div className="mt-1.5 flex flex-wrap gap-1.5">
+                          {(user.courses ?? []).map((course) => (
+                            <span
+                              key={course.course_id}
+                              className="inline-flex max-w-full flex-wrap items-center gap-1 rounded-md border border-border bg-background px-1.5 py-1 text-[11px]"
+                            >
+                              <span className="max-w-[180px] truncate font-medium text-foreground">
+                                {course.title}
+                              </span>
+                              <Badge
+                                variant="secondary"
+                                className={cn(
+                                  "h-4 px-1 text-[10px]",
+                                  course.completed
+                                    ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200"
+                                    : "text-muted-foreground",
+                                )}
+                              >
+                                {course.completed
+                                  ? "Completed"
+                                  : `In progress ${course.progress_percent}%`}
+                              </Badge>
+                              {course.certificate_status === "released" ? (
+                                <Badge className="h-4 bg-[#FF4B1A] px-1 text-[10px] text-white hover:bg-[#FF4B1A]">
+                                  Certificate released
+                                </Badge>
+                              ) : course.certificate_status === "held" ? (
+                                <Badge
+                                  variant="outline"
+                                  className="h-4 border-amber-400 px-1 text-[10px] text-amber-700 dark:text-amber-300"
+                                >
+                                  Certificate on hold
+                                </Badge>
+                              ) : null}
+                              {course.certificate_id ? (
+                                <button
+                                  type="button"
+                                  className="text-[10px] font-semibold text-[#FF4B1A] hover:underline disabled:opacity-50"
+                                  disabled={certBusyId === course.certificate_id}
+                                  onClick={() =>
+                                    void setCertificateHold(
+                                      course.certificate_id!,
+                                      course.certificate_status !== "held",
+                                    )
+                                  }
+                                >
+                                  {course.certificate_status === "held" ? "Release" : "Hold"}
+                                </button>
+                              ) : null}
+                            </span>
+                          ))}
+                        </div>
+                      ) : null}
                     </div>
                     <div className="flex shrink-0 items-center gap-1">
                       <Button

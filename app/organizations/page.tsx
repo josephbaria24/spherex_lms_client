@@ -67,7 +67,7 @@ export default function OrganizationsPage() {
                 Partner Organizations
               </span>
               <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl dark:text-white">
-                Organizations on PetroCademia
+                Organizations on PetroAcademy
               </h1>
               <p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-300">
                 Course catalogs are managed per organization. Browse partner programs, view
@@ -117,7 +117,7 @@ export default function OrganizationsPage() {
           <div className="rounded-3xl border border-slate-100 bg-slate-50/80 p-8 sm:p-10 dark:border-border dark:bg-card">
             <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white">Bring your organization onboard</h2>
             <p className="mt-3 text-slate-600 dark:text-slate-300">
-              Host your own course catalog on PetroCademia - self-paced, blended, exam prep, or language programs.
+              Host your own course catalog on PetroAcademy - self-paced, blended, exam prep, or language programs.
             </p>
             <Link href="/register" className="mt-6 inline-flex items-center gap-2">
               <Button className="rounded-full bg-teal-600 px-8 text-white hover:bg-teal-700 dark:bg-teal-500 dark:hover:bg-teal-400">

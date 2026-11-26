@@ -221,7 +221,7 @@ export default function OrgAdminDashboardPage() {
                         </div>
                         {atCapacity ? (
                           <p className="text-xs text-amber-700 dark:text-amber-400">
-                            Limit reached — contact PetroCademia support to increase capacity.
+                            Limit reached — contact PetroAcademy support to increase capacity.
                           </p>
                         ) : null}
                       </div>

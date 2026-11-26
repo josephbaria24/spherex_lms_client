@@ -135,7 +135,7 @@ export function LandingHeader() {
           plainHome ? "h-[4.5rem] max-w-6xl" : "h-16 max-w-7xl",
         )}
       >
-        <Link href="/" className="flex items-center gap-2.5" aria-label="PetroCademia">
+        <Link href="/" className="flex items-center gap-2.5" aria-label="PetroAcademy">
           <SphereXLogo className={plainHome ? "h-9 w-auto" : "h-8 w-auto"} priority ink={plainHome} />
           <span
             className={cn(
@@ -143,7 +143,7 @@ export function LandingHeader() {
               plainHome ? "text-[15px]" : "text-lg",
             )}
           >
-            Petro<span className="text-[#FF4B1A]">Cademia</span>
+            Petro<span className="text-[#FF4B1A]">Academy</span>
           </span>
         </Link>
 

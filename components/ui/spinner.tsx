@@ -10,7 +10,7 @@ type SpinnerProps = {
   color?: string
 }
 
-/** Brand loading spinner — HashLoader in PetroCademia orange. */
+/** Brand loading spinner — HashLoader in PetroAcademy orange. */
 export function Spinner({ className, size = 40, color = "#FF4B1A" }: SpinnerProps) {
   return (
     <span

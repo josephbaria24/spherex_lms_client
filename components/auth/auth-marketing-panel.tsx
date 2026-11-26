@@ -19,7 +19,7 @@ export function AuthMarketingPanel({
       <div className="relative flex h-full flex-col justify-between rounded-[1.75rem] border border-neutral-200/80 bg-white px-7 py-9 shadow-[0_24px_60px_-40px_rgba(15,23,42,0.35)]">
         <div className="flex items-center justify-between gap-3">
           <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-400">
-            PetroCademia
+            PetroAcademy
           </p>
           <div className="inline-flex items-center gap-2 rounded-full bg-[#FFE8E0] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#FF4B1A]">
             <ShieldCheck className="h-3.5 w-3.5" />

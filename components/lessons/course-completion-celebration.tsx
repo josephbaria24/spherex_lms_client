@@ -168,7 +168,14 @@ export function CourseCompletionCelebration({
               <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/55">
                 Certificate
               </p>
-              {summary.certificate?.has_template ? (
+              {summary.certificate?.status === "held" ? (
+                <>
+                  <p className="mt-1 text-sm font-semibold">On hold</p>
+                  <p className="text-xs text-white/65">
+                    Your certificate is saved. You can download it after an admin releases it.
+                  </p>
+                </>
+              ) : summary.certificate?.has_template ? (
                 <>
                   <p className="mt-1 text-sm font-semibold">Ready to download</p>
                   <p className="text-xs text-white/65">
@@ -188,7 +195,7 @@ export function CourseCompletionCelebration({
               )}
             </div>
             <div className="flex flex-wrap gap-2">
-              {summary.certificate?.has_template ? (
+              {summary.certificate?.has_template && summary.certificate.status !== "held" ? (
                 <Button
                   type="button"
                   className="rounded-full bg-[#FF4B1A] text-white hover:bg-[#e84314]"

@@ -1,9 +1,9 @@
 // Application constants
 
-export const APP_NAME = "PetroCademia"
-export const APP_DESCRIPTION = "PetroCademia — professional training and e-learning platform"
+export const APP_NAME = "PetroAcademy"
+export const APP_DESCRIPTION = "PetroAcademy — professional training and e-learning platform"
 
-/** Primary PetroCademia mark — icon only, no wordmark */
+/** Primary PetroAcademy mark — icon only, no wordmark */
 export const APP_LOGO = "/PetroCademia%20logo%20only.png"
 /** @deprecated Prefer APP_LOGO — kept for older imports */
 export const SPHEREX_LOGO_LIGHT = APP_LOGO

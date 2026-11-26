@@ -8,6 +8,7 @@ export type LearnAchievementCertificate = {
   has_template?: boolean
   certificate_url: string | null
   serial_number: string | null
+  status?: "held" | "released"
   pdf_url: string
   issued_at: string
 }

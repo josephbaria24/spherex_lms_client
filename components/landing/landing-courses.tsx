@@ -117,7 +117,7 @@ export function LandingCourses() {
   const organizationNames = Array.from(
     new Set(courses.map((course) => course.organizationName).filter((name): name is string => Boolean(name))),
   )
-  const catalogOwner = organizationNames.length === 1 ? organizationNames[0] : "PetroCademia"
+  const catalogOwner = organizationNames.length === 1 ? organizationNames[0] : "PetroAcademy"
 
   const openCourse = (course: LandingCourse) => {
     if (course.isEnrolled) {
@@ -142,7 +142,7 @@ export function LandingCourses() {
               Explore {catalogOwner} courses
             </h2>
             <p className="mt-2 max-w-lg text-[15px] leading-7 text-slate-500 dark:text-slate-400">
-              Live catalog from PetroCademia - the same courses you can enroll in after you sign in.
+              Live catalog from PetroAcademy - the same courses you can enroll in after you sign in.
             </p>
           </div>
           <div className="flex w-full min-w-0 flex-col gap-3 sm:flex-row sm:items-center lg:w-auto lg:max-w-md lg:shrink-0">
@@ -227,7 +227,7 @@ export function LandingCourses() {
                         {orgInitial}
                       </span>
                       <span className="text-sm text-slate-500 dark:text-slate-400">
-                        {course.organizationName ?? "PetroCademia"}
+                        {course.organizationName ?? "PetroAcademy"}
                       </span>
                     </div>
                     <div className="mt-4 flex items-center justify-between">

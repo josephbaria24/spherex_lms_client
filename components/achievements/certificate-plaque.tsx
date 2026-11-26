@@ -34,13 +34,13 @@ function PlaqueFace({
               <img src={assetUrl(details.coverUrl)} alt="" className="h-full w-full object-cover" />
             ) : (
               <div className="flex h-full w-full items-center justify-center text-[10px] font-semibold uppercase tracking-wide text-[#d4af37]">
-                PetroCademia
+                PetroAcademy
               </div>
             )}
           </div>
           <div className="min-w-0 flex-1">
             <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#b8860b]">
-              PetroCademia
+              PetroAcademy
             </p>
             <p className="mt-1 font-serif text-sm font-semibold leading-tight text-[#0b1f44] sm:text-base">
               Completion Badge
@@ -87,7 +87,7 @@ export function CertificatePlaque({
         </div>
       </div>
       <p className="mt-2 text-center text-[11px] leading-relaxed text-muted-foreground">
-        This is a PetroCademia completion badge for display in the app. It is not your official
+        This is a PetroAcademy completion badge for display in the app. It is not your official
         course certificate. Download the PDF certificate when a design is available for this course.
       </p>
     </div>
@@ -175,7 +175,7 @@ export async function downloadPlaquePng(details: PlaqueDetails) {
 
   ctx.fillStyle = "#b8860b"
   ctx.font = "600 64px Helvetica, Arial, sans-serif"
-  ctx.fillText("PetroCademia", 1080, 420)
+  ctx.fillText("PetroAcademy", 1080, 420)
 
   ctx.fillStyle = "#0b1f44"
   ctx.font = "600 92px Georgia, serif"

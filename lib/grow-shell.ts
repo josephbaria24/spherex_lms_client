@@ -1,5 +1,5 @@
 /**
- * Grow Shell — PetroCademia student UI design system
+ * Grow Shell — PetroAcademy student UI design system
  *
  * Warm cream canvas, bento cards, coral serif accents, pill controls.
  * Invoke in chat: "Use Grow Shell" or "Apply Grow Shell design"

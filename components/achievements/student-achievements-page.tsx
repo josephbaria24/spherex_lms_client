@@ -484,7 +484,11 @@ export function StudentAchievementsPage({ data }: StudentAchievementsPageProps) 
                       ) : null}
                     </div>
                     <div className="p-4">
-                      {cert.has_template === false ? (
+                      {cert.status === "held" ? (
+                        <p className="text-sm leading-6 text-[#6b5c4f] dark:text-muted-foreground">
+                          This certificate is on hold until an admin releases it.
+                        </p>
+                      ) : cert.has_template === false ? (
                         <p className="text-sm leading-6 text-[#6b5c4f] dark:text-muted-foreground">
                           This course does not have a certificate design yet. Your completion is
                           saved. Contact support and we will send your certificate once the design

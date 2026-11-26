@@ -132,7 +132,7 @@ export function StudentOnboardingDialog({
                   ? "You’re all set up — next, find a course to start learning."
                   : courseTitle
                     ? `${courseTitle} is ready for you. A few tips before you start.`
-                    : "A quick tour to help you get the most out of PetroCademia.")}
+                    : "A quick tour to help you get the most out of PetroAcademy.")}
               {step === "code-ask" &&
                 "Some organizations unlock free courses with a student code."}
               {step === "code-input" &&

@@ -16,7 +16,7 @@ type SphereXLogoProps = {
   ink?: boolean
 }
 
-/** PetroCademia icon mark (no word) used across landing, auth, and app shells. */
+/** PetroAcademy icon mark (no word) used across landing, auth, and app shells. */
 export function SphereXLogo({
   className = "h-9 w-auto",
   imageClassName,

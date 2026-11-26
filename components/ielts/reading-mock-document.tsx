@@ -51,7 +51,7 @@ function isPassageTitleLine(line: string) {
   // All-caps article titles (DIABETES, THE BIG CATS, …)
   if (line === line.toUpperCase() && /[A-Z]/.test(line) && line.length <= 80) return true
   // Known Title Case passage names from Academic mocks
-  return /^(Contaminating the Arctic|The Story of Coffee|Diabetes|Cleaning up The Thames|Deer Farming In Australia)\b/i.test(
+  return /^(Contaminating the Arctic|The Story of Coffee|Diabetes|Cleaning up The Thames|Deer Farming In Australia|The Rise of Antibiotic-Resistant Infections|Hydroelectric Power|Problems with Water|The History of Papermaking|Wildfires)\b/i.test(
     line,
   )
 }
@@ -254,14 +254,23 @@ export function groupReadingQuestions(
         )
         continue
       }
-      if (/^list of headings:/i.test(line) || /^people:/i.test(line)) {
+      if (/^list of headings:/i.test(line) || /^people:/i.test(line) || /^dates:/i.test(line)) {
         continue
       }
-      if (/^(example)\b/i.test(line) && /answer/i.test(line)) {
-        const bits = line.split(/answer[:\s]+/i)
-        example = {
-          prompt: bits[0]?.replace(/^example[:\s]*/i, "").trim() || "Example",
-          answer: bits[1]?.trim() || "",
+      // Example: Paragraph A → iv  |  Example … Answer: iv
+      if (/^example\b/i.test(line)) {
+        if (/→|->|⇒/.test(line)) {
+          const [left, right] = line.split(/\s*(?:→|->|⇒)\s*/)
+          example = {
+            prompt: left.replace(/^example[:\s]*/i, "").trim() || "Example",
+            answer: (right || "").trim(),
+          }
+        } else {
+          const bits = line.split(/answer[:\s]+/i)
+          example = {
+            prompt: bits[0]?.replace(/^example[:\s]*/i, "").trim() || "Example",
+            answer: bits[1]?.trim() || "",
+          }
         }
         continue
       }
@@ -269,9 +278,15 @@ export function groupReadingQuestions(
         /^([A-D]|[ivxlcdm]+)\.\s+/i.test(line) ||
         /^([A-D])\s*=\s*/i.test(line) ||
         /^([A-Z]{1,3})\s*[—–-]\s+\S/.test(line) ||
+        /^([A-Z]{2,3})\s+[A-Z][a-z]/.test(line) ||
         /^([ivxlcdm]+)\.\s+/i.test(line)
       ) {
-        listItems.push(line.replace(/\s*=\s*/g, ". ").replace(/\s*[—–-]\s*/g, "  "))
+        // Normalize "A = text" and spaced dashes only — never strip hyphens inside paths.
+        listItems.push(
+          line
+            .replace(/\s*=\s*/g, ". ")
+            .replace(/\s+[—–-]\s+/g, "  "),
+        )
         continue
       }
       // Compact "A = x · B = y" option rows
@@ -336,6 +351,9 @@ export function passageRangeForGroup(
   title: string,
   firstQuestionNumber?: number,
 ): 1 | 2 | 3 | null {
+  const tagged = title.match(/passage\s*([123])/i)
+  if (tagged) return Number(tagged[1]) as 1 | 2 | 3
+
   const n =
     firstQuestionNumber ??
     (() => {
@@ -343,8 +361,9 @@ export function passageRangeForGroup(
       return m ? Number(m[1]) : NaN
     })()
   if (!Number.isFinite(n) || n < 1) return null
-  // Academic mocks: Passage 1 ends ~13–14, Passage 2 ends at 27, Passage 3 is 28–40.
-  if (n <= 14) return 1
+  // Fallback: most Academic mocks end Passage 1 at 13, Passage 2 at 27.
+  // Prefer an explicit "(Passage N)" tag in the group title when Q14 is ambiguous.
+  if (n <= 13) return 1
   if (n <= 27) return 2
   return 3
 }
@@ -357,18 +376,23 @@ export function ReadingExamTitle({ title }: { title: string }) {
   )
 }
 
-export function ReadingPassageView({ block }: { block: ReadingPassageBlock }) {
+export function ReadingPassageBanner({ block }: { block: ReadingPassageBlock }) {
+  return (
+    <div>
+      <h2 className="text-xl font-bold uppercase tracking-tight text-[#1e1b4b] sm:text-2xl">
+        {block.heading}
+      </h2>
+      {block.instruction ? (
+        <p className="mt-2 text-sm italic leading-6 text-slate-500">{block.instruction}</p>
+      ) : null}
+    </div>
+  )
+}
+
+export function ReadingPassageBody({ block }: { block: ReadingPassageBlock }) {
   if (!block.paragraphs.length && !block.title) return null
   return (
     <section className="space-y-5">
-      <div>
-        <h2 className="text-xl font-bold uppercase tracking-tight text-[#1e1b4b] sm:text-2xl">
-          {block.heading}
-        </h2>
-        {block.instruction ? (
-          <p className="mt-2 text-sm italic leading-6 text-slate-500">{block.instruction}</p>
-        ) : null}
-      </div>
       {block.title ? (
         <h3 className="text-center text-lg font-bold uppercase tracking-wide text-[#1e1b4b] sm:text-xl">
           {block.title}
@@ -391,6 +415,16 @@ export function ReadingPassageView({ block }: { block: ReadingPassageBlock }) {
       {block.source ? (
         <p className="text-sm text-slate-400">{block.source}</p>
       ) : null}
+    </section>
+  )
+}
+
+export function ReadingPassageView({ block }: { block: ReadingPassageBlock }) {
+  if (!block.paragraphs.length && !block.title) return null
+  return (
+    <section className="space-y-5">
+      <ReadingPassageBanner block={block} />
+      <ReadingPassageBody block={block} />
     </section>
   )
 }
@@ -441,6 +475,17 @@ export function ReadingQuestionGroupView({
                 </p>
               )
             }
+            if (/^(\/ielts-academic\/|\.\/|https?:\/\/).+\.(png|jpe?g|webp|gif)/i.test(line)) {
+              return (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  key={i}
+                  src={line.trim()}
+                  alt="Diagram"
+                  className="mx-auto my-2 max-h-64 w-full max-w-md object-contain"
+                />
+              )
+            }
             return (
               <p key={i}>
                 <ReadingRichText text={line} />
@@ -450,30 +495,91 @@ export function ReadingQuestionGroupView({
         </div>
       </div>
 
-      {group.listItems.length > 0 ? (
-        <div className="overflow-hidden rounded-lg border border-slate-300 bg-white">
-          <div className="border-b border-slate-200 bg-slate-50 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500">
-            Options
-          </div>
-          <div className="divide-y divide-slate-100 px-1 py-1">
-            {group.listItems.map((item, i) => {
-              const m = item.match(/^([A-D]|[ivxlcdm]+|[A-Z]{1,3})[.\s]+(.+)$/i)
-              return (
-                <div
-                  key={i}
-                  className="grid grid-cols-[3rem_1fr] items-start gap-3 px-3 py-2.5 text-sm leading-6 text-slate-700"
-                >
-                  <span className="font-bold text-[#1e1b4b]">{m?.[1] ?? ""}</span>
-                  <span className="italic text-slate-600">{m?.[2] ?? item}</span>
-                </div>
-              )
-            })}
-          </div>
+      {group.example ? (
+        <div className="grid max-w-md grid-cols-2 gap-x-8 border border-slate-800 px-5 py-3 text-sm">
+          <p className="italic text-slate-700">Example</p>
+          <p className="italic text-slate-700">Answer</p>
+          <p className="text-slate-800">{group.example.prompt}</p>
+          <p className="font-semibold text-slate-900">{group.example.answer}</p>
         </div>
       ) : null}
 
+      {group.listItems.length > 0 ? (
+        (() => {
+          const imageItems = group.listItems.filter((item) =>
+            /\.(png|jpe?g|webp|gif)(\?|$)/i.test(item) || /\/ielts-academic\//i.test(item),
+          )
+          if (imageItems.length > 0) {
+            const firstQ = group.questions[0]
+            return (
+              <div className="space-y-4">
+                {group.listItems.map((item, i) => {
+                  const m = item.match(/^([A-D])[.\s]+(.+)$/i)
+                  const letter = (m?.[1] ?? "").toUpperCase()
+                  const src = (m?.[2] ?? item).trim()
+                  const selected = firstQ && answers[firstQ.id]?.trim().toUpperCase() === letter
+                  return (
+                    <button
+                      key={i}
+                      type="button"
+                      onClick={() => {
+                        if (!firstQ || group.questions.length !== 1) return
+                        onAnswer(firstQ.id, letter)
+                        onFocus(firstQ.index)
+                      }}
+                      className={cn(
+                        "flex w-full items-start gap-3 rounded-md border bg-white p-3 text-left transition-colors",
+                        selected
+                          ? "border-sky-500 ring-1 ring-sky-400"
+                          : "border-slate-300 hover:border-slate-400",
+                      )}
+                    >
+                      <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-slate-400 text-[10px] font-bold text-slate-600">
+                        {selected ? "●" : ""}
+                      </span>
+                      <span className="mr-1 font-bold text-[#1e1b4b]">{letter}</span>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={src}
+                        alt={`Option ${letter}`}
+                        className="max-h-56 w-full max-w-xl object-contain"
+                      />
+                    </button>
+                  )
+                })}
+              </div>
+            )
+          }
+
+          const isPeople = group.listItems.every((item) =>
+            /^[A-Z]{2,3}\s+[A-Z]/.test(item),
+          )
+          return (
+            <div className="border border-slate-800 bg-white px-5 py-4">
+              <div className={cn("space-y-2", isPeople ? "max-w-sm" : "")}>
+                {group.listItems.map((item, i) => {
+                  const m = item.match(/^([A-D]|[ivxlcdm]+|[A-Z]{1,3})[.\s]+(.+)$/i)
+                  return (
+                    <div
+                      key={i}
+                      className={cn(
+                        "grid items-start gap-3 text-[15px] leading-7 text-slate-700",
+                        isPeople ? "grid-cols-[3rem_1fr]" : "grid-cols-[2.5rem_1fr]",
+                      )}
+                    >
+                      <span className="font-bold text-slate-900">{m?.[1] ?? ""}</span>
+                      <span className="text-slate-700">{m?.[2] ?? item}</span>
+                    </div>
+                  )
+                })}
+              </div>
+            </div>
+          )
+        })()
+      ) : null}
+
       {group.wordBank.length > 0 ? (
-        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-md border border-slate-300 bg-slate-300 sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-px overflow-hidden border border-slate-800 bg-slate-800 sm:grid-cols-4">
           {group.wordBank.map((word) => (
             <div
               key={word}
@@ -482,15 +588,6 @@ export function ReadingQuestionGroupView({
               {word}
             </div>
           ))}
-        </div>
-      ) : null}
-
-      {group.example ? (
-        <div className="grid grid-cols-[1fr_auto] gap-x-6 border border-slate-300 px-4 py-3 text-sm">
-          <p className="italic font-semibold text-slate-700">Example</p>
-          <p className="italic font-semibold text-slate-700">Answer</p>
-          <p className="text-slate-600">{group.example.prompt}</p>
-          <p className="font-semibold text-slate-800">{group.example.answer}</p>
         </div>
       ) : null}
 

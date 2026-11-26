@@ -174,7 +174,7 @@ export default function IeltsHubPage() {
               Practice by test
             </h1>
             <p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-300">
-              Choose Academic, General Training, or UKVI Life Skills. These are PetroCademia practice
+              Choose Academic, General Training, or UKVI Life Skills. These are PetroAcademy practice
               sets, not official sample papers.
             </p>
             {track === "academic" && !loading && !error ? (

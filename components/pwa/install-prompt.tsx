@@ -143,7 +143,7 @@ export function PwaInstallPrompt() {
     >
       <div className="flex items-center gap-2 px-3 py-2">
         <p className="min-w-0 flex-1 text-sm leading-tight">
-          Install PetroCademia on this phone
+          Install PetroAcademy on this phone
         </p>
         <button
           type="button"

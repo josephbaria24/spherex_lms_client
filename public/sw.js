@@ -1,4 +1,4 @@
-/* PetroCademia installability worker. Pass-through only — does not cache app data. */
+/* PetroAcademy installability worker. Pass-through only — does not cache app data. */
 self.addEventListener("install", (event) => {
   event.waitUntil(self.skipWaiting())
 })

@@ -118,7 +118,7 @@ export function JoinOrgSection({ variant = "default" }: JoinOrgSectionProps) {
 const JOIN_BANNER_HIDE_MS = 24 * 60 * 60 * 1000
 
 function joinBannerStorageKey(userId: string | undefined) {
-  return `petrocademia.student-join-banner.dismissed-at.${userId ?? "anonymous"}`
+  return `petroacademy.student-join-banner.dismissed-at.${userId ?? "anonymous"}`
 }
 
 function joinBannerIsHidden(userId: string | undefined) {

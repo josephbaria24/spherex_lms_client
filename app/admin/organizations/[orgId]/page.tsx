@@ -666,7 +666,7 @@ export default function AdminOrganizationSetupPage({
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Add member</DialogTitle>
-            <DialogDescription>User must already have a PetroCademia account.</DialogDescription>
+            <DialogDescription>User must already have a PetroAcademy account.</DialogDescription>
           </DialogHeader>
           <form onSubmit={handleAddMember} className="space-y-4">
             <div className="space-y-2">

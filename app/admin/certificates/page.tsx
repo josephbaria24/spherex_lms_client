@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react"
 import Link from "next/link"
-import { apiGet, apiPost, apiPut } from "@/lib/api"
+import { apiGet, apiPatch, apiPost, apiPut } from "@/lib/api"
+import { Switch } from "@/components/ui/switch"
 import { GrowMainLayout } from "@/components/layouts/grow-main-layout"
 import { GrowHeader } from "@/components/grow-shell"
 import { Card } from "@/components/ui/card"
@@ -44,6 +45,16 @@ type Totals = {
   registry_total: number
 }
 
+type QueueRow = {
+  id: string
+  serial_number: string | null
+  issued_at: string
+  status: "held" | "released"
+  learner_name: string | null
+  learner_email: string
+  course_title: string | null
+}
+
 type RegistryRow = {
   id?: string
   serial_number: string
@@ -72,6 +83,11 @@ export default function AdminCertificatesPage() {
   const [editingEntry, setEditingEntry] = useState<RegistryRow | null>(null)
   const [entrySerial, setEntrySerial] = useState("")
   const [savingEntrySerial, setSavingEntrySerial] = useState(false)
+  const [holdFirst, setHoldFirst] = useState(false)
+  const [modeReady, setModeReady] = useState(false)
+  const [modeSaving, setModeSaving] = useState(false)
+  const [queue, setQueue] = useState<QueueRow[]>([])
+  const [certBusyId, setCertBusyId] = useState<string | null>(null)
 
   const loadOverview = useCallback(async () => {
     const data = await apiGet<{ courses: CourseCertRow[]; totals: Totals }>(
@@ -91,18 +107,63 @@ export default function AdminCertificatesPage() {
     setRegistry(data.certificates ?? [])
   }, [])
 
+  const loadRelease = useCallback(async () => {
+    const [mode, held] = await Promise.all([
+      apiGet<{ hold_first: boolean }>("/certificates/admin/release-mode"),
+      apiGet<{ certificates: QueueRow[] }>("/certificates/admin/queue"),
+    ])
+    setHoldFirst(mode.hold_first === true)
+    setQueue(held.certificates ?? [])
+    setModeReady(true)
+  }, [])
+
   const refresh = useCallback(async () => {
     setLoading(true)
     try {
       // Overview first so registry tables are created before the registry list loads.
       await loadOverview()
-      await loadRegistry(search)
+      await Promise.all([loadRegistry(search), loadRelease()])
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Could not load certificates")
     } finally {
       setLoading(false)
     }
-  }, [loadOverview, loadRegistry, search])
+  }, [loadOverview, loadRegistry, loadRelease, search])
+
+  async function onReleaseMode(autoRelease: boolean) {
+    const previous = holdFirst
+    setHoldFirst(!autoRelease)
+    setModeSaving(true)
+    try {
+      const data = await apiPatch<{ hold_first: boolean }>("/certificates/admin/release-mode", {
+        hold_first: !autoRelease,
+      })
+      setHoldFirst(data.hold_first === true)
+      toast.success(
+        data.hold_first
+          ? "New certificates will be held until you release them"
+          : "New certificates will be released automatically",
+      )
+    } catch (err) {
+      setHoldFirst(previous)
+      toast.error(err instanceof Error ? err.message : "Could not update certificate release")
+    } finally {
+      setModeSaving(false)
+    }
+  }
+
+  async function setHeld(id: string, held: boolean) {
+    setCertBusyId(id)
+    try {
+      await apiPost(`/certificates/admin/${id}/${held ? "hold" : "release"}`, {})
+      toast.success(held ? "Certificate put on hold" : "Certificate released")
+      await refresh()
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Could not update the certificate")
+    } finally {
+      setCertBusyId(null)
+    }
+  }
 
   useEffect(() => {
     void refresh()
@@ -229,6 +290,71 @@ export default function AdminCertificatesPage() {
             hint={`Legacy ${totals?.issued_legacy ?? 0} · IELTS ${totals?.issued_ielts ?? 0}`}
           />
         </div>
+
+        <Card className="p-4">
+          <div className="flex items-start justify-between gap-4">
+            <div className="min-w-0">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                Certificate release
+              </p>
+              <p className="mt-1 text-sm font-semibold">
+                {holdFirst ? "Hold first" : "Auto-release"}
+              </p>
+              <p className="mt-1 max-w-xl text-sm text-muted-foreground">
+                {holdFirst
+                  ? "New certificates stay on hold. Learners cannot download them until you release each one."
+                  : "A certificate is released as soon as the learner finishes the course."}
+              </p>
+            </div>
+            <label className="flex shrink-0 flex-col items-end gap-1.5">
+              <Switch
+                checked={!holdFirst}
+                disabled={!modeReady || modeSaving}
+                onCheckedChange={(checked) => void onReleaseMode(checked)}
+                aria-label="Auto-release certificates"
+              />
+              <span className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+                {holdFirst ? "Hold first" : "Auto-release"}
+              </span>
+            </label>
+          </div>
+        </Card>
+
+        {queue.some((row) => row.status === "held") ? (
+          <Card>
+            <div className="border-b border-border px-4 py-3">
+              <p className="text-sm font-semibold">On hold</p>
+              <p className="text-xs text-muted-foreground">
+                These certificates are hidden from the learner until you release them.
+              </p>
+            </div>
+            <div className="divide-y divide-border">
+              {queue
+                .filter((row) => row.status === "held")
+                .map((row) => (
+                  <div key={row.id} className="flex flex-wrap items-center gap-3 px-4 py-3">
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-sm font-medium">{row.learner_name}</p>
+                      <p className="truncate text-xs text-muted-foreground">
+                        {row.course_title ?? "Course"} · {row.serial_number ?? "No serial"}
+                      </p>
+                    </div>
+                    <Badge variant="outline" className="border-amber-400 text-amber-700">
+                      On hold
+                    </Badge>
+                    <Button
+                      type="button"
+                      size="sm"
+                      disabled={certBusyId === row.id}
+                      onClick={() => void setHeld(row.id, false)}
+                    >
+                      Release
+                    </Button>
+                  </div>
+                ))}
+            </div>
+          </Card>
+        ) : null}
 
         <div className="flex flex-wrap gap-2">
           <Button
@@ -449,17 +575,30 @@ export default function AdminCertificatesPage() {
                           {new Date(row.issued_at).toLocaleString()}
                         </td>
                         <td className="p-4 text-right">
-                          <Button
-                            type="button"
-                            size="sm"
-                            variant="outline"
-                            className="gap-1.5"
-                            onClick={() => openEntrySerialEditor(row)}
-                            disabled={!row.id}
-                          >
-                            <Pencil className="size-3.5" />
-                            Edit serial
-                          </Button>
+                          <div className="flex justify-end gap-2">
+                            {row.source === "lms" && row.lms_certificate_id ? (
+                              <Button
+                                type="button"
+                                size="sm"
+                                variant="outline"
+                                disabled={certBusyId === row.lms_certificate_id}
+                                onClick={() => void setHeld(row.lms_certificate_id!, true)}
+                              >
+                                Hold
+                              </Button>
+                            ) : null}
+                            <Button
+                              type="button"
+                              size="sm"
+                              variant="outline"
+                              className="gap-1.5"
+                              onClick={() => openEntrySerialEditor(row)}
+                              disabled={!row.id}
+                            >
+                              <Pencil className="size-3.5" />
+                              Edit serial
+                            </Button>
+                          </div>
                         </td>
                       </tr>
                     ))

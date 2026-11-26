@@ -270,7 +270,7 @@ export default function OrgSettingsPage() {
                       <div className="rounded-xl border border-border bg-muted/30 px-4 py-3 text-sm">
                         <p className="font-medium">Member limit</p>
                         <p className="mt-1 text-muted-foreground">
-                          Your organization can have up to {maxMembers} members. Contact PetroCademia support to
+                          Your organization can have up to {maxMembers} members. Contact PetroAcademy support to
                           request an increase.
                         </p>
                       </div>

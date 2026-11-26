@@ -25,6 +25,7 @@ export type CourseCompletionSummary = {
     serial_number: string | null
     issued_at: string
     has_template: boolean
+    status?: "held" | "released"
     pdf_url: string
   } | null
 }

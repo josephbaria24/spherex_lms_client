@@ -301,7 +301,7 @@ export default function TutorLandingPage() {
       <section id="categories" className="py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
-            <Eyebrow>What PetroCademia offers</Eyebrow>
+            <Eyebrow>What PetroAcademy offers</Eyebrow>
             <DisplayHeading className="mt-5 text-[clamp(2rem,4vw,3rem)] leading-[1.12]">
               Learning formats for every path
             </DisplayHeading>
@@ -379,7 +379,7 @@ export default function TutorLandingPage() {
               Skills that compound into a better future
             </DisplayHeading>
             <p className="mt-5 text-base leading-8 text-slate-500 sm:text-lg sm:leading-8 dark:text-slate-400">
-              From safety certifications to leadership programs, PetroCademia gives your team structured
+              From safety certifications to leadership programs, PetroAcademy gives your team structured
               learning paths, live sessions, and progress tracking — so every learner moves forward
               with clarity.
             </p>
@@ -405,7 +405,7 @@ export default function TutorLandingPage() {
               ))}
             </div>
             <blockquote className="mt-6 text-lg leading-8 text-slate-600 sm:text-xl sm:leading-9 dark:text-slate-300">
-              &ldquo;PetroCademia transformed how our team completes safety certifications. The platform
+              &ldquo;PetroAcademy transformed how our team completes safety certifications. The platform
               is intuitive, the content is strong, and tracking progress across departments has never
               been easier.&rdquo;
             </blockquote>
@@ -422,7 +422,7 @@ export default function TutorLandingPage() {
               Questions, answered clearly
             </DisplayHeading>
             <p className="mt-4 text-base leading-7 text-slate-500 sm:text-lg dark:text-slate-400">
-              Everything you need to know about enrolling, learning, and teaching on PetroCademia.
+              Everything you need to know about enrolling, learning, and teaching on PetroAcademy.
             </p>
           </div>
           <Accordion type="single" collapsible defaultValue="item-0" className="space-y-3">
@@ -492,7 +492,7 @@ export default function TutorLandingPage() {
               <div className="flex items-center gap-2.5">
                 <SphereXLogo className="h-9 w-auto" ink />
                 <span className="font-[family-name:var(--font-landing-display)] text-lg font-semibold tracking-tight text-slate-900 dark:text-white">
-                  Petro<span className="text-[#FF4B1A]">Cademia</span>
+                  Petro<span className="text-[#FF4B1A]">Academy</span>
                 </span>
               </div>
               <p className="mt-4 text-sm leading-7 text-slate-500 dark:text-slate-400">
@@ -564,7 +564,7 @@ export default function TutorLandingPage() {
           </div>
 
           <div className="mt-12 border-t border-slate-200/80 py-6 text-center text-sm text-slate-400 dark:border-border">
-            © {new Date().getFullYear()} PetroCademia · Petrosphere Training. All rights reserved.
+            © {new Date().getFullYear()} PetroAcademy · Petrosphere Training. All rights reserved.
           </div>
         </div>
       </footer>

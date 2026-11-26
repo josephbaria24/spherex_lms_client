@@ -73,7 +73,7 @@ export default function OrgMembersPage() {
     if (!selectedOrgId) return
     if (atCapacity) {
       toast.error("Member limit reached", {
-        description: "Contact PetroCademia support to increase your organization capacity.",
+        description: "Contact PetroAcademy support to increase your organization capacity.",
       })
       return
     }
@@ -190,7 +190,7 @@ export default function OrgMembersPage() {
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Add member</DialogTitle>
-            <DialogDescription>User must already have a PetroCademia account.</DialogDescription>
+            <DialogDescription>User must already have a PetroAcademy account.</DialogDescription>
           </DialogHeader>
           <form onSubmit={handleAdd} className="space-y-4">
             <div className="space-y-2">

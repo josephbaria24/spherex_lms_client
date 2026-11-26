@@ -42,7 +42,7 @@ export default function AccountsPage() {
           <div className="flex items-center gap-3">
             <SphereXLogo className="h-10 w-auto" priority />
             <div className="h-8 w-px bg-slate-200" />
-            <p className="text-xs font-semibold uppercase text-teal-700">PetroCademia</p>
+            <p className="text-xs font-semibold uppercase text-teal-700">PetroAcademy</p>
           </div>
 
           <h1 className="mt-8 text-3xl font-bold text-slate-950">Sample accounts</h1>

@@ -100,14 +100,14 @@ export function CertificatesCoursesPage({
             You finished {completed.length} course{completed.length === 1 ? "" : "s"}
           </h2>
           <p className="mt-1 text-sm text-white/75">
-            Each plaque below is a PetroCademia completion badge — not the official certificate.
+            Each plaque below is a PetroAcademy completion badge — not the official certificate.
             Open it full screen, save a PNG, or download the PDF certificate when the course design
             is ready.
           </p>
         </section>
       ) : (
         <section className="rounded-lg border border-dashed px-4 py-6 text-sm text-muted-foreground">
-          Finish a course to unlock a PetroCademia completion badge. Your enrolled courses are listed
+          Finish a course to unlock a PetroAcademy completion badge. Your enrolled courses are listed
           below.
         </section>
       )}
@@ -132,7 +132,11 @@ export function CertificatesCoursesPage({
                   {busy === "png" ? <Spinner size={16} /> : <ImageIcon className="h-4 w-4" />}
                   PNG
                 </Button>
-                {cert && cert.has_template === false ? (
+                {cert?.status === "held" ? (
+                  <p className="w-full text-sm leading-6 text-muted-foreground">
+                    Your certificate is on hold. You can download it after an admin releases it.
+                  </p>
+                ) : cert && cert.has_template === false ? (
                   <p className="w-full text-sm leading-6 text-muted-foreground">
                     This course does not have a certificate design yet. Your completion is saved.
                     Contact support and we will send your certificate once the design is ready.

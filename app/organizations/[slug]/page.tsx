@@ -118,7 +118,7 @@ export default function OrganizationDetailPage({
                 <div className="flex flex-wrap items-center gap-2">
                   <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white">{organization.name}</h1>
                   <Badge variant={live ? "default" : "secondary"}>
-                    {live ? "Active on PetroCademia" : orgStatusLabel(organization.status)}
+                    {live ? "Active on PetroAcademy" : orgStatusLabel(organization.status)}
                   </Badge>
                 </div>
                 {organization.industry ? (
@@ -160,7 +160,7 @@ export default function OrganizationDetailPage({
               <BookOpen className="mx-auto h-10 w-10 text-slate-300 dark:text-slate-600" />
               <h2 className="mt-4 text-xl font-bold dark:text-white">Catalog coming soon</h2>
               <p className="mt-2 text-slate-600 dark:text-slate-300">
-                {organization.name} courses will be available on PetroCademia as the partnership is finalized.
+                {organization.name} courses will be available on PetroAcademy as the partnership is finalized.
               </p>
             </div>
           ) : courses.length === 0 ? (

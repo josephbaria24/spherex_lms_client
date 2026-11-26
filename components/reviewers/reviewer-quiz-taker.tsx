@@ -23,10 +23,40 @@ import {
   ListeningStudentFacilitiesNotes,
 } from "@/components/ielts/listening-mock-sections"
 import {
+  cleanListeningMock2McPrompt,
+  isListeningMock2Quiz,
+  listeningMock2Ids,
+  ListeningMock2Q11to15,
+  ListeningMock2Q16to20,
+  ListeningMock2Q21to26,
+  ListeningMock2Q27to30,
+  ListeningMock2Q31to33,
+  ListeningMock2Q34to40,
+  ListeningMock2Q7to10,
+  ListeningMock2Section1Mc,
+} from "@/components/ielts/listening-mock-2-sections"
+import {
+  isListeningMock3Quiz,
+  listeningMock3Ids,
+  ListeningMock3Paper,
+} from "@/components/ielts/listening-mock-3-sections"
+import {
+  isListeningMock4Quiz,
+  listeningMock4Ids,
+  ListeningMock4Paper,
+} from "@/components/ielts/listening-mock-4-sections"
+import {
+  isListeningMock5Quiz,
+  listeningMock5Ids,
+  ListeningMock5Paper,
+} from "@/components/ielts/listening-mock-5-sections"
+import {
   groupReadingQuestions,
   parseReadingDocument,
   passageRangeForGroup,
   ReadingExamTitle,
+  ReadingPassageBanner,
+  ReadingPassageBody,
   ReadingPassageView,
   ReadingProgressFab,
   ReadingQuestionGroupView,
@@ -554,6 +584,10 @@ export function ReviewerQuizTaker({ quiz, accent = "teal" }: ReviewerQuizTakerPr
     Boolean(quiz.passage_html?.trim())
   const isListeningMock1 =
     /listening\s*[—-]\s*mock test 1/i.test(quiz.title) && quiz.questions.length >= 38
+  const isListeningMock2 = isListeningMock2Quiz(quiz.title, quiz.questions.length)
+  const isListeningMock3 = isListeningMock3Quiz(quiz.title, quiz.questions.length)
+  const isListeningMock4 = isListeningMock4Quiz(quiz.title, quiz.questions.length)
+  const isListeningMock5 = isListeningMock5Quiz(quiz.title, quiz.questions.length)
   const idsAt = (start: number, count: number) =>
     isListeningMock1
       ? (quiz.questions.slice(start, start + count).map((item) => item.id).filter(Boolean) as string[])
@@ -567,6 +601,10 @@ export function ReviewerQuizTaker({ quiz, accent = "teal" }: ReviewerQuizTakerPr
   const mc3134Ids = idsAt(28, 4)
   const oilIds = idsAt(32, 5)
   const q40Id = idsAt(37, 1)[0]
+  const mock2 = isListeningMock2 ? listeningMock2Ids(quiz.questions) : null
+  const mock3Ids = isListeningMock3 ? listeningMock3Ids(quiz.questions) : []
+  const mock4Ids = isListeningMock4 ? listeningMock4Ids(quiz.questions) : []
+  const mock5Ids = isListeningMock5 ? listeningMock5Ids(quiz.questions) : []
   const paperQuestionIdSet = new Set(
     [
       ...formIds,
@@ -578,6 +616,21 @@ export function ReviewerQuizTaker({ quiz, accent = "teal" }: ReviewerQuizTakerPr
       ...mc3134Ids,
       ...oilIds,
       ...(q40Id ? [q40Id] : []),
+      ...(mock2
+        ? [
+            ...mock2.mcIds,
+            ...mock2.q7Ids,
+            ...mock2.q11Ids,
+            ...mock2.q16Ids,
+            ...mock2.q21Ids,
+            ...mock2.q27Ids,
+            ...mock2.q31Ids,
+            ...mock2.q34Ids,
+          ]
+        : []),
+      ...mock3Ids,
+      ...mock4Ids,
+      ...mock5Ids,
     ].filter(Boolean),
   )
   const questionRefs = useRef<Array<HTMLDivElement | null>>([])
@@ -856,28 +909,47 @@ export function ReviewerQuizTaker({ quiz, accent = "teal" }: ReviewerQuizTakerPr
             const block = passages.find((p) => p.number === n)
             const sectionGroups = byPassage[n]
             if (!block && sectionGroups.length === 0) return null
+            // Paper order (e.g. Mock 4): matching-headings before the passage body.
+            const preGroups = sectionGroups.filter((g) =>
+              /matching headings/i.test(g.title),
+            )
+            const postGroups = sectionGroups.filter(
+              (g) => !/matching headings/i.test(g.title),
+            )
+            const renderGroup = (group: (typeof sectionGroups)[number]) => (
+              <ReadingQuestionGroupView
+                key={group.key}
+                group={group}
+                answers={answers}
+                flagged={reviewMarked}
+                activeIndex={activeQuestion}
+                onAnswer={(id, value) =>
+                  setAnswers((prev) => ({ ...prev, [id]: value }))
+                }
+                onFocus={setActiveQuestion}
+                onToggleReview={(id) =>
+                  setReviewMarked((prev) => ({ ...prev, [id]: !prev[id] }))
+                }
+                inputRef={(index, el) => {
+                  questionRefs.current[index] = el
+                }}
+              />
+            )
             return (
               <div key={n} className="space-y-10">
-                {block ? <ReadingPassageView block={block} /> : null}
-                {sectionGroups.map((group) => (
-                  <ReadingQuestionGroupView
-                    key={group.key}
-                    group={group}
-                    answers={answers}
-                    flagged={reviewMarked}
-                    activeIndex={activeQuestion}
-                    onAnswer={(id, value) =>
-                      setAnswers((prev) => ({ ...prev, [id]: value }))
-                    }
-                    onFocus={setActiveQuestion}
-                    onToggleReview={(id) =>
-                      setReviewMarked((prev) => ({ ...prev, [id]: !prev[id] }))
-                    }
-                    inputRef={(index, el) => {
-                      questionRefs.current[index] = el
-                    }}
-                  />
-                ))}
+                {preGroups.length > 0 && block ? (
+                  <>
+                    <ReadingPassageBanner block={block} />
+                    {preGroups.map(renderGroup)}
+                    <ReadingPassageBody block={block} />
+                    {postGroups.map(renderGroup)}
+                  </>
+                ) : (
+                  <>
+                    {block ? <ReadingPassageView block={block} /> : null}
+                    {sectionGroups.map(renderGroup)}
+                  </>
+                )}
               </div>
             )
           })}
@@ -1024,6 +1096,245 @@ export function ReviewerQuizTaker({ quiz, accent = "teal" }: ReviewerQuizTakerPr
         ) : null}
 
         <form onSubmit={handleSubmit} className="space-y-4">
+          {isListeningMock5 && mock5Ids.length >= 40 ? (
+            <ListeningMock5Paper
+              questions={quiz.questions}
+              answers={answers}
+              onAnswer={(id, value) => setAnswers((prev) => ({ ...prev, [id]: value }))}
+              onFocus={setActiveQuestion}
+              inputRef={(index, el) => {
+                questionRefs.current[index] = el
+              }}
+            />
+          ) : null}
+
+          {isListeningMock4 && mock4Ids.length >= 40 ? (
+            <ListeningMock4Paper
+              questions={quiz.questions}
+              answers={answers}
+              onAnswer={(id, value) => setAnswers((prev) => ({ ...prev, [id]: value }))}
+              onFocus={setActiveQuestion}
+              inputRef={(index, el) => {
+                questionRefs.current[index] = el
+              }}
+            />
+          ) : null}
+
+          {isListeningMock3 && mock3Ids.length >= 40 ? (
+            <ListeningMock3Paper
+              questions={quiz.questions}
+              answers={answers}
+              onAnswer={(id, value) => setAnswers((prev) => ({ ...prev, [id]: value }))}
+              onFocus={setActiveQuestion}
+              inputRef={(index, el) => {
+                questionRefs.current[index] = el
+              }}
+            />
+          ) : null}
+
+          {isListeningMock2 && mock2 && mock2.mcIds.length === 6 ? (
+            <div
+              ref={(el) => {
+                for (let i = 0; i < 6; i++) questionRefs.current[i] = el
+              }}
+              className="scroll-mt-56"
+            >
+              <ListeningMock2Section1Mc
+                questions={mock2.mcIds.map((id, i) => {
+                  const raw = quiz.questions[i]
+                  return {
+                    id,
+                    number: i + 1,
+                    prompt: cleanListeningMock2McPrompt(raw?.prompt ?? "", i + 1),
+                    options: raw?.options ?? [],
+                    value: answers[id] ?? "",
+                  }
+                })}
+                onChange={(questionId, value) =>
+                  setAnswers((prev) => ({ ...prev, [questionId]: value }))
+                }
+                onFocus={(questionId) => {
+                  const idx = mock2.mcIds.indexOf(questionId)
+                  if (idx >= 0) setActiveQuestion(idx)
+                }}
+              />
+            </div>
+          ) : null}
+
+          {isListeningMock2 && mock2 && mock2.q7Ids.length === 4 ? (
+            <div
+              ref={(el) => {
+                for (let i = 6; i < 10; i++) questionRefs.current[i] = el
+              }}
+              className="scroll-mt-56"
+            >
+              <ListeningMock2Q7to10
+                values={[
+                  answers[mock2.q7Ids[0]!] ?? "",
+                  answers[mock2.q7Ids[1]!] ?? "",
+                  answers[mock2.q7Ids[2]!] ?? "",
+                  answers[mock2.q7Ids[3]!] ?? "",
+                ]}
+                onChange={(blankIdx, value) => {
+                  const id = mock2.q7Ids[blankIdx]
+                  if (!id) return
+                  setAnswers((prev) => ({ ...prev, [id]: value }))
+                }}
+                onFocusBlank={(blankIdx) => setActiveQuestion(6 + blankIdx)}
+              />
+            </div>
+          ) : null}
+
+          {isListeningMock2 && mock2 && mock2.q11Ids.length === 5 ? (
+            <div
+              ref={(el) => {
+                for (let i = 10; i < 15; i++) questionRefs.current[i] = el
+              }}
+              className="scroll-mt-56"
+            >
+              <ListeningMock2Q11to15
+                values={[
+                  answers[mock2.q11Ids[0]!] ?? "",
+                  answers[mock2.q11Ids[1]!] ?? "",
+                  answers[mock2.q11Ids[2]!] ?? "",
+                  answers[mock2.q11Ids[3]!] ?? "",
+                  answers[mock2.q11Ids[4]!] ?? "",
+                ]}
+                onChange={(blankIdx, value) => {
+                  const id = mock2.q11Ids[blankIdx]
+                  if (!id) return
+                  setAnswers((prev) => ({ ...prev, [id]: value }))
+                }}
+                onFocusBlank={(blankIdx) => setActiveQuestion(10 + blankIdx)}
+              />
+            </div>
+          ) : null}
+
+          {isListeningMock2 && mock2 && mock2.q16Ids.length === 5 ? (
+            <div
+              ref={(el) => {
+                for (let i = 15; i < 20; i++) questionRefs.current[i] = el
+              }}
+              className="scroll-mt-56"
+            >
+              <ListeningMock2Q16to20
+                values={[
+                  answers[mock2.q16Ids[0]!] ?? "",
+                  answers[mock2.q16Ids[1]!] ?? "",
+                  answers[mock2.q16Ids[2]!] ?? "",
+                  answers[mock2.q16Ids[3]!] ?? "",
+                  answers[mock2.q16Ids[4]!] ?? "",
+                ]}
+                onChange={(blankIdx, value) => {
+                  const id = mock2.q16Ids[blankIdx]
+                  if (!id) return
+                  setAnswers((prev) => ({ ...prev, [id]: value }))
+                }}
+                onFocusBlank={(blankIdx) => setActiveQuestion(15 + blankIdx)}
+              />
+            </div>
+          ) : null}
+
+          {isListeningMock2 && mock2 && mock2.q21Ids.length === 6 ? (
+            <div
+              ref={(el) => {
+                for (let i = 20; i < 26; i++) questionRefs.current[i] = el
+              }}
+              className="scroll-mt-56"
+            >
+              <ListeningMock2Q21to26
+                values={[
+                  answers[mock2.q21Ids[0]!] ?? "",
+                  answers[mock2.q21Ids[1]!] ?? "",
+                  answers[mock2.q21Ids[2]!] ?? "",
+                  answers[mock2.q21Ids[3]!] ?? "",
+                  answers[mock2.q21Ids[4]!] ?? "",
+                  answers[mock2.q21Ids[5]!] ?? "",
+                ]}
+                onChange={(blankIdx, value) => {
+                  const id = mock2.q21Ids[blankIdx]
+                  if (!id) return
+                  setAnswers((prev) => ({ ...prev, [id]: value }))
+                }}
+                onFocusBlank={(blankIdx) => setActiveQuestion(20 + blankIdx)}
+              />
+            </div>
+          ) : null}
+
+          {isListeningMock2 && mock2 && mock2.q27Ids.length === 4 ? (
+            <div
+              ref={(el) => {
+                for (let i = 26; i < 30; i++) questionRefs.current[i] = el
+              }}
+              className="scroll-mt-56"
+            >
+              <ListeningMock2Q27to30
+                values={[
+                  answers[mock2.q27Ids[0]!] ?? "",
+                  answers[mock2.q27Ids[1]!] ?? "",
+                  answers[mock2.q27Ids[2]!] ?? "",
+                  answers[mock2.q27Ids[3]!] ?? "",
+                ]}
+                onChange={(blankIdx, value) => {
+                  const id = mock2.q27Ids[blankIdx]
+                  if (!id) return
+                  setAnswers((prev) => ({ ...prev, [id]: value }))
+                }}
+                onFocusBlank={(blankIdx) => setActiveQuestion(26 + blankIdx)}
+              />
+            </div>
+          ) : null}
+
+          {isListeningMock2 && mock2 && mock2.q31Ids.length === 3 ? (
+            <div
+              ref={(el) => {
+                for (let i = 30; i < 33; i++) questionRefs.current[i] = el
+              }}
+              className="scroll-mt-56"
+            >
+              <ListeningMock2Q31to33
+                values={[
+                  answers[mock2.q31Ids[0]!] ?? "",
+                  answers[mock2.q31Ids[1]!] ?? "",
+                  answers[mock2.q31Ids[2]!] ?? "",
+                ]}
+                onChange={(blankIdx, value) => {
+                  const id = mock2.q31Ids[blankIdx]
+                  if (!id) return
+                  setAnswers((prev) => ({ ...prev, [id]: value }))
+                }}
+                onFocusBlank={(blankIdx) => setActiveQuestion(30 + blankIdx)}
+              />
+            </div>
+          ) : null}
+
+          {isListeningMock2 && mock2 && mock2.q34Ids.length === 7 ? (
+            <div
+              ref={(el) => {
+                for (let i = 33; i < 40; i++) questionRefs.current[i] = el
+              }}
+              className="scroll-mt-56"
+            >
+              <ListeningMock2Q34to40
+                values={[
+                  answers[mock2.q34Ids[0]!] ?? "",
+                  answers[mock2.q34Ids[1]!] ?? "",
+                  answers[mock2.q34Ids[2]!] ?? "",
+                  answers[mock2.q34Ids[3]!] ?? "",
+                  answers[mock2.q34Ids[4]!] ?? "",
+                  answers[mock2.q34Ids[5]!] ?? "",
+                  answers[mock2.q34Ids[6]!] ?? "",
+                ]}
+                onChange={(blankIdx, value) => {
+                  const id = mock2.q34Ids[blankIdx]
+                  if (!id) return
+                  setAnswers((prev) => ({ ...prev, [id]: value }))
+                }}
+                onFocusBlank={(blankIdx) => setActiveQuestion(33 + blankIdx)}
+              />
+            </div>
+          ) : null}
+
           {isListeningMock1 && formIds.length === 5 ? (
             <div
               ref={(el) => {
