@@ -51,6 +51,36 @@ import {
   ListeningMock5Paper,
 } from "@/components/ielts/listening-mock-5-sections"
 import {
+  isWritingMock1Quiz,
+  writingMock1Ids,
+  WritingMock1Paper,
+} from "@/components/ielts/writing-mock-1-paper"
+import {
+  isWritingMock2Quiz,
+  writingMock2Ids,
+  WritingMock2Paper,
+} from "@/components/ielts/writing-mock-2-paper"
+import {
+  isWritingMock3Quiz,
+  writingMock3Ids,
+  WritingMock3Paper,
+} from "@/components/ielts/writing-mock-3-paper"
+import {
+  isWritingMock4Quiz,
+  writingMock4Ids,
+  WritingMock4Paper,
+} from "@/components/ielts/writing-mock-4-paper"
+import {
+  isWritingMock5Quiz,
+  writingMock5Ids,
+  WritingMock5Paper,
+} from "@/components/ielts/writing-mock-5-paper"
+import {
+  speakingMockIds,
+  speakingMockNumber,
+  SpeakingMockPaper,
+} from "@/components/ielts/speaking-mock-paper"
+import {
   groupReadingQuestions,
   parseReadingDocument,
   passageRangeForGroup,
@@ -588,6 +618,11 @@ export function ReviewerQuizTaker({ quiz, accent = "teal" }: ReviewerQuizTakerPr
   const isListeningMock3 = isListeningMock3Quiz(quiz.title, quiz.questions.length)
   const isListeningMock4 = isListeningMock4Quiz(quiz.title, quiz.questions.length)
   const isListeningMock5 = isListeningMock5Quiz(quiz.title, quiz.questions.length)
+  const isWritingMock1 = isWritingMock1Quiz(quiz.title, quiz.questions.length)
+  const isWritingMock2 = isWritingMock2Quiz(quiz.title, quiz.questions.length)
+  const isWritingMock3 = isWritingMock3Quiz(quiz.title, quiz.questions.length)
+  const isWritingMock4 = isWritingMock4Quiz(quiz.title, quiz.questions.length)
+  const isWritingMock5 = isWritingMock5Quiz(quiz.title, quiz.questions.length)
   const idsAt = (start: number, count: number) =>
     isListeningMock1
       ? (quiz.questions.slice(start, start + count).map((item) => item.id).filter(Boolean) as string[])
@@ -605,6 +640,13 @@ export function ReviewerQuizTaker({ quiz, accent = "teal" }: ReviewerQuizTakerPr
   const mock3Ids = isListeningMock3 ? listeningMock3Ids(quiz.questions) : []
   const mock4Ids = isListeningMock4 ? listeningMock4Ids(quiz.questions) : []
   const mock5Ids = isListeningMock5 ? listeningMock5Ids(quiz.questions) : []
+  const writing1Ids = isWritingMock1 ? writingMock1Ids(quiz.questions) : []
+  const writing2Ids = isWritingMock2 ? writingMock2Ids(quiz.questions) : []
+  const writing3Ids = isWritingMock3 ? writingMock3Ids(quiz.questions) : []
+  const writing4Ids = isWritingMock4 ? writingMock4Ids(quiz.questions) : []
+  const writing5Ids = isWritingMock5 ? writingMock5Ids(quiz.questions) : []
+  const speakingTest = speakingMockNumber(quiz.title, quiz.questions.length)
+  const speakingIds = speakingTest ? speakingMockIds(quiz.questions) : []
   const paperQuestionIdSet = new Set(
     [
       ...formIds,
@@ -631,6 +673,12 @@ export function ReviewerQuizTaker({ quiz, accent = "teal" }: ReviewerQuizTakerPr
       ...mock3Ids,
       ...mock4Ids,
       ...mock5Ids,
+      ...writing1Ids,
+      ...writing2Ids,
+      ...writing3Ids,
+      ...writing4Ids,
+      ...writing5Ids,
+      ...speakingIds,
     ].filter(Boolean),
   )
   const questionRefs = useRef<Array<HTMLDivElement | null>>([])
@@ -1096,6 +1144,91 @@ export function ReviewerQuizTaker({ quiz, accent = "teal" }: ReviewerQuizTakerPr
         ) : null}
 
         <form onSubmit={handleSubmit} className="space-y-4">
+          {isWritingMock1 && writing1Ids.length >= 2 ? (
+            <WritingMock1Paper
+              questions={quiz.questions}
+              answers={answers}
+              onAnswer={(id, value) => setAnswers((prev) => ({ ...prev, [id]: value }))}
+              onFocus={setActiveQuestion}
+              inputRef={(index, el) => {
+                questionRefs.current[index] = el
+              }}
+            />
+          ) : null}
+
+          {isWritingMock2 && writing2Ids.length >= 2 ? (
+            <WritingMock2Paper
+              questions={quiz.questions}
+              answers={answers}
+              onAnswer={(id, value) => setAnswers((prev) => ({ ...prev, [id]: value }))}
+              onFocus={setActiveQuestion}
+              inputRef={(index, el) => {
+                questionRefs.current[index] = el
+              }}
+            />
+          ) : null}
+
+          {isWritingMock3 && writing3Ids.length >= 2 ? (
+            <WritingMock3Paper
+              questions={quiz.questions}
+              answers={answers}
+              onAnswer={(id, value) => setAnswers((prev) => ({ ...prev, [id]: value }))}
+              onFocus={setActiveQuestion}
+              inputRef={(index, el) => {
+                questionRefs.current[index] = el
+              }}
+            />
+          ) : null}
+
+          {isWritingMock4 && writing4Ids.length >= 2 ? (
+            <WritingMock4Paper
+              questions={quiz.questions}
+              answers={answers}
+              onAnswer={(id, value) => setAnswers((prev) => ({ ...prev, [id]: value }))}
+              onFocus={setActiveQuestion}
+              inputRef={(index, el) => {
+                questionRefs.current[index] = el
+              }}
+            />
+          ) : null}
+
+          {isWritingMock5 && writing5Ids.length >= 2 ? (
+            <WritingMock5Paper
+              questions={quiz.questions}
+              answers={answers}
+              onAnswer={(id, value) => setAnswers((prev) => ({ ...prev, [id]: value }))}
+              onFocus={setActiveQuestion}
+              inputRef={(index, el) => {
+                questionRefs.current[index] = el
+              }}
+            />
+          ) : null}
+
+          {speakingTest >= 1 && speakingIds.length >= 3 ? (
+            <SpeakingMockPaper
+              test={speakingTest as 1 | 2 | 3 | 4 | 5}
+              onFocus={setActiveQuestion}
+              inputRef={(index, el) => {
+                questionRefs.current[index] = el
+              }}
+              renderAudio={(index) => {
+                const question = quiz.questions[index]
+                if (!question?.id) return null
+                const fromOption = Number.parseInt(question.correct_option_id ?? "", 10)
+                const minimum = question.minimum_seconds ?? (Number.isFinite(fromOption) ? fromOption : 60)
+                return (
+                  <AudioResponse
+                    minimum={minimum}
+                    value={answers[question.id] ?? ""}
+                    onChange={(value) =>
+                      setAnswers((prev) => ({ ...prev, [question.id]: value }))
+                    }
+                  />
+                )
+              }}
+            />
+          ) : null}
+
           {isListeningMock5 && mock5Ids.length >= 40 ? (
             <ListeningMock5Paper
               questions={quiz.questions}
