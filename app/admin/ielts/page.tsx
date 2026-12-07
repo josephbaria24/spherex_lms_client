@@ -21,11 +21,13 @@ import { GrowHeader } from "@/components/grow-shell"
 import { IeltsAccessRequests } from "@/components/admin/ielts/ielts-access-requests"
 import { IeltsAnswerKeyToggle } from "@/components/admin/ielts/ielts-answer-key-toggle"
 import { IeltsAnnouncePanel } from "@/components/admin/ielts/ielts-announce-panel"
+import { IeltsMockInventory } from "@/components/admin/ielts/ielts-mock-inventory"
 import { IeltsMockSessionToggle } from "@/components/admin/ielts/ielts-mock-session-toggle"
 import { IeltsStaffMaterialsCatalog } from "@/components/admin/ielts/ielts-staff-materials-catalog"
 import { IeltsUkviRequests } from "@/components/admin/ielts/ielts-ukvi-requests"
 import { IELTS_ACADEMIC_MOCKS } from "@/lib/ielts-academic-materials"
 import {
+  type LucideIcon,
   Search,
   MoreVertical,
   Trash2,
@@ -36,6 +38,7 @@ import {
   Pencil,
   Plus,
   Layers3,
+  Boxes,
   ClipboardList,
   ChevronDown,
   Languages,
@@ -158,6 +161,7 @@ const PREVIEW_PARTS = 3
 
 type IeltsView =
   | "skills"
+  | "inventory"
   | "materials"
   | "progress"
   | "results"
@@ -165,8 +169,17 @@ type IeltsView =
   | "session"
   | "announce"
 
+type IeltsTab = {
+  id: IeltsView
+  label: string
+  short: string
+  count: number | null
+  icon: LucideIcon
+}
+
 const VIEW_VALUES: IeltsView[] = [
   "skills",
+  "inventory",
   "materials",
   "progress",
   "results",
@@ -457,8 +470,10 @@ function AdminIeltsPageInner() {
   const searchPlaceholder =
     view === "skills"
       ? "Search skills or practice sets…"
-      : view === "materials"
-        ? "Search materials…"
+      : view === "inventory"
+        ? "Search mock inventory…"
+        : view === "materials"
+          ? "Search materials…"
         : view === "progress"
           ? "Search learners by name, email, or certificate…"
           : view === "requests"
@@ -496,7 +511,10 @@ function AdminIeltsPageInner() {
           ) : null}
         </GrowHeader>
 
-        {view === "session" || (!teacherMode && view === "skills") || view === "announce" ? (
+        {view === "session" ||
+        view === "inventory" ||
+        (!teacherMode && view === "skills") ||
+        view === "announce" ? (
           <div className="grow-card overflow-hidden p-0">
             <div className="grid divide-y divide-border/70 lg:grid-cols-3 lg:divide-x lg:divide-y-0">
               <div className="p-3.5 md:p-4">
@@ -514,7 +532,7 @@ function AdminIeltsPageInner() {
 
         <div className={teacherMode ? "min-w-0" : "grow-card overflow-hidden p-0"}>
           {(() => {
-            const tabGroups = [
+            const tabGroups: { label: string; tabs: IeltsTab[] }[] = [
               {
                 label: "Content",
                 tabs: [
@@ -529,6 +547,13 @@ function AdminIeltsPageInner() {
                         },
                       ]
                     : []),
+                  {
+                    id: "inventory" as const,
+                    label: "Inventory",
+                    short: "Stock",
+                    count: null,
+                    icon: Boxes,
+                  },
                   {
                     id: "materials" as const,
                     label: "Materials",
@@ -586,7 +611,7 @@ function AdminIeltsPageInner() {
                   },
                 ],
               },
-            ] as const
+            ]
             const flatTabs = tabGroups.flatMap((group) => group.tabs)
             const showSearch =
               view !== "requests" && view !== "session" && view !== "announce"
@@ -728,10 +753,12 @@ function AdminIeltsPageInner() {
           <IeltsAnnouncePanel />
         ) : view === "session" ? (
           <div className="rounded-xl border border-border/70 px-3 py-2.5 text-xs text-muted-foreground">
-            Open mocks and answer keys for learners from the controls above.
+            Pause or resume the deployed mocks above. Choose which papers are in the live set from Inventory.
           </div>
         ) : view === "requests" ? (
           <IeltsAccessRequests />
+        ) : view === "inventory" ? (
+          <IeltsMockInventory query={searchTerm} />
         ) : view === "skills" ? (
           loading ? (
             <Card className="p-12 text-center text-muted-foreground">Loading IELTS skills…</Card>

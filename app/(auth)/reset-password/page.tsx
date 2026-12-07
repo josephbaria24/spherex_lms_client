@@ -43,16 +43,16 @@ function ResetPasswordForm() {
   }
 
   return (
-    <div className="w-full max-w-md rounded-[14px] border border-black/5 bg-white p-8 text-slate-950 shadow-lg">
+    <div className="w-full max-w-md rounded-[14px] border border-border bg-card p-8 text-foreground shadow-lg">
       <Link
         href="/login"
-        className="mb-6 inline-flex items-center gap-2 text-sm text-slate-500 hover:text-slate-900"
+        className="mb-6 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
       >
         <ArrowLeft className="h-4 w-4" />
         Back to login
       </Link>
       <SphereXLogo className="mb-6 h-10 w-auto" />
-      <h1 className="text-2xl font-bold text-slate-950">Reset password</h1>
+      <h1 className="text-2xl font-bold text-foreground">Reset password</h1>
       {message ? (
         <div className="mt-4 space-y-4">
           <p className="text-sm text-emerald-700">{message}</p>
@@ -66,7 +66,7 @@ function ResetPasswordForm() {
       ) : (
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="password" className="text-slate-700">
+            <Label htmlFor="password" className="text-muted-foreground">
               New password
             </Label>
             <Input
@@ -74,14 +74,14 @@ function ResetPasswordForm() {
               type="password"
               minLength={8}
               required
-              className="h-11 rounded-full border-slate-300 bg-white text-slate-950 shadow-none placeholder:text-slate-400 focus-visible:ring-teal-500 dark:bg-white dark:text-slate-950"
+              className="h-11 rounded-full border-border bg-background text-foreground shadow-none placeholder:text-muted-foreground focus-visible:ring-teal-500"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               disabled={loading}
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="confirm" className="text-slate-700">
+            <Label htmlFor="confirm" className="text-muted-foreground">
               Confirm password
             </Label>
             <Input
@@ -89,7 +89,7 @@ function ResetPasswordForm() {
               type="password"
               minLength={8}
               required
-              className="h-11 rounded-full border-slate-300 bg-white text-slate-950 shadow-none placeholder:text-slate-400 focus-visible:ring-teal-500 dark:bg-white dark:text-slate-950"
+              className="h-11 rounded-full border-border bg-background text-foreground shadow-none placeholder:text-muted-foreground focus-visible:ring-teal-500"
               value={confirm}
               onChange={(e) => setConfirm(e.target.value)}
               disabled={loading}
@@ -111,7 +111,7 @@ function ResetPasswordForm() {
 
 export default function ResetPasswordPage() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#e7e7e7] p-4 text-slate-950">
+    <div className="flex min-h-screen items-center justify-center bg-background p-4 text-foreground">
       <Suspense fallback={<PageLoader label="Loading…" className="min-h-[20vh] py-6" />}>
         <ResetPasswordForm />
       </Suspense>

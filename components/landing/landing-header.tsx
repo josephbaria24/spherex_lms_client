@@ -65,10 +65,10 @@ function NavItem({
   const className = cn(
     "transition-colors",
     plain
-      ? "text-[15px] font-medium tracking-[-0.01em] text-neutral-950 hover:text-neutral-500 dark:text-neutral-100 dark:hover:text-neutral-400"
+      ? "text-[15px] font-medium tracking-[-0.01em] text-foreground hover:text-muted-foreground"
       : cn(
           "text-sm font-medium hover:text-[#FF4B1A] dark:hover:text-[#FF8A6A]",
-          isActive ? "text-[#FF4B1A] dark:text-[#FF8A6A]" : "text-slate-600 dark:text-slate-300",
+          isActive ? "text-[#FF4B1A] dark:text-[#FF8A6A]" : "text-muted-foreground",
         ),
   )
 
@@ -139,7 +139,7 @@ export function LandingHeader() {
           <SphereXLogo className={plainHome ? "h-9 w-auto" : "h-8 w-auto"} priority ink={plainHome} />
           <span
             className={cn(
-              "font-semibold tracking-[-0.03em] text-slate-900 dark:text-white",
+              "font-semibold tracking-[-0.03em] text-foreground",
               plainHome ? "text-[15px]" : "text-lg",
             )}
           >
@@ -157,7 +157,7 @@ export function LandingHeader() {
               <NavItem {...homeNavLinks[3]} plain />
               <Link
                 href={`/login${authQuery}`}
-                className="text-[15px] font-medium tracking-[-0.01em] text-neutral-950 hover:text-neutral-500 dark:text-neutral-100 dark:hover:text-neutral-400"
+                className="text-[15px] font-medium tracking-[-0.01em] text-foreground hover:text-muted-foreground"
               >
                 Log in
               </Link>
@@ -191,7 +191,7 @@ export function LandingHeader() {
           )}
           <button
             type="button"
-            className="relative h-6 w-6 text-slate-800 md:hidden dark:text-slate-100"
+            className="relative h-6 w-6 text-foreground md:hidden"
             onClick={() => setMobileOpen((open) => !open)}
             aria-label="Menu"
             aria-expanded={mobileOpen}
@@ -234,13 +234,13 @@ export function LandingHeader() {
                   <button
                     type="button"
                     onClick={() => setMobileCategoriesOpen((open) => !open)}
-                    className="flex w-full items-center justify-between text-sm font-medium text-slate-600 dark:text-slate-300"
+                    className="flex w-full items-center justify-between text-sm font-medium text-muted-foreground"
                     aria-expanded={mobileCategoriesOpen}
                   >
                     Categories
                     <span
                       className={cn(
-                        "text-xs text-slate-400 transition-transform duration-200 dark:text-slate-500",
+                        "text-xs text-muted-foreground transition-transform duration-200",
                         mobileCategoriesOpen && "rotate-45",
                       )}
                     >

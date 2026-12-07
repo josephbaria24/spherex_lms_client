@@ -504,8 +504,8 @@ export function CourseLessonsManager({ orgId, courseId, courseTitle }: CourseLes
                           className="flex cursor-pointer items-center gap-2 rounded-full border border-[#312e81]/25 bg-background px-3 py-1.5 hover:bg-[#312e81]/5"
                           onClick={() => void openView(quiz)}
                         >
-                          <CircleHelp className="h-4 w-4 shrink-0 text-[#312e81]" />
-                          <p className="min-w-0 flex-1 truncate text-sm text-[#312e81]">
+                          <CircleHelp className="h-4 w-4 shrink-0 text-violet-900 dark:text-violet-200" />
+                          <p className="min-w-0 flex-1 truncate text-sm text-violet-900 dark:text-violet-200">
                             {quiz.quiz_title || quiz.title}
                           </p>
                           <span

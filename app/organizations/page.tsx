@@ -55,7 +55,7 @@ export default function OrganizationsPage() {
   }, [organizations, query])
 
   return (
-    <div className="min-h-screen bg-white text-slate-800 dark:bg-background dark:text-foreground">
+    <div className="min-h-screen bg-background text-foreground">
       <LandingHeader />
 
       <main className="pt-24 pb-16">
@@ -66,17 +66,17 @@ export default function OrganizationsPage() {
                 <Building2 className="h-3.5 w-3.5" />
                 Partner Organizations
               </span>
-              <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl dark:text-white">
+              <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">
                 Organizations on PetroAcademy
               </h1>
-              <p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-300">
+              <p className="mt-4 text-base leading-relaxed text-muted-foreground">
                 Course catalogs are managed per organization. Browse partner programs, view
                 catalogs, and sign in to enroll.
               </p>
             </div>
 
             <div className="relative mx-auto mt-10 max-w-md">
-              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
                 placeholder="Search organizations-"
                 value={query}
@@ -89,7 +89,7 @@ export default function OrganizationsPage() {
 
         <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
           {loading ? (
-            <div className="flex min-h-[240px] items-center justify-center gap-2 text-slate-500 dark:text-slate-400">
+            <div className="flex min-h-[240px] items-center justify-center gap-2 text-muted-foreground">
               <Spinner size={28} />
               Loading organizations-
             </div>
@@ -99,8 +99,8 @@ export default function OrganizationsPage() {
             </div>
           ) : filtered.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50 p-12 text-center dark:border-border dark:bg-muted/30">
-              <Building2 className="mx-auto h-10 w-10 text-slate-300 dark:text-slate-600" />
-              <p className="mt-4 text-slate-600 dark:text-slate-300">
+              <Building2 className="mx-auto h-10 w-10 text-muted-foreground/40" />
+              <p className="mt-4 text-muted-foreground">
                 {query ? "No organizations match your search." : "No organizations published yet."}
               </p>
             </div>
@@ -115,8 +115,8 @@ export default function OrganizationsPage() {
 
         <section className="mx-auto max-w-3xl px-4 text-center sm:px-6">
           <div className="rounded-3xl border border-slate-100 bg-slate-50/80 p-8 sm:p-10 dark:border-border dark:bg-card">
-            <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white">Bring your organization onboard</h2>
-            <p className="mt-3 text-slate-600 dark:text-slate-300">
+            <h2 className="text-2xl font-extrabold text-foreground">Bring your organization onboard</h2>
+            <p className="mt-3 text-muted-foreground">
               Host your own course catalog on PetroAcademy - self-paced, blended, exam prep, or language programs.
             </p>
             <Link href="/register" className="mt-6 inline-flex items-center gap-2">
@@ -157,7 +157,7 @@ function OrganizationCard({ org }: { org: PublicOrganization }) {
         />
         <div className="pt-14">
           <div className="flex flex-wrap items-start justify-between gap-2">
-            <h2 className="text-lg font-bold text-slate-900 dark:text-white">{org.name}</h2>
+            <h2 className="text-lg font-bold text-foreground">{org.name}</h2>
             <Badge variant={live ? "default" : "secondary"}>{orgStatusLabel(org.status)}</Badge>
           </div>
           {org.industry ? (
@@ -166,9 +166,9 @@ function OrganizationCard({ org }: { org: PublicOrganization }) {
             </Badge>
           ) : null}
           {org.description ? (
-            <p className="mt-3 line-clamp-3 text-sm text-slate-600 dark:text-slate-300">{org.description}</p>
+            <p className="mt-3 line-clamp-3 text-sm text-muted-foreground">{org.description}</p>
           ) : null}
-          <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-slate-500 dark:text-slate-400">
+          <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
             {org.member_count > 0 ? (
               <span className="flex items-center gap-1">
                 <Users className="h-3.5 w-3.5" />

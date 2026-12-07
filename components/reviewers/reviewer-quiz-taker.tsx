@@ -138,7 +138,7 @@ function WrittenResponse({
         placeholder="Write your response"
         className="min-h-40 bg-slate-50/80 dark:bg-muted/40"
       />
-      <p className={cn("text-xs", count >= goal ? "text-teal-700 dark:text-teal-300" : "text-slate-500")}>
+      <p className={cn("text-xs", count >= goal ? "text-teal-700 dark:text-teal-300" : "text-muted-foreground")}>
         {count} / {goal} words. This checks length only. It is not an examiner score.
       </p>
     </div>
@@ -434,11 +434,11 @@ function AudioResponse({
             />
           </>
         )}
-        <span className="text-sm tabular-nums text-slate-500">
+        <span className="text-sm tabular-nums text-muted-foreground">
           {formatTime(seconds)}
-          <span className="text-slate-400"> · aim for {formatTime(goal)}</span>
+          <span className="text-muted-foreground"> · aim for {formatTime(goal)}</span>
         </span>
-        {uploading ? <span className="text-xs text-slate-500">Saving recording…</span> : null}
+        {uploading ? <span className="text-xs text-muted-foreground">Saving recording…</span> : null}
       </div>
       {recording ? (
         <div className="flex h-16 items-end gap-1 rounded-xl bg-slate-950 px-3 py-2" aria-hidden>
@@ -460,7 +460,7 @@ function AudioResponse({
         <p className="text-xs font-medium text-teal-700 dark:text-teal-300">Voice detected</p>
       ) : null}
       {playback ? <audio controls playsInline preload="metadata" src={playback} className="w-full" /> : null}
-      <p className="text-xs text-slate-500">
+      <p className="text-xs text-muted-foreground">
         Record with your microphone. A trainer will assess the recording after you submit. There is no automatic score.
       </p>
     </div>
@@ -563,7 +563,7 @@ function MockRichText({ text, className }: { text: string; className?: string })
   if (!text) return null
   const lines = text.split("\n")
   return (
-    <div className={cn("space-y-3 text-[15px] leading-7 text-slate-800 dark:text-slate-100", className)}>
+    <div className={cn("space-y-3 text-[15px] leading-7 text-foreground", className)}>
       {lines.map((line, lineIdx) => {
         const trimmed = line.trimEnd()
         if (!trimmed.trim()) {
@@ -575,7 +575,7 @@ function MockRichText({ text, className }: { text: string; className?: string })
             {parts.map((part, partIdx) => {
               if (part.startsWith("**") && part.endsWith("**")) {
                 return (
-                  <strong key={partIdx} className="font-bold text-slate-900 dark:text-white">
+                  <strong key={partIdx} className="font-bold text-foreground">
                     {part.slice(2, -2)}
                   </strong>
                 )
@@ -798,16 +798,16 @@ export function ReviewerQuizTaker({ quiz, accent = "teal" }: ReviewerQuizTakerPr
         ) : (
           <HiCancel className="mx-auto h-14 w-14 text-rose-500" />
         )}
-        <p className="mt-2 text-xs font-semibold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">
+        <p className="mt-2 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
           {result.pending_review ? "Submitted for review" : result.passed ? "Session passed" : "Keep practicing"}
         </p>
         {result.pending_review ? (
-          <p className="mx-auto mt-4 max-w-md text-base leading-7 text-slate-700 dark:text-slate-200">
+          <p className="mx-auto mt-4 max-w-md text-base leading-7 text-foreground">
             Your recording was received. A trainer will assess it. There is no score yet.
           </p>
         ) : (
           <>
-            <p className="mt-3 text-5xl font-semibold tracking-tight text-slate-900 dark:text-white">
+            <p className="mt-3 text-5xl font-semibold tracking-tight text-foreground">
               {result.score}%
             </p>
             {result.band_score != null ? (
@@ -816,7 +816,7 @@ export function ReviewerQuizTaker({ quiz, accent = "teal" }: ReviewerQuizTakerPr
               </p>
             ) : null}
             {quiz.exam_type === "IELTS" && result.passed ? (
-              <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">
+              <p className="mt-4 text-sm text-muted-foreground">
                 Signed-in passes count toward your{" "}
                 <Link href="/ielts#certificate" className="font-semibold text-[#FF4B1A] hover:underline">
                   certificate of completion
@@ -824,13 +824,13 @@ export function ReviewerQuizTaker({ quiz, accent = "teal" }: ReviewerQuizTakerPr
                 .
               </p>
             ) : null}
-            <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">
+            <p className="mt-3 text-sm text-muted-foreground">
               {result.correct} of {result.total} correct · Pass mark {result.passing_score}%
             </p>
           </>
         )}
         <Button
-          className="mt-8 h-11 rounded-full bg-slate-900 px-8 text-white hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200"
+          className="mt-8 h-11 rounded-full bg-slate-900 px-8 text-white hover:bg-slate-800 dark:bg-white dark:text-foreground dark:hover:bg-slate-200"
           onClick={() => {
             setResult(null)
             setAnswers({})
@@ -897,7 +897,7 @@ export function ReviewerQuizTaker({ quiz, accent = "teal" }: ReviewerQuizTakerPr
                 "flex items-center justify-between border px-4 py-2.5 text-sm",
                 urgent
                   ? "border-rose-300 bg-rose-50 text-rose-800"
-                  : "border-slate-200 bg-white text-slate-700",
+                  : "border-slate-200 bg-white text-foreground",
               )}
             >
               <span className="inline-flex items-center gap-2 font-medium">
@@ -927,7 +927,7 @@ export function ReviewerQuizTaker({ quiz, accent = "teal" }: ReviewerQuizTakerPr
                         ? "text-amber-600"
                         : answered
                           ? "text-sky-600"
-                          : "text-slate-500 hover:text-[#1e1b4b]",
+                          : "text-muted-foreground hover:text-foreground",
                     )}
                     aria-label={`Question ${idx + 1}`}
                   >
@@ -936,7 +936,7 @@ export function ReviewerQuizTaker({ quiz, accent = "teal" }: ReviewerQuizTakerPr
                 )
               })}
             </div>
-            <div className="mt-3 flex flex-wrap items-center gap-4 text-xs text-slate-500">
+            <div className="mt-3 flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
               <span className="inline-flex items-center gap-1.5">
                 <span className="h-2.5 w-2.5 rounded-full bg-amber-500" />
                 Review
@@ -1046,7 +1046,7 @@ export function ReviewerQuizTaker({ quiz, accent = "teal" }: ReviewerQuizTakerPr
               "flex items-center justify-between rounded-2xl border px-4 py-3 shadow-sm backdrop-blur-md transition-colors",
               urgent
                 ? "border-rose-300 bg-rose-50/95 text-rose-800 dark:border-rose-800 dark:bg-rose-950/70 dark:text-rose-200"
-                : "border-slate-200/90 bg-white/90 text-slate-700 dark:border-border dark:bg-card/90 dark:text-slate-200",
+                : "border-border/90 bg-card/90 text-foreground",
             )}
           >
             <span className="inline-flex items-center gap-2 text-sm font-medium">
@@ -1063,10 +1063,10 @@ export function ReviewerQuizTaker({ quiz, accent = "teal" }: ReviewerQuizTakerPr
           <div className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 shadow-lg dark:border-slate-700">
             <div className="flex items-center gap-2 border-b border-slate-700/80 px-4 py-2.5">
               <HiHeadphones className="h-4 w-4 text-sky-300" />
-              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-200">
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
                 Listening audio
               </p>
-              <HiVolumeHigh className="ml-auto h-3.5 w-3.5 text-slate-400" />
+              <HiVolumeHigh className="ml-auto h-3.5 w-3.5 text-muted-foreground" />
             </div>
             <div className="px-3 py-3 sm:px-4">
               <audio controls className="w-full" src={audioSrc} preload="metadata">
@@ -1077,7 +1077,7 @@ export function ReviewerQuizTaker({ quiz, accent = "teal" }: ReviewerQuizTakerPr
         ) : null}
 
         <div className="rounded-2xl border border-slate-200/90 bg-white/95 px-4 py-3 shadow-sm backdrop-blur-md dark:border-border dark:bg-card/95">
-          <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
             <div className="flex items-center gap-3">
               <span className="inline-flex items-center gap-1.5">
                 <span className="h-2.5 w-2.5 rounded-full bg-amber-500" />
@@ -1088,7 +1088,7 @@ export function ReviewerQuizTaker({ quiz, accent = "teal" }: ReviewerQuizTakerPr
                 Answered
               </span>
             </div>
-            <span className="font-medium text-slate-700 dark:text-slate-200">
+            <span className="font-medium text-foreground">
               {answeredCount}/{quiz.questions.length} · {progress}%
             </span>
           </div>
@@ -1108,7 +1108,7 @@ export function ReviewerQuizTaker({ quiz, accent = "teal" }: ReviewerQuizTakerPr
                       ? "border-amber-500 bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-200"
                       : answered
                         ? "border-teal-500 bg-teal-50 text-teal-800 dark:bg-teal-950/40 dark:text-teal-200"
-                        : "border-slate-200 bg-white text-slate-600 hover:border-slate-400 dark:border-border dark:bg-card dark:text-slate-300",
+                        : "border-border bg-card text-muted-foreground hover:border-muted-foreground/50",
                   )}
                   aria-label={`Question ${idx + 1}`}
                 >
@@ -1137,7 +1137,7 @@ export function ReviewerQuizTaker({ quiz, accent = "teal" }: ReviewerQuizTakerPr
             <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-indigo-600 dark:text-indigo-300">
               Reading passage
             </p>
-            <div className="whitespace-pre-wrap text-[15px] leading-7 text-slate-700 dark:text-slate-200">
+            <div className="whitespace-pre-wrap text-[15px] leading-7 text-foreground">
               {quiz.passage_html}
             </div>
           </aside>
@@ -1746,12 +1746,12 @@ export function ReviewerQuizTaker({ quiz, accent = "teal" }: ReviewerQuizTakerPr
                           "rounded-full border px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide transition-colors",
                           flagged
                             ? "border-amber-500 bg-amber-50 text-amber-800 dark:bg-amber-950/50 dark:text-amber-200"
-                            : "border-slate-200 text-slate-500 hover:border-amber-400 hover:text-amber-700 dark:border-border",
+                            : "border-slate-200 text-muted-foreground hover:border-amber-400 hover:text-amber-700 dark:border-border",
                         )}
                       >
                         {flagged ? "Reviewing" : "Mark review"}
                       </button>
-                      <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:bg-muted dark:text-slate-400">
+                      <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground dark:bg-muted dark:text-muted-foreground">
                         {q.question_type.replace("_", " ")}
                       </span>
                     </div>
@@ -1771,7 +1771,7 @@ export function ReviewerQuizTaker({ quiz, accent = "teal" }: ReviewerQuizTakerPr
                         "rounded-full border px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide transition-colors",
                         flagged
                           ? "border-amber-500 bg-amber-50 text-amber-800 dark:bg-amber-950/50 dark:text-amber-200"
-                          : "border-transparent text-slate-400 hover:border-amber-400 hover:text-amber-700",
+                          : "border-transparent text-muted-foreground hover:border-amber-400 hover:text-amber-700",
                       )}
                     >
                       {flagged ? "Reviewing" : "Mark review"}
@@ -1789,8 +1789,8 @@ export function ReviewerQuizTaker({ quiz, accent = "teal" }: ReviewerQuizTakerPr
                         flagged && "border-amber-400",
                       )}
                     >
-                      <div className="flex flex-wrap items-center gap-x-2 gap-y-2 text-[15px] leading-7 text-slate-800 dark:text-slate-100">
-                        <span className="font-medium text-slate-700 dark:text-slate-200">
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-2 text-[15px] leading-7 text-foreground">
+                        <span className="font-medium text-foreground">
                           ({idx + 1})
                         </span>
                         <Input
@@ -1806,7 +1806,7 @@ export function ReviewerQuizTaker({ quiz, accent = "teal" }: ReviewerQuizTakerPr
                           aria-label={`Answer ${idx + 1}`}
                         />
                         {mockBlank.suffix ? (
-                          <span className="text-[15px] text-slate-800 dark:text-slate-100">
+                          <span className="text-[15px] text-foreground">
                             {mockBlank.suffix}
                           </span>
                         ) : null}
@@ -1814,7 +1814,7 @@ export function ReviewerQuizTaker({ quiz, accent = "teal" }: ReviewerQuizTakerPr
                     </div>
                   </>
                 ) : (
-                  <p className="whitespace-pre-wrap text-[15px] leading-relaxed text-slate-800 dark:text-slate-100">
+                  <p className="whitespace-pre-wrap text-[15px] leading-relaxed text-foreground">
                     <MathText
                       text={q.prompt}
                       asMathBlock={/\[\[MATH\]\]|\\dfrac|\\left/.test(q.prompt)}
@@ -1840,7 +1840,7 @@ export function ReviewerQuizTaker({ quiz, accent = "teal" }: ReviewerQuizTakerPr
                   mockBlank ? null : (
                     <div className="mt-4">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-sm font-semibold text-slate-500">({idx + 1})</span>
+                        <span className="text-sm font-semibold text-muted-foreground">({idx + 1})</span>
                         <Input
                           value={q.id ? answers[q.id] ?? "" : ""}
                           onChange={(e) =>
@@ -1849,7 +1849,7 @@ export function ReviewerQuizTaker({ quiz, accent = "teal" }: ReviewerQuizTakerPr
                           onFocus={() => setActiveQuestion(idx)}
                           placeholder="Type your answer"
                           className={cn(
-                            "max-w-md border-slate-300 bg-white placeholder:text-slate-400 dark:border-border dark:bg-background",
+                            "max-w-md border-slate-300 bg-white placeholder:text-muted-foreground dark:border-border dark:bg-background",
                             a.focus,
                           )}
                         />
@@ -1858,7 +1858,7 @@ export function ReviewerQuizTaker({ quiz, accent = "teal" }: ReviewerQuizTakerPr
                   )
                 ) : q.question_type === "multi_select" ? (
                   <div className="mt-4 space-y-2">
-                    <p className="text-xs text-slate-500 dark:text-slate-400">Select all that apply</p>
+                    <p className="text-xs text-muted-foreground">Select all that apply</p>
                     {q.options.map((opt) => {
                       const selected = parseMulti(q.id ? answers[q.id] : undefined)
                       const checked = selected.includes(opt.id)
@@ -1874,9 +1874,9 @@ export function ReviewerQuizTaker({ quiz, accent = "teal" }: ReviewerQuizTakerPr
                           />
                           <Label
                             htmlFor={`${q.id}-${opt.id}`}
-                            className="flex flex-1 cursor-pointer items-center gap-1.5 font-normal leading-relaxed text-slate-700 dark:text-slate-200"
+                            className="flex flex-1 cursor-pointer items-center gap-1.5 font-normal leading-relaxed text-foreground"
                           >
-                            <span className="font-semibold uppercase text-slate-400">
+                            <span className="font-semibold uppercase text-muted-foreground">
                               {opt.id}.
                             </span>
                             <MathText text={opt.text} asMathBlock={optionLooksMath} />
@@ -1902,9 +1902,9 @@ export function ReviewerQuizTaker({ quiz, accent = "teal" }: ReviewerQuizTakerPr
                         />
                         <Label
                           htmlFor={`${q.id}-${opt.id}`}
-                          className="flex flex-1 cursor-pointer items-center gap-1.5 font-normal leading-relaxed text-slate-700 dark:text-slate-200"
+                          className="flex flex-1 cursor-pointer items-center gap-1.5 font-normal leading-relaxed text-foreground"
                         >
-                          <span className="font-semibold uppercase text-slate-400">
+                          <span className="font-semibold uppercase text-muted-foreground">
                             {opt.id}.
                           </span>
                           <MathText text={opt.text} asMathBlock={optionLooksMath} />
@@ -1931,7 +1931,7 @@ export function ReviewerQuizTaker({ quiz, accent = "teal" }: ReviewerQuizTakerPr
       </div>
 
       <div className="pointer-events-none fixed bottom-6 right-6 z-30">
-        <div className="pointer-events-auto flex h-14 w-14 items-center justify-center rounded-full bg-slate-900 text-sm font-bold text-white shadow-xl dark:bg-white dark:text-slate-900">
+        <div className="pointer-events-auto flex h-14 w-14 items-center justify-center rounded-full bg-slate-900 text-sm font-bold text-white shadow-xl dark:bg-white dark:text-foreground">
           {progress}%
         </div>
       </div>

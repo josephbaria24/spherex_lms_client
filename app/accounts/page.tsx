@@ -28,37 +28,37 @@ export default function AccountsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#e7e7e7] p-4 text-slate-950 sm:p-6 lg:p-10">
+    <div className="min-h-screen bg-background p-4 text-foreground sm:p-6 lg:p-10">
       <div className="mx-auto max-w-2xl">
         <Link
           href="/login"
-          className="mb-6 inline-flex w-fit items-center gap-2 text-sm font-medium text-slate-500 transition-colors hover:text-slate-900"
+          className="mb-6 inline-flex w-fit items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to sign in
         </Link>
 
-        <div className="rounded-[14px] border border-black/5 bg-white p-6 shadow-[0_24px_80px_rgba(15,23,42,0.12)] sm:p-8">
+        <div className="rounded-[14px] border border-border bg-card p-6 shadow-[0_24px_80px_rgba(15,23,42,0.12)] sm:p-8">
           <div className="flex items-center gap-3">
             <SphereXLogo className="h-10 w-auto" priority />
             <div className="h-8 w-px bg-slate-200" />
             <p className="text-xs font-semibold uppercase text-teal-700">PetroAcademy</p>
           </div>
 
-          <h1 className="mt-8 text-3xl font-bold text-slate-950">Sample accounts</h1>
-          <p className="mt-3 text-sm leading-6 text-slate-500">
+          <h1 className="mt-8 text-3xl font-bold text-foreground">Sample accounts</h1>
+          <p className="mt-3 text-sm leading-6 text-muted-foreground">
             Copy an email and password, then type them into the sign-in form yourself.
           </p>
 
           {process.env.NODE_ENV === "production" ? (
-            <p className="mt-8 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600">
+            <p className="mt-8 rounded-2xl border border-border bg-muted px-4 py-3 text-sm text-muted-foreground">
               Sample accounts are hidden in production.
             </p>
           ) : (
             <div className="mt-8 grid gap-3">
               {sampleUsers.map((sample) => (
-                <article key={sample.email} className="rounded-2xl border border-slate-200 px-4 py-3">
-                  <p className="text-sm font-semibold text-slate-950">{sample.label}</p>
+                <article key={sample.email} className="rounded-2xl border border-border px-4 py-3">
+                  <p className="text-sm font-semibold text-foreground">{sample.label}</p>
                   <div className="mt-2 grid gap-2 sm:grid-cols-2">
                     <Credential
                       label="Email"
@@ -95,10 +95,10 @@ function Credential({
   onCopy: () => void
 }) {
   return (
-    <div className="flex min-w-0 items-center justify-between gap-2 rounded-xl bg-slate-50 px-3 py-2">
+    <div className="flex min-w-0 items-center justify-between gap-2 rounded-xl bg-muted px-3 py-2">
       <div className="min-w-0">
-        <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">{label}</p>
-        <p className="truncate font-mono text-xs text-slate-700">{value}</p>
+        <p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">{label}</p>
+        <p className="truncate font-mono text-xs text-foreground">{value}</p>
       </div>
       <button
         type="button"

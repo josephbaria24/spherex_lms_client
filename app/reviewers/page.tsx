@@ -170,14 +170,14 @@ function ReviewersPageContent() {
       <section className="bg-gradient-to-br from-slate-50 via-orange-50/40 to-indigo-50/50 pb-12 pt-8 dark:from-background dark:via-orange-950/20 dark:to-background">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-900/5 px-4 py-1.5 text-xs font-semibold text-slate-700 dark:bg-white/10 dark:text-slate-200">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-foreground/5 px-4 py-1.5 text-xs font-semibold text-foreground dark:bg-white/10">
               <BookOpenCheck className="h-3.5 w-3.5" />
               Exam Reviewers
             </span>
-            <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl dark:text-white">
+            <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">
               Practice by subject, one card at a time
             </h1>
-            <p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-300">
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
               Each subject keeps all its parts together — English, Math, Filipino, and more —
               with its own color so you can find what you need quickly. Looking for IELTS?{" "}
               <a href="/ielts" className="font-semibold text-teal-700 underline-offset-2 hover:underline dark:text-teal-400">
@@ -188,7 +188,7 @@ function ReviewersPageContent() {
           </div>
 
           <div className="relative mx-auto mt-10 max-w-md">
-            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
               placeholder="Search subjects or parts…"
               value={query}
@@ -205,7 +205,7 @@ function ReviewersPageContent() {
             variant={mode === "quizzes" ? "default" : "outline"}
             className={
               mode === "quizzes"
-                ? "rounded-full bg-slate-800 hover:bg-slate-900 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200"
+                ? "rounded-full bg-slate-800 hover:bg-slate-900 dark:bg-white dark:text-foreground dark:hover:bg-slate-200"
                 : "rounded-full dark:border-border dark:bg-transparent dark:hover:bg-muted"
             }
             onClick={() => setMode("quizzes")}
@@ -217,7 +217,7 @@ function ReviewersPageContent() {
             variant={mode === "materials" ? "default" : "outline"}
             className={
               mode === "materials"
-                ? "rounded-full bg-slate-800 hover:bg-slate-900 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200"
+                ? "rounded-full bg-slate-800 hover:bg-slate-900 dark:bg-white dark:text-foreground dark:hover:bg-slate-200"
                 : "rounded-full dark:border-border dark:bg-transparent dark:hover:bg-muted"
             }
             onClick={() => setMode("materials")}
@@ -238,7 +238,7 @@ function ReviewersPageContent() {
 
           <TabsContent value={examTab} className="mt-0">
             {loading ? (
-              <div className="flex min-h-[240px] items-center justify-center gap-2 text-slate-500 dark:text-slate-400">
+              <div className="flex min-h-[240px] items-center justify-center gap-2 text-muted-foreground">
                 <Spinner size={28} />
                 Loading reviewers…
               </div>
@@ -249,15 +249,15 @@ function ReviewersPageContent() {
             ) : mode === "quizzes" ? (
               filteredGroups.length === 0 ? (
                 <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50 p-12 text-center dark:border-border dark:bg-muted/30">
-                  <ClipboardList className="mx-auto mb-4 h-10 w-10 text-slate-300 dark:text-slate-600" />
-                  <p className="font-medium text-slate-700 dark:text-slate-200">No subjects found</p>
-                  <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                  <ClipboardList className="mx-auto mb-4 h-10 w-10 text-muted-foreground/40" />
+                  <p className="font-medium text-foreground">No subjects found</p>
+                  <p className="mt-1 text-sm text-muted-foreground">
                     Try another exam filter, or check Files & links.
                   </p>
                 </div>
               ) : (
                 <div className="space-y-3">
-                  <p className="text-sm text-slate-500 dark:text-slate-400">
+                  <p className="text-sm text-muted-foreground">
                     {filteredGroups.length} subjects · {quizPartCount} practice parts
                   </p>
                   <div className="grid gap-6 lg:grid-cols-2">
@@ -269,9 +269,9 @@ function ReviewersPageContent() {
               )
             ) : filteredMaterials.length === 0 ? (
               <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50 p-12 text-center dark:border-border dark:bg-muted/30">
-                <BookOpenCheck className="mx-auto mb-4 h-10 w-10 text-slate-300 dark:text-slate-600" />
-                <p className="font-medium text-slate-700 dark:text-slate-200">No materials found</p>
-                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                <BookOpenCheck className="mx-auto mb-4 h-10 w-10 text-muted-foreground/40" />
+                <p className="font-medium text-foreground">No materials found</p>
+                <p className="mt-1 text-sm text-muted-foreground">
                   Admins can upload PDFs and links from the Reviewers admin page.
                 </p>
               </div>
@@ -286,7 +286,7 @@ function ReviewersPageContent() {
                       className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md dark:border-border dark:bg-card dark:hover:border-border dark:hover:shadow-black/40"
                     >
                       <div className="mb-3 flex flex-wrap items-center gap-2">
-                        <Badge className="bg-slate-800 hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-white">
+                        <Badge className="bg-slate-800 hover:bg-slate-800 dark:bg-white dark:text-foreground dark:hover:bg-white">
                           {material.exam_type}
                         </Badge>
                         {material.category ? (
@@ -296,16 +296,16 @@ function ReviewersPageContent() {
                           {isLink ? "Online link" : "Download"}
                         </Badge>
                       </div>
-                      <h2 className="text-lg font-bold text-slate-900 dark:text-white">{material.title}</h2>
+                      <h2 className="text-lg font-bold text-foreground">{material.title}</h2>
                       {material.description ? (
-                        <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                        <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-muted-foreground">
                           {material.description}
                         </p>
                       ) : (
                         <div className="flex-1" />
                       )}
                       <Button
-                        className="mt-5 w-full rounded-full bg-slate-800 hover:bg-slate-900 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200"
+                        className="mt-5 w-full rounded-full bg-slate-800 hover:bg-slate-900 dark:bg-white dark:text-foreground dark:hover:bg-slate-200"
                         disabled={busy}
                         onClick={() => handleOpenMaterial(material)}
                       >
@@ -332,12 +332,12 @@ function ReviewersPageContent() {
 
 export default function ReviewersPage() {
   return (
-    <div className="min-h-screen bg-white text-slate-800 dark:bg-background dark:text-foreground">
+    <div className="min-h-screen bg-background text-foreground">
       <LandingHeader />
       <main className="pb-16 pt-24">
         <Suspense
           fallback={
-            <div className="flex min-h-[240px] items-center justify-center gap-2 text-slate-500 dark:text-slate-400">
+            <div className="flex min-h-[240px] items-center justify-center gap-2 text-muted-foreground">
               <Spinner size={28} />
               Loading reviewers…
             </div>

@@ -313,7 +313,7 @@ export default function CoursesPage() {
       return (
         <div className="grow-empty py-8">
           <BookOpen className="mx-auto h-10 w-10 text-[#c9bfb0] dark:text-muted-foreground" />
-          <p className="mt-3 text-sm text-[#6b5c4f] dark:text-muted-foreground">
+          <p className="mt-3 text-sm text-muted-foreground">
             {search ? "No courses match your search." : "Nothing here yet."}
           </p>
         </div>
@@ -368,7 +368,7 @@ export default function CoursesPage() {
 
   if (!user) {
     return (
-      <div className="min-h-screen bg-white text-slate-800 dark:bg-background dark:text-foreground">
+      <div className="min-h-screen bg-background text-foreground">
         <LandingHeader />
         <main className="pt-24 pb-16">
           <section className="bg-gradient-to-br from-orange-50 via-rose-50/60 to-white pb-10 pt-8 dark:from-background dark:via-orange-950/20 dark:to-background">
@@ -378,16 +378,16 @@ export default function CoursesPage() {
                   <BookOpen className="h-3.5 w-3.5" />
                   Course catalog
                 </span>
-                <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl dark:text-white">
+                <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">
                   Browse courses
                 </h1>
-                <p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-300">
+                <p className="mt-4 text-base leading-relaxed text-muted-foreground">
                   Explore published courses. Sign in to enroll, or request paid access without an
                   account.
                 </p>
               </div>
               <div className="relative mx-auto mt-10 max-w-md">
-                <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                 <Input
                   placeholder="Search courses…"
                   value={search}
@@ -406,7 +406,7 @@ export default function CoursesPage() {
                 {track === "osh" ? renderGrid(catalogCourses, { catalog: true }) : null}
               </div>
             ) : (
-              <p className="mt-8 text-center text-sm text-slate-500 dark:text-slate-400">
+              <p className="mt-8 text-center text-sm text-muted-foreground">
                 Choose IELTS, OSH trainings, or Reviewers to see what is available.
               </p>
             )}
@@ -444,10 +444,10 @@ export default function CoursesPage() {
                 enrolledCourses.length === 0 && !ieltsAccess.unlocked && "hidden md:flex",
               )}
             >
-              <h2 className="text-sm font-semibold tracking-tight text-[#1c1917] dark:text-foreground">
+              <h2 className="text-sm font-semibold tracking-tight text-foreground">
                 My enrolled courses
               </h2>
-              <p className="text-xs text-[#6b5c4f] dark:text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
                 {activeCount > 0 ? `${activeCount} active` : "None yet"}
               </p>
             </div>
@@ -455,12 +455,12 @@ export default function CoursesPage() {
             {loading ? (
               <PageLoader label="Loading…" className="min-h-[20vh] py-6" />
             ) : enrolledCourses.length === 0 && !showIelts ? (
-              <p className="text-sm text-[#6b5c4f] dark:text-muted-foreground">
+              <p className="text-sm text-muted-foreground">
                 No courses yet.{" "}
                 <button
                   type="button"
                   onClick={scrollToCatalog}
-                  className="font-medium text-[#1c1917] underline underline-offset-2 dark:text-foreground"
+                  className="font-medium text-foreground underline underline-offset-2"
                 >
                   Explore the catalog
                 </button>
@@ -476,7 +476,7 @@ export default function CoursesPage() {
               <button
                 type="button"
                 onClick={scrollToCatalog}
-                className="inline-flex items-center gap-2 pt-1 text-sm font-semibold text-[#1c1917] transition hover:text-[#FF4B1A] dark:text-foreground dark:hover:text-[#FF8A6A]"
+                className="inline-flex items-center gap-2 pt-1 text-sm font-semibold text-foreground transition hover:text-[#FF4B1A] dark:hover:text-[#FF8A6A]"
               >
                 <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#FFE8E0] text-[#FF4B1A] dark:bg-[#FF4B1A]/15">
                   <Compass className="h-3.5 w-3.5" />
@@ -505,10 +505,10 @@ export default function CoursesPage() {
 
         <section id="course-catalog" className="scroll-mt-4 space-y-2">
           <div className="flex flex-wrap items-end justify-between gap-2">
-            <h2 className="text-sm font-semibold tracking-tight text-[#1c1917] dark:text-foreground">
+            <h2 className="text-sm font-semibold tracking-tight text-foreground">
               Shop courses
             </h2>
-            <p className="text-xs text-[#6b5c4f] dark:text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               {allCourses.length} in catalog · {activeCount} enrolled · {completedCourses.length} completed
             </p>
           </div>
@@ -524,7 +524,7 @@ export default function CoursesPage() {
               {track === "osh"
                 ? renderGrid(catalogCourses, { catalog: true })
                 : !track ? (
-                    <p className="text-sm text-[#6b5c4f] dark:text-muted-foreground">
+                    <p className="text-sm text-muted-foreground">
                       Choose IELTS, OSH trainings, or Reviewers.
                     </p>
                   ) : null}
@@ -536,7 +536,7 @@ export default function CoursesPage() {
                   <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#f3ede4] dark:bg-muted">
                     <BookOpen className="h-8 w-8 text-[#c9bfb0] dark:text-muted-foreground" />
                   </div>
-                  <p className="mt-3 text-sm font-medium text-[#1c1917] dark:text-foreground">
+                  <p className="mt-3 text-sm font-medium text-foreground">
                     No enrolled courses yet
                   </p>
                   <Button

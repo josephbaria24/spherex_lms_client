@@ -101,10 +101,10 @@ export function IeltsCertificatePanel() {
           <Award className="h-4 w-4" />
         </span>
         <div className="min-w-0">
-          <h2 className="text-sm font-semibold text-slate-900 sm:text-base dark:text-white">
+          <h2 className="text-sm font-semibold text-foreground sm:text-base">
             Certificate of completion
           </h2>
-          <p className="mt-0.5 text-xs leading-5 text-slate-500 dark:text-slate-400">
+          <p className="mt-0.5 text-xs leading-5 text-muted-foreground">
             Pass every published practice test while signed in. The certificate lists your scores
             and a serial number. It is not an official IELTS result.
           </p>
@@ -112,7 +112,7 @@ export function IeltsCertificatePanel() {
       </div>
 
       {authLoading || (user && loading) ? (
-        <p className="mt-4 text-sm text-slate-500">Checking your practice results…</p>
+        <p className="mt-4 text-sm text-muted-foreground">Checking your practice results…</p>
       ) : !user ? (
         <Link
           href="/login?next=/ielts"
@@ -124,10 +124,10 @@ export function IeltsCertificatePanel() {
         <div className="mt-3 space-y-3">
           <div>
             <div className="flex items-center justify-between text-sm">
-              <span className="font-medium text-slate-900 dark:text-white">
+              <span className="font-medium text-foreground">
                 {status.passed} of {status.total} practice tests passed
               </span>
-              <span className="tabular-nums text-slate-500">{pct}%</span>
+              <span className="tabular-nums text-muted-foreground">{pct}%</span>
             </div>
             <Progress
               value={pct}
@@ -140,10 +140,10 @@ export function IeltsCertificatePanel() {
               <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#FF4B1A]">
                 Issued to {status.certificate.holder_name}
               </p>
-              <p className="mt-1 font-mono text-sm font-semibold text-slate-900 dark:text-white">
+              <p className="mt-1 font-mono text-sm font-semibold text-foreground">
                 {status.certificate.serial_number}
               </p>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-xs text-muted-foreground">
                 {new Date(status.certificate.issued_at).toLocaleDateString(undefined, {
                   year: "numeric",
                   month: "long",
@@ -174,7 +174,7 @@ export function IeltsCertificatePanel() {
               {issuing ? "Issuing…" : "Get certificate"}
             </Button>
           ) : (
-            <div className="flex items-start gap-2 rounded-xl bg-[#f4f7f9] px-3 py-2.5 text-xs leading-5 text-slate-600 dark:bg-muted/40 dark:text-slate-300">
+            <div className="flex items-start gap-2 rounded-xl bg-[#f4f7f9] px-3 py-2.5 text-xs leading-5 text-muted-foreground dark:bg-muted/40">
               <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FF4B1A]" />
               <p>Pass the remaining tests to unlock your certificate.</p>
             </div>

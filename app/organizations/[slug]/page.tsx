@@ -54,7 +54,7 @@ export default function OrganizationDetailPage({
     return (
       <div className="min-h-screen bg-white dark:bg-background">
         <LandingHeader />
-        <main className="flex min-h-[50vh] items-center justify-center gap-2 pt-24 text-slate-500 dark:text-slate-400">
+        <main className="flex min-h-[50vh] items-center justify-center gap-2 pt-24 text-muted-foreground">
           <Spinner size={28} />
           Loading organization…
         </main>
@@ -79,7 +79,7 @@ export default function OrganizationDetailPage({
   const live = isOrgCatalogLive(organization.status)
 
   return (
-    <div className="min-h-screen bg-white text-slate-800 dark:bg-background dark:text-foreground">
+    <div className="min-h-screen bg-background text-foreground">
       <LandingHeader />
 
       <main className="pt-24 pb-16">
@@ -98,7 +98,7 @@ export default function OrganizationDetailPage({
           <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Link
               href="/organizations"
-              className="inline-flex items-center gap-1 text-sm text-slate-500 hover:text-teal-600 dark:text-slate-400 dark:hover:text-teal-400"
+              className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-teal-600 dark:text-muted-foreground dark:hover:text-teal-400"
             >
               <ArrowLeft className="h-4 w-4" />
               All organizations
@@ -116,7 +116,7 @@ export default function OrganizationDetailPage({
               />
               <div className="flex-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white">{organization.name}</h1>
+                  <h1 className="text-3xl font-extrabold text-foreground">{organization.name}</h1>
                   <Badge variant={live ? "default" : "secondary"}>
                     {live ? "Active on PetroAcademy" : orgStatusLabel(organization.status)}
                   </Badge>
@@ -125,9 +125,9 @@ export default function OrganizationDetailPage({
                   <p className="mt-1 text-sm font-medium text-teal-600 dark:text-teal-400">{organization.industry}</p>
                 ) : null}
                 {organization.description ? (
-                  <p className="mt-4 max-w-3xl text-slate-600 dark:text-slate-300">{organization.description}</p>
+                  <p className="mt-4 max-w-3xl text-muted-foreground">{organization.description}</p>
                 ) : null}
-                <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-slate-500 dark:text-slate-400">
+                <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
                   {organization.member_count > 0 ? (
                     <span className="flex items-center gap-1.5">
                       <Users className="h-4 w-4" />
@@ -157,21 +157,21 @@ export default function OrganizationDetailPage({
         <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
           {!live ? (
             <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50 p-12 text-center dark:border-border dark:bg-muted/30">
-              <BookOpen className="mx-auto h-10 w-10 text-slate-300 dark:text-slate-600" />
+              <BookOpen className="mx-auto h-10 w-10 text-muted-foreground/40" />
               <h2 className="mt-4 text-xl font-bold dark:text-white">Catalog coming soon</h2>
-              <p className="mt-2 text-slate-600 dark:text-slate-300">
+              <p className="mt-2 text-muted-foreground">
                 {organization.name} courses will be available on PetroAcademy as the partnership is finalized.
               </p>
             </div>
           ) : courses.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50 p-12 text-center dark:border-border dark:bg-muted/30">
-              <BookOpen className="mx-auto h-10 w-10 text-slate-300 dark:text-slate-600" />
-              <p className="text-slate-600 dark:text-slate-300">No courses published for this organization yet.</p>
+              <BookOpen className="mx-auto h-10 w-10 text-muted-foreground/40" />
+              <p className="text-muted-foreground">No courses published for this organization yet.</p>
             </div>
           ) : (
             <>
-              <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white">Course catalog</h2>
-              <p className="mt-2 text-slate-600 dark:text-slate-300">
+              <h2 className="text-2xl font-extrabold text-foreground">Course catalog</h2>
+              <p className="mt-2 text-muted-foreground">
                 {courses.length} program{courses.length === 1 ? "" : "s"} from {organization.name}
               </p>
               <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -197,7 +197,7 @@ function PublicCourseCard({ course }: { course: PublicOrganizationCourse }) {
           <img src={cover} alt="" className="h-full w-full object-cover" />
         ) : (
           <div className="flex h-full items-center justify-center">
-            <BookOpen className="h-10 w-10 text-slate-300 dark:text-slate-600" />
+            <BookOpen className="h-10 w-10 text-muted-foreground/40" />
           </div>
         )}
       </div>
@@ -207,11 +207,11 @@ function PublicCourseCard({ course }: { course: PublicOrganizationCourse }) {
             {course.category}
           </Badge>
         ) : null}
-        <h3 className="mt-2 font-bold leading-snug text-slate-900 dark:text-white">{course.title}</h3>
+        <h3 className="mt-2 font-bold leading-snug text-foreground">{course.title}</h3>
         {course.description ? (
-          <p className="mt-2 line-clamp-2 text-xs text-slate-500 dark:text-slate-400">{course.description}</p>
+          <p className="mt-2 line-clamp-2 text-xs text-muted-foreground">{course.description}</p>
         ) : null}
-        <div className="mt-3 flex flex-wrap items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
+        <div className="mt-3 flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
           {course.lessons > 0 ? (
             <span className="flex items-center gap-1">
               <BookOpen className="h-3.5 w-3.5" />

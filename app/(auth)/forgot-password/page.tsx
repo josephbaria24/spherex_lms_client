@@ -32,31 +32,31 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#e7e7e7] p-4 text-slate-950">
-      <div className="w-full max-w-md rounded-[14px] border border-black/5 bg-white p-8 shadow-lg">
+    <div className="flex min-h-screen items-center justify-center bg-background p-4 text-foreground">
+      <div className="w-full max-w-md rounded-[14px] border border-border bg-card p-8 shadow-lg">
         <Link
           href="/login"
-          className="mb-6 inline-flex items-center gap-2 text-sm text-slate-500 hover:text-slate-900"
+          className="mb-6 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to login
         </Link>
         <SphereXLogo className="mb-6 h-10 w-auto" />
-        <h1 className="text-2xl font-bold text-slate-950">Forgot password</h1>
-        <p className="mt-2 text-sm text-slate-500">
+        <h1 className="text-2xl font-bold text-foreground">Forgot password</h1>
+        <p className="mt-2 text-sm text-muted-foreground">
           Enter your account email and we will send a reset link if it exists.
         </p>
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="email" className="text-slate-700">
+            <Label htmlFor="email" className="text-muted-foreground">
               Email
             </Label>
             <div className="relative">
-              <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
                 id="email"
                 type="email"
-                className="h-11 rounded-full border-slate-300 bg-white pl-10 text-slate-950 shadow-none placeholder:text-slate-400 focus-visible:ring-teal-500 dark:bg-white dark:text-slate-950"
+                className="h-11 rounded-full border-border bg-background pl-10 text-foreground shadow-none placeholder:text-muted-foreground focus-visible:ring-teal-500"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}

@@ -51,14 +51,14 @@ export default function PublicCertificatesPage() {
   }, [])
 
   return (
-    <div className="min-h-screen bg-[#fbfbfb] text-neutral-950 dark:bg-background dark:text-foreground">
+    <div className="min-h-screen bg-background text-foreground">
       <LandingHeader />
       <main className="mx-auto max-w-5xl px-4 pb-20 pt-28">
         <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#FF4B1A]">
           PetroAcademy
         </p>
         <h1 className="mt-2 text-3xl font-semibold tracking-tight">Certificate tracker</h1>
-        <p className="mt-2 max-w-2xl text-sm leading-6 text-neutral-500 dark:text-muted-foreground">
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
           Look up your own certificate by serial number or name. Certificate records are not listed
           publicly.
         </p>
@@ -95,7 +95,7 @@ export default function PublicCertificatesPage() {
           }}
         >
           <div className="relative flex-1">
-            <Search className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" />
+            <Search className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
@@ -114,7 +114,7 @@ export default function PublicCertificatesPage() {
             <div className="overflow-x-auto">
               <table className="w-full">
                 <thead>
-                  <tr className="border-b border-[#ebe4da] text-left text-xs uppercase tracking-wide text-neutral-500 dark:border-border">
+                  <tr className="border-b border-[#ebe4da] text-left text-xs uppercase tracking-wide text-muted-foreground dark:border-border">
                     <th className="px-4 py-3 font-semibold">Serial</th>
                     <th className="px-4 py-3 font-semibold">Learner</th>
                     <th className="px-4 py-3 font-semibold">Training</th>
@@ -125,13 +125,13 @@ export default function PublicCertificatesPage() {
                 <tbody>
                   {loading ? (
                     <tr>
-                      <td colSpan={5} className="px-4 py-12 text-center text-sm text-neutral-500">
+                      <td colSpan={5} className="px-4 py-12 text-center text-sm text-muted-foreground">
                         Searching…
                       </td>
                     </tr>
                   ) : rows.length === 0 ? (
                     <tr>
-                      <td colSpan={5} className="px-4 py-12 text-center text-sm text-neutral-500">
+                      <td colSpan={5} className="px-4 py-12 text-center text-sm text-muted-foreground">
                         No certificates matched that search.
                       </td>
                     </tr>
@@ -160,7 +160,7 @@ export default function PublicCertificatesPage() {
                                 : "PetroAcademy"}
                           </Badge>
                         </td>
-                        <td className="px-4 py-3 text-sm text-neutral-500">
+                        <td className="px-4 py-3 text-sm text-muted-foreground">
                           {new Date(row.issued_at).toLocaleDateString(undefined, {
                             year: "numeric",
                             month: "short",
@@ -175,12 +175,12 @@ export default function PublicCertificatesPage() {
             </div>
           </div>
         ) : (
-          <p className="mt-8 rounded-2xl border border-dashed border-[#ebe4da] bg-white/70 px-4 py-10 text-center text-sm text-neutral-500 dark:border-border dark:bg-card/50">
+          <p className="mt-8 rounded-2xl border border-dashed border-[#ebe4da] bg-white/70 px-4 py-10 text-center text-sm text-muted-foreground dark:border-border dark:bg-card/50">
             Enter your name or serial above to find your certificate.
           </p>
         )}
 
-        <p className="mt-4 text-xs text-neutral-500">
+        <p className="mt-4 text-xs text-muted-foreground">
           Direct verify link:{" "}
           <Link href="/verify" className="font-medium text-[#FF4B1A] hover:underline">
             /verify

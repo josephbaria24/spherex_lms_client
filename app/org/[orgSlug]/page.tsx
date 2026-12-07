@@ -183,7 +183,7 @@ export default function OrgAdminDashboardPage() {
                   />
                   <div className="min-w-0 space-y-2">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h2 className="truncate text-xl font-extrabold tracking-[-0.03em] text-neutral-950 dark:text-foreground md:text-2xl">
+                      <h2 className="truncate text-xl font-extrabold tracking-[-0.03em] text-foreground md:text-2xl">
                         {org.name}
                       </h2>
                       {statusLabel ? (
@@ -198,16 +198,16 @@ export default function OrgAdminDashboardPage() {
                         </span>
                       ) : null}
                     </div>
-                    <p className="text-sm text-neutral-500 dark:text-muted-foreground">
+                    <p className="text-sm text-muted-foreground">
                       {[org.industry, `/${org.slug}`].filter(Boolean).join(" · ")}
                     </p>
                     {capacityPct != null && memberLimit != null ? (
                       <div className="max-w-sm space-y-1.5 pt-1">
                         <div className="flex items-center justify-between gap-3 text-xs">
-                          <span className="font-medium text-neutral-600 dark:text-muted-foreground">
+                          <span className="font-medium text-muted-foreground">
                             Member capacity
                           </span>
-                          <span className="font-semibold tabular-nums text-neutral-900 dark:text-foreground">
+                          <span className="font-semibold tabular-nums text-foreground">
                             {data.stats.members} / {memberLimit}
                           </span>
                         </div>
@@ -231,7 +231,7 @@ export default function OrgAdminDashboardPage() {
 
                 <Link
                   href={orgRoute(slug, "settings")}
-                  className="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-neutral-200 bg-white px-4 py-2 text-sm font-semibold text-neutral-900 transition hover:border-[#FFD8C8] hover:bg-[#FFF8F5] dark:border-border dark:bg-card dark:text-foreground dark:hover:border-[#FF4B1A]/35"
+                  className="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-neutral-200 bg-white px-4 py-2 text-sm font-semibold text-foreground transition hover:border-[#FFD8C8] hover:bg-[#FFF8F5] dark:border-border dark:bg-card dark:text-foreground dark:hover:border-[#FF4B1A]/35"
                 >
                   <Settings2 className="h-4 w-4 stroke-[1.5]" />
                   Settings
@@ -261,14 +261,14 @@ export default function OrgAdminDashboardPage() {
                           </p>
                           <p
                             className={`mt-1 font-mono text-2xl font-bold tracking-tight md:text-3xl ${
-                              isDark ? "text-white" : "text-[#1c1917] dark:text-foreground"
+                              isDark ? "text-white" : "text-foreground"
                             }`}
                           >
                             {String(stat.value).padStart(2, "0")}
                           </p>
                           <p
                             className={`mt-1 text-[11px] font-medium ${
-                              isDark ? "text-white/70" : "text-neutral-500 dark:text-muted-foreground"
+                              isDark ? "text-white/70" : "text-muted-foreground"
                             }`}
                           >
                             {stat.caption}
@@ -294,10 +294,10 @@ export default function OrgAdminDashboardPage() {
               <section className="grow-card p-5 lg:col-span-3 md:p-6">
                 <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
                   <div>
-                    <h3 className="text-sm font-semibold tracking-tight text-neutral-950 dark:text-foreground">
+                    <h3 className="text-sm font-semibold tracking-tight text-foreground">
                       Join codes
                     </h3>
-                    <p className="mt-1 text-xs text-neutral-500 dark:text-muted-foreground">
+                    <p className="mt-1 text-xs text-muted-foreground">
                       Share these so people can join {org.name}
                     </p>
                   </div>
@@ -332,11 +332,11 @@ export default function OrgAdminDashboardPage() {
                         key={item.key}
                         className="rounded-2xl border border-[#ebe4da] bg-[#faf8f5] p-4 dark:border-border dark:bg-muted/30"
                       >
-                        <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-neutral-500 dark:text-muted-foreground">
+                        <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
                           {item.label}
                         </p>
                         <div className="mt-2 flex items-center justify-between gap-2">
-                          <p className="truncate font-mono text-lg font-bold tracking-wider text-neutral-950 dark:text-foreground">
+                          <p className="truncate font-mono text-lg font-bold tracking-wider text-foreground">
                             {item.code ?? "—"}
                           </p>
                           <Button
@@ -353,7 +353,7 @@ export default function OrgAdminDashboardPage() {
                             </span>
                           </Button>
                         </div>
-                        <p className="mt-2 text-xs text-neutral-500 dark:text-muted-foreground">
+                        <p className="mt-2 text-xs text-muted-foreground">
                           {item.hint}
                         </p>
                       </div>
@@ -363,7 +363,7 @@ export default function OrgAdminDashboardPage() {
               </section>
 
               <section className="grow-card p-5 lg:col-span-2 md:p-6">
-                <h3 className="mb-4 text-sm font-semibold tracking-tight text-neutral-950 dark:text-foreground">
+                <h3 className="mb-4 text-sm font-semibold tracking-tight text-foreground">
                   Quick actions
                 </h3>
                 <div className="grid gap-2.5">
@@ -377,10 +377,10 @@ export default function OrgAdminDashboardPage() {
                         <action.icon className="h-4 w-4 stroke-[1.5]" />
                       </div>
                       <div className="min-w-0">
-                        <p className="text-sm font-semibold tracking-tight text-neutral-950 dark:text-foreground">
+                        <p className="text-sm font-semibold tracking-tight text-foreground">
                           {action.title}
                         </p>
-                        <p className="text-xs leading-snug text-neutral-500 dark:text-muted-foreground">
+                        <p className="text-xs leading-snug text-muted-foreground">
                           {action.desc}
                         </p>
                       </div>

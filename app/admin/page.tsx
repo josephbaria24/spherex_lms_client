@@ -127,7 +127,7 @@ export default function AdminDashboardPage() {
                           {stat.title}
                         </p>
                         <p
-                          className={`mt-1 text-2xl font-bold tracking-tight ${isDark ? "text-white" : "text-[#1c1917] dark:text-foreground"}`}
+                          className={`mt-1 text-2xl font-bold tracking-tight ${isDark ? "text-white" : "text-foreground"}`}
                         >
                           {stat.value}
                         </p>
@@ -152,7 +152,7 @@ export default function AdminDashboardPage() {
               <Card className="premium-card border border-neutral-200/80 shadow-none">
                 <CardContent className="p-5">
                   <div className="mb-5 flex items-center justify-between">
-                    <h2 className="flex items-center gap-2 text-sm font-semibold tracking-tight text-neutral-950 dark:text-foreground">
+                    <h2 className="flex items-center gap-2 text-sm font-semibold tracking-tight text-foreground">
                       <Activity className="h-4 w-4 stroke-[1.5] text-[#FF4B1A]" />
                       Recent Activity
                     </h2>
@@ -189,7 +189,7 @@ export default function AdminDashboardPage() {
 
               <Card className="premium-card border border-neutral-200/80 shadow-none">
                 <CardContent className="p-5">
-                  <h2 className="mb-5 text-sm font-semibold tracking-tight text-neutral-950 dark:text-foreground">
+                  <h2 className="mb-5 text-sm font-semibold tracking-tight text-foreground">
                     Quick Actions
                   </h2>
                   <div className="grid gap-2.5">
@@ -234,10 +234,10 @@ export default function AdminDashboardPage() {
                           <action.icon className="h-4 w-4 stroke-[1.5]" />
                         </div>
                         <div className="min-w-0">
-                          <p className="text-sm font-semibold tracking-tight text-neutral-950 dark:text-foreground">
+                          <p className="text-sm font-semibold tracking-tight text-foreground">
                             {action.title}
                           </p>
-                          <p className="text-xs leading-snug text-neutral-500 dark:text-muted-foreground">
+                          <p className="text-xs leading-snug text-muted-foreground">
                             {action.desc}
                           </p>
                         </div>

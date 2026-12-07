@@ -68,24 +68,24 @@ export default function ChangePasswordPage() {
   }
 
   const inputClass =
-    "h-11 rounded-full border-slate-300 bg-white pr-12 text-slate-950 shadow-none placeholder:text-slate-400 focus-visible:ring-teal-500 dark:bg-white dark:text-slate-950"
+    "h-11 rounded-full border-border bg-background pr-12 text-foreground shadow-none placeholder:text-muted-foreground focus-visible:ring-teal-500"
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#e7e7e7] p-4 text-slate-950">
-      <div className="w-full max-w-md rounded-[14px] border border-black/5 bg-white p-8 shadow-lg">
+    <div className="flex min-h-screen items-center justify-center bg-background p-4 text-foreground">
+      <div className="w-full max-w-md rounded-[14px] border border-border bg-card p-8 shadow-lg">
         <SphereXLogo className="mb-6 h-10 w-auto" />
-        <h1 className="text-2xl font-bold text-slate-950">
+        <h1 className="text-2xl font-bold text-foreground">
           {forced ? "Set a new password" : "Change password"}
         </h1>
         {forced ? (
-          <p className="mt-2 text-sm text-slate-500">
+          <p className="mt-2 text-sm text-muted-foreground">
             Your account was created with a temporary password. Choose a new one to continue.
           </p>
         ) : null}
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           {!forced ? (
             <div className="space-y-2">
-              <Label htmlFor="current" className="text-slate-700">
+              <Label htmlFor="current" className="text-muted-foreground">
                 Current password
               </Label>
               <div className="relative">
@@ -101,7 +101,7 @@ export default function ChangePasswordPage() {
                 />
                 <button
                   type="button"
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 transition-colors hover:text-slate-900"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors hover:text-foreground"
                   onClick={() => setShowCurrent((v) => !v)}
                   aria-label={showCurrent ? "Hide current password" : "Show current password"}
                 >
@@ -111,7 +111,7 @@ export default function ChangePasswordPage() {
             </div>
           ) : null}
           <div className="space-y-2">
-            <Label htmlFor="new" className="text-slate-700">
+            <Label htmlFor="new" className="text-muted-foreground">
               New password
             </Label>
             <div className="relative">
@@ -128,7 +128,7 @@ export default function ChangePasswordPage() {
               />
               <button
                 type="button"
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 transition-colors hover:text-slate-900"
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors hover:text-foreground"
                 onClick={() => setShowNew((v) => !v)}
                 aria-label={showNew ? "Hide new password" : "Show new password"}
               >
@@ -137,7 +137,7 @@ export default function ChangePasswordPage() {
             </div>
           </div>
           <div className="space-y-2">
-            <Label htmlFor="confirm" className="text-slate-700">
+            <Label htmlFor="confirm" className="text-muted-foreground">
               Confirm new password
             </Label>
             <div className="relative">
@@ -154,7 +154,7 @@ export default function ChangePasswordPage() {
               />
               <button
                 type="button"
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 transition-colors hover:text-slate-900"
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors hover:text-foreground"
                 onClick={() => setShowConfirm((v) => !v)}
                 aria-label={showConfirm ? "Hide confirm password" : "Show confirm password"}
               >

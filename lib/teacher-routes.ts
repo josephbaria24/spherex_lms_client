@@ -6,6 +6,7 @@ import {
   Users,
   ClipboardCheck,
   FileText,
+  Boxes,
   CalendarDays,
   BarChart3,
   Mail,
@@ -96,6 +97,7 @@ export function isTeacherNavHrefActive(
 
 export function buildIeltsTeacherNav(): TeacherNavItem[] {
   return [
+    { label: "Inventory", icon: Boxes, href: "/teacher/ielts?view=inventory" },
     { label: "Materials", icon: FileText, href: "/teacher/ielts?view=materials" },
     { label: "Learners", icon: Users, href: "/teacher/ielts?view=progress" },
     { label: "Results", icon: BarChart3, href: "/teacher/ielts?view=results" },

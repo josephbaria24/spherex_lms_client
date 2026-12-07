@@ -334,7 +334,7 @@ export default function AdminCoursesPage() {
 
         <div className="flex flex-col gap-3 rounded-2xl border border-neutral-200/80 bg-[#fbfbfb] p-3 md:flex-row md:items-end dark:border-border dark:bg-muted/20">
           <div className="relative flex-1">
-            <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" />
+            <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
               name="course-search"
               type="search"
@@ -351,7 +351,7 @@ export default function AdminCoursesPage() {
           </div>
           <div className="flex flex-wrap gap-3">
             <div className="space-y-1">
-              <Label className="text-[11px] font-semibold uppercase tracking-[0.12em] text-neutral-400">
+              <Label className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
                 Organization
               </Label>
               <Select value={selectedOrg} onValueChange={setSelectedOrg}>
@@ -371,7 +371,7 @@ export default function AdminCoursesPage() {
             </div>
             {categories.length > 0 && (
               <div className="space-y-1">
-                <Label className="text-[11px] font-semibold uppercase tracking-[0.12em] text-neutral-400">
+                <Label className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
                   Category
                 </Label>
                 <Select value={selectedCategory} onValueChange={setSelectedCategory}>
@@ -400,8 +400,8 @@ export default function AdminCoursesPage() {
               <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FFE8E0] text-[#FF4B1A]">
                 <BookOpen className="h-5 w-5" />
               </div>
-              <p className="mt-4 font-semibold text-neutral-950 dark:text-foreground">No courses found</p>
-              <p className="mt-1 text-sm text-neutral-500">
+              <p className="mt-4 font-semibold text-foreground">No courses found</p>
+              <p className="mt-1 text-sm text-muted-foreground">
                 {courses.length === 0
                   ? "Create a course and assign it to an organization."
                   : "Try adjusting your filters."}
@@ -430,7 +430,7 @@ export default function AdminCoursesPage() {
                   )}
                   <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
                     {course.organization_name ? (
-                      <span className="rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-semibold text-neutral-700 shadow-sm">
+                      <span className="rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-semibold text-foreground shadow-sm">
                         {course.organization_name}
                       </span>
                     ) : (
@@ -450,7 +450,7 @@ export default function AdminCoursesPage() {
                         <Button
                           variant="ghost"
                           size="icon"
-                          className="h-8 w-8 rounded-full bg-white/95 text-neutral-700 shadow-sm hover:bg-white hover:text-neutral-950"
+                          className="h-8 w-8 rounded-full bg-white/95 text-foreground shadow-sm hover:bg-white hover:text-foreground"
                         >
                           <MoreVertical className="h-4 w-4" />
                         </Button>
@@ -478,7 +478,7 @@ export default function AdminCoursesPage() {
 
                 <div className="flex flex-1 flex-col p-4 sm:p-5">
                   <div className="flex items-start justify-between gap-3">
-                    <h3 className="line-clamp-2 text-[15px] font-semibold leading-snug tracking-tight text-neutral-950 dark:text-foreground">
+                    <h3 className="line-clamp-2 text-[15px] font-semibold leading-snug tracking-tight text-foreground">
                       {course.title}
                     </h3>
                     <span className="shrink-0 text-sm font-bold text-[#FF4B1A]">
@@ -486,11 +486,11 @@ export default function AdminCoursesPage() {
                     </span>
                   </div>
 
-                  <p className="mt-2 line-clamp-2 min-h-10 whitespace-pre-line text-sm leading-6 text-neutral-500">
+                  <p className="mt-2 line-clamp-2 min-h-10 whitespace-pre-line text-sm leading-6 text-muted-foreground">
                     {course.description || "\u00A0"}
                   </p>
 
-                  <div className="mt-4 flex flex-wrap gap-3 text-xs text-neutral-500">
+                  <div className="mt-4 flex flex-wrap gap-3 text-xs text-muted-foreground">
                     <span className="inline-flex items-center gap-1">
                       <Users className="h-3.5 w-3.5 text-[#FF4B1A]" />
                       {course.enrolled_count ?? 0} enrolled

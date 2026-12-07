@@ -81,7 +81,7 @@ export function CourseCard({
         ) : null}
         <div className="absolute left-2 top-2 flex max-w-[calc(100%-1rem)] sm:left-3 sm:top-3">
           {course.organizationName ? (
-            <span className="truncate rounded-full bg-white/95 px-2 py-0.5 text-[9px] font-semibold text-neutral-700 shadow-sm sm:px-2.5 sm:py-1 sm:text-[10px]">
+            <span className="truncate rounded-full bg-white/95 px-2 py-0.5 text-[9px] font-semibold text-foreground shadow-sm dark:bg-background/95 sm:px-2.5 sm:py-1 sm:text-[10px]">
               {course.organizationName}
             </span>
           ) : null}
@@ -89,15 +89,15 @@ export function CourseCard({
       </div>
       <div className="flex flex-1 flex-col p-2 sm:p-5">
         <div className="flex items-start justify-between gap-1.5 sm:gap-3">
-          <h3 className="line-clamp-2 min-w-0 text-xs font-semibold leading-4 tracking-tight text-neutral-950 sm:text-[15px] sm:leading-snug dark:text-foreground">
+          <h3 className="line-clamp-2 min-w-0 text-xs font-semibold leading-4 tracking-tight text-foreground sm:text-[15px] sm:leading-snug">
             {course.title}
           </h3>
           <CatalogPrice cents={course.priceCents ?? 0} />
         </div>
-        <p className="mt-1 line-clamp-1 text-[10px] leading-4 text-neutral-500 sm:mt-2 sm:line-clamp-2 sm:min-h-10 sm:text-sm sm:leading-6 dark:text-muted-foreground">
+        <p className="mt-1 line-clamp-1 text-[10px] leading-4 text-muted-foreground sm:mt-2 sm:line-clamp-2 sm:min-h-10 sm:text-sm sm:leading-6">
           {course.description || "\u00A0"}
         </p>
-        <p className="mt-1 truncate text-[10px] text-neutral-500 sm:mt-4 sm:text-xs dark:text-muted-foreground">
+        <p className="mt-1 truncate text-[10px] text-muted-foreground sm:mt-4 sm:text-xs">
           <span>{course.enrolledCount} enrolled</span>
           {course.lessonCount != null ? <span> · {course.lessonCount} lessons</span> : null}
           {course.category ? <span> · {course.category}</span> : null}
@@ -135,7 +135,7 @@ export function CourseCard({
       </div>
       <div className="flex flex-1 flex-col gap-3 p-4">
         <div className="flex items-start justify-between gap-3">
-          <h3 className="line-clamp-2 text-[15px] font-semibold leading-snug text-neutral-950 dark:text-foreground">
+          <h3 className="line-clamp-2 text-[15px] font-semibold leading-snug text-foreground">
             {course.title}
           </h3>
           <CatalogPrice cents={course.priceCents ?? 0} />
@@ -156,7 +156,7 @@ export function CourseCard({
             />
           </div>
         </div>
-        <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-neutral-500 dark:text-muted-foreground">
+        <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">
           {course.lessonCount != null ? (
             <span className="inline-flex items-center gap-1">
               <ListOrdered className="h-3.5 w-3.5 text-[#FF4B1A]" />
@@ -199,14 +199,14 @@ export function CourseCard({
       </div>
       <div className="min-w-0 flex-1 py-0.5 pr-1">
         <div className="flex items-start justify-between gap-2">
-          <h3 className="line-clamp-1 text-sm font-semibold text-neutral-950 dark:text-foreground">
+          <h3 className="line-clamp-1 text-sm font-semibold text-foreground">
             {course.title}
           </h3>
           <span className="shrink-0 text-xs font-bold text-[#FF4B1A]">
             {formatCoursePrice(course.priceCents ?? 0)}
           </span>
         </div>
-        <p className="mt-0.5 text-[11px] text-neutral-500">
+        <p className="mt-0.5 text-[11px] text-muted-foreground">
           {isCompleted ? "Completed" : `Enrolled · ${course.progress ?? 0}%`}
         </p>
         {course.certificatePending ? (
@@ -250,7 +250,7 @@ export function CourseCard({
           )}
         />
         <div className="absolute right-3 top-3 flex flex-col items-end gap-1.5">
-          <span className="grow-badge bg-white/90 text-[#1c1917] dark:bg-card">
+          <span className="grow-badge bg-white/90 text-foreground dark:bg-card">
             {formatCoursePrice(course.priceCents ?? 0)}
           </span>
           {course.isEnrolled ? (
@@ -267,18 +267,18 @@ export function CourseCard({
         </div>
         <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4">
           <span className="grow-badge mb-1 sm:mb-2">{course.category}</span>
-          <h3 className="line-clamp-2 h-10 text-base font-bold leading-5 tracking-tight text-[#1c1917] transition-colors group-hover:text-[#e85d4a] sm:h-12 sm:text-lg sm:leading-6 dark:text-foreground">
+          <h3 className="line-clamp-2 h-10 text-base font-bold leading-5 tracking-tight text-foreground transition-colors group-hover:text-[#e85d4a] sm:h-12 sm:text-lg sm:leading-6">
             {course.title}
           </h3>
         </div>
       </div>
 
       <div className="space-y-2 p-3 sm:space-y-3 sm:p-5">
-        <p className="line-clamp-2 h-10 text-sm leading-5 text-[#6b5c4f] dark:text-muted-foreground">
+        <p className="line-clamp-2 h-10 text-sm leading-5 text-muted-foreground">
           {course.description}
         </p>
 
-        <div className="flex h-5 items-center gap-2 overflow-hidden whitespace-nowrap text-[11px] text-[#8a7d72] sm:gap-3 sm:text-xs dark:text-muted-foreground">
+        <div className="flex h-5 items-center gap-2 overflow-hidden whitespace-nowrap text-[11px] text-muted-foreground sm:gap-3 sm:text-xs">
           <div className="flex items-center gap-1">
             <Clock className="h-3.5 w-3.5" />
             <span className="truncate">{course.duration}</span>
@@ -295,7 +295,7 @@ export function CourseCard({
 
         {showProgress && course.progress !== undefined ? (
           <div className="space-y-2 pt-1">
-            <div className="flex items-center justify-between text-xs text-[#6b5c4f] dark:text-muted-foreground">
+            <div className="flex items-center justify-between text-xs text-muted-foreground">
               <span>Progress</span>
               <div className="flex items-center gap-2">
                 {isCompleted ? (
@@ -304,7 +304,7 @@ export function CourseCard({
                     Completed
                   </span>
                 ) : null}
-                <span className="font-semibold text-[#1c1917] dark:text-foreground">
+                <span className="font-semibold text-foreground">
                   {course.progress}%
                 </span>
               </div>

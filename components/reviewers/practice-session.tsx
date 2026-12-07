@@ -3,6 +3,14 @@
 import { Spinner } from "@/components/ui/spinner"
 import { useEffect, useState } from "react"
 import Link from "next/link"
+import { Lock } from "lucide-react"
+import { useAuth } from "@/app/provider"
+import { apiGet } from "@/lib/api"
+import {
+  inventoryItemForPracticeTitle,
+  isDeployedInventoryItem,
+} from "@/lib/ielts-academic-materials"
+import { isAdmin, isIeltsTeacher } from "@/lib/roles"
 
 import {
   HiArrowLeft,
@@ -71,9 +79,12 @@ type PracticeSessionProps = {
 }
 
 export function PracticeSession({ quizId, backHref, backLabel }: PracticeSessionProps) {
+  const { user, loading: authLoading } = useAuth()
   const [quiz, setQuiz] = useState<PublicReviewerQuizDetail | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [deployGate, setDeployGate] = useState<"unknown" | "open" | "closed">("unknown")
+  const staff = isAdmin(user?.role) || isIeltsTeacher(user?.role, user?.teaching_field)
 
   useEffect(() => {
     let cancelled = false
@@ -95,6 +106,35 @@ export function PracticeSession({ quizId, backHref, backLabel }: PracticeSession
       cancelled = true
     }
   }, [quizId])
+
+  useEffect(() => {
+    if (!quiz || authLoading) return
+    const item = inventoryItemForPracticeTitle(quiz.title)
+    if (!item?.mockId || staff) {
+      setDeployGate("open")
+      return
+    }
+    let cancelled = false
+    setDeployGate("unknown")
+    apiGet<{ mock_session_open?: boolean; open_mock_ids?: string[] }>(
+      "/reviewers/ielts/answer-keys",
+    )
+      .then((data) => {
+        if (cancelled) return
+        const open = isDeployedInventoryItem(
+          item,
+          data.mock_session_open === true,
+          Array.isArray(data.open_mock_ids) ? data.open_mock_ids : [],
+        )
+        setDeployGate(open ? "open" : "closed")
+      })
+      .catch(() => {
+        if (!cancelled) setDeployGate("closed")
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [authLoading, quiz, staff])
 
   const skill = quiz ? skillFromQuiz(quiz) : null
   const SkillIcon = skill?.Icon ?? HiNote
@@ -119,7 +159,7 @@ export function PracticeSession({ quizId, backHref, backLabel }: PracticeSession
   return (
     <div
       className={cn(
-        "relative min-h-screen overflow-hidden text-slate-800 dark:bg-background dark:text-foreground",
+        "relative min-h-screen overflow-hidden bg-background text-foreground",
         isReadingMock ? "bg-[#f7f8fa]" : "bg-[#f4f7f9]",
       )}
     >
@@ -156,7 +196,7 @@ export function PracticeSession({ quizId, backHref, backLabel }: PracticeSession
       >
         <Link
           href={backHref}
-          className="group inline-flex items-center gap-2 text-sm font-medium text-slate-600 transition-colors hover:text-teal-700 dark:text-slate-300 dark:hover:text-teal-400"
+          className="group inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-teal-700 dark:hover:text-teal-400"
         >
           <span className="flex h-8 w-8 items-center justify-center rounded-full border border-slate-200/80 bg-white shadow-sm transition-colors group-hover:border-teal-300 group-hover:bg-teal-50 dark:border-border dark:bg-card dark:group-hover:border-teal-800 dark:group-hover:bg-teal-950/40">
             <HiArrowLeft className="h-3.5 w-3.5" />
@@ -164,8 +204,8 @@ export function PracticeSession({ quizId, backHref, backLabel }: PracticeSession
           {backLabel}
         </Link>
 
-        {loading ? (
-          <div className="mt-20 flex flex-col items-center justify-center gap-3 text-slate-500 dark:text-slate-400">
+        {loading || (quiz && inventoryItemForPracticeTitle(quiz.title)?.mockId && deployGate === "unknown") ? (
+          <div className="mt-20 flex flex-col items-center justify-center gap-3 text-muted-foreground">
             <Spinner size={32} />
             <p className="text-sm tracking-wide">Preparing your session…</p>
           </div>
@@ -173,19 +213,31 @@ export function PracticeSession({ quizId, backHref, backLabel }: PracticeSession
           <div className="mt-12 rounded-2xl border border-red-200 bg-red-50 px-6 py-10 text-center text-red-700 shadow-sm dark:border-red-900/50 dark:bg-red-950/40 dark:text-red-300">
             {error ?? "Quiz not found"}
           </div>
+        ) : deployGate === "closed" ? (
+          <div className="mt-12 rounded-2xl border border-slate-200 bg-white px-6 py-10 text-center shadow-sm dark:border-border dark:bg-card">
+            <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#FFE8E0] text-[#FF4B1A]">
+              <Lock className="h-5 w-5" />
+            </span>
+            <h1 className="mt-4 text-xl font-semibold text-foreground">
+              This mock is not deployed
+            </h1>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">
+              Your trainer chooses which papers are open. This one is still in stock.
+            </p>
+          </div>
         ) : isReadingMock ? (
           <div className="mt-6 animate-in fade-in slide-in-from-bottom-2 duration-500">
             <header className="space-y-3">
               <div>
-                <h1 className="text-2xl font-bold uppercase tracking-tight text-[#1e1b4b] sm:text-3xl">
+                <h1 className="text-2xl font-bold uppercase tracking-tight text-foreground sm:text-3xl">
                   {readingTitle}
                 </h1>
-                <p className="mt-2 flex items-center gap-2 text-sm text-slate-500">
+                <p className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
                   <span className="inline-block h-2.5 w-2.5 rounded-full bg-[#FF4B1A]" aria-hidden />
                   Petrosphere • {readingDate}
                 </p>
               </div>
-              <div className="bg-slate-200/70 px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-600 sm:text-xs">
+              <div className="bg-slate-200/70 px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground sm:text-xs">
                 IELTS Academic Mock Exam 1 &gt; {readingTitle}
               </div>
             </header>
@@ -213,17 +265,17 @@ export function PracticeSession({ quizId, backHref, backLabel }: PracticeSession
                     {skill ? ` · ${skill.label}` : ""}
                   </span>
                   {quiz.category ? (
-                    <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[11px] font-medium tracking-wide text-slate-600 dark:border-border dark:bg-muted dark:text-slate-300">
+                    <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[11px] font-medium tracking-wide text-muted-foreground dark:border-border dark:bg-muted text-muted-foreground">
                       {quiz.category}
                     </span>
                   ) : null}
                 </div>
 
-                <h1 className="mt-4 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+                <h1 className="mt-4 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
                   {quiz.title}
                 </h1>
                 {quiz.description ? (
-                  <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
                     {quiz.description}
                   </p>
                 ) : null}
@@ -272,7 +324,7 @@ function MetaChip({
   iconClass: string
 }) {
   return (
-    <span className="inline-flex items-center gap-2 rounded-xl border border-slate-200/90 bg-gradient-to-b from-white to-slate-50 px-3 py-2 text-xs font-medium text-slate-700 shadow-sm dark:border-border dark:from-card dark:to-muted dark:text-slate-200">
+    <span className="inline-flex items-center gap-2 rounded-xl border border-border/90 bg-gradient-to-b from-card to-muted px-3 py-2 text-xs font-medium text-foreground shadow-sm">
       <Icon className={cn("h-3.5 w-3.5", iconClass)} />
       {label}
     </span>

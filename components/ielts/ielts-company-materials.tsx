@@ -15,9 +15,8 @@ import {
 } from "@/components/icons/hugeicons"
 import {
   IELTS_ACADEMIC_KEYS,
-  IELTS_ACADEMIC_MOCKS,
   IELTS_ACADEMIC_SKILL_GROUPS,
-  isMockOpenForSession,
+  isDeployedInventoryItem,
   type IeltsSkill,
   type IeltsSkillMockItem,
 } from "@/lib/ielts-academic-materials"
@@ -30,15 +29,6 @@ type IeltsProgressTest = {
   title: string
   skill: string
   passed: boolean
-}
-
-function skillKey(value: string): IeltsSkill | null {
-  const normalized = value.trim().toLowerCase()
-  if (normalized.includes("listening")) return "Listening"
-  if (normalized.includes("reading")) return "Reading"
-  if (normalized.includes("writing")) return "Writing"
-  if (normalized.includes("speaking")) return "Speaking"
-  return null
 }
 
 const SKILL_CARD: Record<
@@ -151,39 +141,31 @@ export function IeltsCompanyMaterials({
     [progressTests],
   )
 
-  const finishedBySkill = useMemo(() => {
-    const passedBySkill: Record<IeltsSkill, number> = {
-      Listening: 0,
-      Reading: 0,
-      Writing: 0,
-      Speaking: 0,
-    }
-    for (const test of progressTests) {
-      if (!test.passed) continue
-      const skill = skillKey(test.skill)
-      if (skill) passedBySkill[skill] += 1
-    }
+  const liveGroups = useMemo(() => {
+    return IELTS_ACADEMIC_SKILL_GROUPS.map((group) => ({
+      ...group,
+      items: group.items.filter((item) => {
+        if (!item.mockId) return showAnswerKeys
+        return isDeployedInventoryItem(item, mockSessionOpen, openMockIds)
+      }),
+    }))
+  }, [mockSessionOpen, openMockIds, showAnswerKeys])
 
+  const finishedBySkill = useMemo(() => {
     const result: Record<IeltsSkill, number> = {
       Listening: 0,
       Reading: 0,
       Writing: 0,
       Speaking: 0,
     }
-    for (const group of IELTS_ACADEMIC_SKILL_GROUPS) {
-      const hasLinkedPractice = group.items.some((item) => Boolean(item.practiceTitle))
-      if (hasLinkedPractice) {
-        result[group.skill] = group.items.filter((item) => {
-          if (!item.practiceTitle) return false
-          return passedPracticeTitles.has(item.practiceTitle.trim().toLowerCase())
-        }).length
-      } else {
-        // Writing/Speaking packs without linked quizzes use skill-wide passed sets.
-        result[group.skill] = passedBySkill[group.skill]
-      }
+    for (const group of liveGroups) {
+      result[group.skill] = group.items.filter((item) => {
+        if (!item.practiceTitle) return false
+        return passedPracticeTitles.has(item.practiceTitle.trim().toLowerCase())
+      }).length
     }
     return result
-  }, [passedPracticeTitles, progressTests])
+  }, [liveGroups, passedPracticeTitles])
 
   function itemFinished(item: IeltsSkillMockItem): boolean {
     if (!item.practiceTitle) return false
@@ -224,7 +206,7 @@ export function IeltsCompanyMaterials({
   function itemLocked(item: IeltsSkillMockItem): boolean {
     if (!unlocked) return true
     if (!item.mockId) return !showAnswerKeys
-    return !isMockOpenForSession(item.mockId, mockSessionOpen, openMockIds)
+    return !isDeployedInventoryItem(item, mockSessionOpen, openMockIds)
   }
 
   function takeItem(item: IeltsSkillMockItem) {
@@ -242,11 +224,9 @@ export function IeltsCompanyMaterials({
     }
   }
 
-  const anyMockOpen = IELTS_ACADEMIC_MOCKS.some((mock) =>
-    isMockOpenForSession(mock.id, mockSessionOpen, openMockIds),
-  )
+  const anyMockOpen = liveGroups.some((group) => group.items.some((item) => item.mockId))
   const waitingForTrainer = unlocked && !anyMockOpen
-  const expanded = IELTS_ACADEMIC_SKILL_GROUPS.find((g) => g.skill === activeSkill) ?? null
+  const expanded = liveGroups.find((g) => g.skill === activeSkill) ?? null
 
   return (
     <section id="ielts-academic-mocks" className="scroll-mt-24 space-y-4">
@@ -254,15 +234,15 @@ export function IeltsCompanyMaterials({
         <h3 className="text-sm font-semibold text-foreground">Academic mock exams</h3>
         <p className="mt-0.5 text-xs leading-5 text-muted-foreground">
           {waitingForTrainer
-            ? "Locked until your trainer starts the live session. Optional practice tests below stay available."
+            ? "Your trainer has not deployed a mock yet. Optional practice tests below stay available."
             : anyMockOpen && unlocked
-              ? "Your trainer has opened selected mock tests for this live session."
-              : "Live-session mocks by skill. Optional practice tests (not recorded) are listed below."}
+              ? "These are the mocks your trainer has deployed for this session."
+              : "Deployed mocks appear here by skill. Optional practice tests stay listed below."}
         </p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {IELTS_ACADEMIC_SKILL_GROUPS.map((group) => {
+        {liveGroups.map((group) => {
           const meta = SKILL_CARD[group.skill]
           const Icon = meta.icon
           const selected = activeSkill === group.skill
@@ -282,20 +262,20 @@ export function IeltsCompanyMaterials({
               )}
             >
               <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white shadow-sm dark:bg-background">
-                <Icon className="h-5 w-5 text-slate-700 dark:text-slate-200" />
+                <Icon className="h-5 w-5 text-foreground" />
               </span>
-              <h2 className="mt-4 text-lg font-semibold text-slate-900 dark:text-white">
+              <h2 className="mt-4 text-lg font-semibold text-foreground">
                 {group.skill}
               </h2>
-              <p className="mt-1 line-clamp-2 text-sm text-slate-600 dark:text-slate-300">
+              <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">
                 {group.blurb}
               </p>
               <div className="mt-auto pt-4">
-                <div className="flex items-center justify-between gap-2 text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                <div className="flex items-center justify-between gap-2 text-[11px] font-medium text-muted-foreground">
                   <span>
                     {total > 0
                       ? `${total} ${total === 1 ? "mock" : "mocks"}`
-                      : "Coming soon"}
+                      : "Not deployed"}
                   </span>
                   <span className="tabular-nums">
                     {total > 0 ? `${finishedCount}/${total} done` : "—"}
@@ -330,7 +310,7 @@ export function IeltsCompanyMaterials({
               </p>
               <p className="text-base font-semibold text-foreground">Choose a mock</p>
               <p className="mt-0.5 text-xs text-muted-foreground">
-                Pick a day pack. Interactive mocks open in the exam suite when available.
+                Only deployed papers are listed. Interactive mocks open in the exam suite.
               </p>
             </div>
             <button
@@ -344,8 +324,7 @@ export function IeltsCompanyMaterials({
 
           {expanded.items.length === 0 ? (
             <p className="rounded-xl border border-dashed border-border/80 px-3 py-6 text-center text-sm text-muted-foreground">
-              Full speaking mocks are not published for live sessions yet. Use optional Speaking
-              practice below.
+              Nothing is deployed in this skill yet.
             </p>
           ) : (
             <div className="grid min-w-0 gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -359,7 +338,7 @@ export function IeltsCompanyMaterials({
                 const status = finished
                   ? { label: "Done", className: "bg-teal-100 text-teal-800 dark:bg-teal-950/50 dark:text-teal-200" }
                   : locked
-                    ? { label: "Locked", className: "bg-slate-100 text-slate-500 dark:bg-muted dark:text-muted-foreground" }
+                    ? { label: "Locked", className: "bg-slate-100 text-muted-foreground dark:bg-muted" }
                     : { label: "Open", className: "bg-[#FFE8E0] text-[#FF4B1A]" }
                 return (
                   <article
@@ -379,7 +358,7 @@ export function IeltsCompanyMaterials({
                           finished
                             ? "bg-teal-600 text-white"
                             : locked
-                              ? "bg-white/80 text-slate-400 dark:bg-background/60"
+                              ? "bg-white/80 text-muted-foreground dark:bg-background/60"
                               : cn(meta.accent),
                         )}
                       >
@@ -404,22 +383,22 @@ export function IeltsCompanyMaterials({
                     <div className="mt-3 min-w-0">
                       <div className="flex flex-wrap items-center gap-1.5">
                         {item.day ? (
-                          <span className="rounded-md bg-white/80 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-slate-600 shadow-sm dark:bg-background/70 dark:text-slate-300">
+                          <span className="rounded-md bg-white/80 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-foreground shadow-sm dark:bg-background/70">
                             {item.day}
                           </span>
                         ) : (
-                          <span className="rounded-md bg-white/80 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-slate-600 shadow-sm dark:bg-background/70 dark:text-slate-300">
+                          <span className="rounded-md bg-white/80 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-foreground shadow-sm dark:bg-background/70">
                             Pack {index + 1}
                           </span>
                         )}
-                        <span className="text-[10px] font-medium text-slate-500 dark:text-slate-400">
+                        <span className="text-[10px] font-medium text-muted-foreground">
                           {interactive ? "Interactive" : "Paper / file"}
                         </span>
                       </div>
-                      <h4 className="mt-1.5 text-base font-semibold tracking-tight text-slate-900 dark:text-white">
+                      <h4 className="mt-1.5 text-base font-semibold tracking-tight text-foreground">
                         {item.title}
                       </h4>
-                      <p className="mt-1 text-xs leading-5 text-slate-600 dark:text-slate-300">
+                      <p className="mt-1 text-xs leading-5 text-muted-foreground">
                         {finished
                           ? "Completed — retake anytime to sharpen your score."
                           : locked
@@ -437,7 +416,7 @@ export function IeltsCompanyMaterials({
                       className={cn(
                         "mt-4 inline-flex h-10 items-center justify-center gap-1.5 rounded-full px-4 text-sm font-semibold transition",
                         locked
-                          ? "cursor-not-allowed bg-neutral-200 text-neutral-500 dark:bg-muted dark:text-muted-foreground"
+                          ? "cursor-not-allowed bg-neutral-200 text-muted-foreground dark:bg-muted"
                           : finished
                             ? "bg-teal-700 text-white hover:bg-teal-800"
                             : "bg-slate-900 text-white hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200",

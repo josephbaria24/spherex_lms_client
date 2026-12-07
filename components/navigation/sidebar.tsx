@@ -365,7 +365,7 @@ function SidebarInner() {
           <Button
             variant="ghost"
             size="icon"
-            className="absolute right-1 top-2.5 h-8 w-8 shrink-0 text-slate-500"
+            className="absolute right-1 top-2.5 h-8 w-8 shrink-0 text-muted-foreground"
             onClick={() => setMobileOpen(false)}
           >
             <X className="h-4 w-4" />

@@ -52,7 +52,7 @@ export function GrowHeader({
           {showDate ? (
             <span
               className={cn(
-                "inline-flex items-center rounded-full border border-neutral-200 bg-white px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-neutral-500 dark:border-border dark:bg-card",
+                "inline-flex items-center rounded-full border border-border bg-card px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground",
                 denseOnMobile && "hidden md:inline-flex",
               )}
             >
@@ -65,7 +65,7 @@ export function GrowHeader({
           ) : null}
           <h1
             className={cn(
-              "font-bold tracking-[-0.03em] text-neutral-950 dark:text-foreground",
+              "font-bold tracking-[-0.03em] text-foreground",
               denseOnMobile
                 ? "text-lg md:text-xl"
                 : compact
@@ -75,7 +75,7 @@ export function GrowHeader({
           >
             {title}
             {accent ? (
-              <span className={cn("font-medium text-neutral-400 dark:text-neutral-500", denseOnMobile && "hidden md:inline")}>
+              <span className={cn("font-medium text-muted-foreground", denseOnMobile && "hidden md:inline")}>
                 {" — "}
                 <span style={{ color: GROW_SHELL.colors.accent }}>{accent}</span>
               </span>
@@ -84,7 +84,7 @@ export function GrowHeader({
           {description ? (
             <p
               className={cn(
-                "max-w-xl text-sm leading-5 text-neutral-500 dark:text-muted-foreground",
+                "max-w-xl text-sm leading-5 text-muted-foreground",
                 denseOnMobile && "hidden md:block",
               )}
             >

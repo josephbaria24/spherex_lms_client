@@ -76,34 +76,34 @@ export default function VerifyEmailPage() {
 
   if (checking) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#e7e7e7]">
+      <div className="flex min-h-screen items-center justify-center bg-background">
         <Spinner size={40} />
       </div>
     )
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#e7e7e7] p-4 text-slate-950">
-      <div className="w-full max-w-md rounded-[14px] border border-black/5 bg-white p-8 shadow-lg">
+    <div className="flex min-h-screen items-center justify-center bg-background p-4 text-foreground">
+      <div className="w-full max-w-md rounded-[14px] border border-border bg-card p-8 shadow-lg">
         <SphereXLogo className="mb-6 h-10 w-auto" />
-        <h1 className="text-2xl font-bold text-slate-950">Verify your email</h1>
-        <p className="mt-2 text-sm text-slate-500">
-          We sent a 6-digit code to <span className="font-medium text-slate-700">{email}</span>.
+        <h1 className="text-2xl font-bold text-foreground">Verify your email</h1>
+        <p className="mt-2 text-sm text-muted-foreground">
+          We sent a 6-digit code to <span className="font-medium text-foreground">{email}</span>.
           Enter it below to start enrolling in courses.
         </p>
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="code" className="text-slate-700">
+            <Label htmlFor="code" className="text-muted-foreground">
               Verification code
             </Label>
             <div className="relative">
-              <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
                 id="code"
                 inputMode="numeric"
                 autoComplete="one-time-code"
                 maxLength={6}
-                className="h-11 rounded-full border-slate-300 bg-white pl-10 tracking-[0.4em] text-slate-950 shadow-none placeholder:tracking-normal placeholder:text-slate-400 focus-visible:ring-teal-500 dark:bg-white dark:text-slate-950"
+                className="h-11 rounded-full border-border bg-background pl-10 tracking-[0.4em] text-foreground shadow-none placeholder:tracking-normal placeholder:text-muted-foreground focus-visible:ring-teal-500"
                 placeholder="000000"
                 value={code}
                 onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
@@ -132,7 +132,7 @@ export default function VerifyEmailPage() {
         <div className="mt-4 flex items-center justify-between text-sm">
           <button
             type="button"
-            className="font-medium text-teal-700 hover:underline disabled:text-slate-400"
+            className="font-medium text-teal-700 hover:underline disabled:text-muted-foreground"
             onClick={() => void handleResend()}
             disabled={resending || cooldown > 0}
           >
@@ -142,7 +142,7 @@ export default function VerifyEmailPage() {
                 ? `Resend in ${cooldown}s`
                 : "Resend code"}
           </button>
-          <button type="button" className="text-slate-500 hover:text-slate-900" onClick={() => void handleLogout()}>
+          <button type="button" className="text-muted-foreground hover:text-foreground" onClick={() => void handleLogout()}>
             Sign out
           </button>
         </div>

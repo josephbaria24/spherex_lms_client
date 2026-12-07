@@ -75,10 +75,10 @@ export default function MaterialsPage() {
         </Badge>
       </div>
       <div className="mt-4 space-y-2">
-        <h3 className="line-clamp-1 text-lg font-bold text-[#1c1917] dark:text-foreground">
+        <h3 className="line-clamp-1 text-lg font-bold text-foreground">
           {material.title}
         </h3>
-        <p className="line-clamp-2 text-sm text-[#6b5c4f] dark:text-muted-foreground">
+        <p className="line-clamp-2 text-sm text-muted-foreground">
           {material.description}
         </p>
       </div>
@@ -113,7 +113,7 @@ export default function MaterialsPage() {
       return (
         <div className="grow-empty">
           <FileText className="mx-auto h-10 w-10 text-[#c9bfb0] dark:text-muted-foreground" />
-          <p className="mt-3 text-sm text-[#6b5c4f] dark:text-muted-foreground">No materials found.</p>
+          <p className="mt-3 text-sm text-muted-foreground">No materials found.</p>
         </div>
       )
     }
@@ -152,13 +152,13 @@ export default function MaterialsPage() {
           </div>
           <div className="grow-card-accent p-5">
             <p className="text-sm text-[#6b5c7a] dark:text-violet-300/80">IELTS</p>
-            <p className="mt-2 text-4xl font-bold text-[#1c1917] dark:text-foreground">
+            <p className="mt-2 text-4xl font-bold text-foreground">
               {materials.filter((m) => m.type === "IELTS").length}
             </p>
           </div>
           <div className="grow-card-lime p-5">
             <p className="text-sm font-medium text-[#3d4f2f] dark:text-lime-200/90">Technical</p>
-            <p className="mt-2 text-4xl font-bold text-[#1c1917] dark:text-foreground">
+            <p className="mt-2 text-4xl font-bold text-foreground">
               {materials.filter((m) => m.type === "Technical").length}
             </p>
           </div>

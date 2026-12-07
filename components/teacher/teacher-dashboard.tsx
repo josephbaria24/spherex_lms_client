@@ -113,8 +113,8 @@ function CircularProgress({
       <div
         className={`flex h-10 w-10 items-center justify-center rounded-full text-[10px] font-semibold shadow-sm ${
           inverse
-            ? "bg-white text-[#1c1917] dark:bg-background dark:text-foreground"
-            : "bg-white text-[#1c1917] dark:bg-card dark:text-foreground"
+            ? "bg-white text-foreground dark:bg-background"
+            : "bg-white text-foreground dark:bg-card"
         }`}
       >
         {clampedValue}%
@@ -315,23 +315,23 @@ export function TeacherDashboard() {
                         <div className="min-w-0 pt-1">
                           <div
                             className={`mb-4 flex h-10 w-10 items-center justify-center rounded-2xl ${
-                              isDark ? "bg-white/20 text-white" : "bg-white/60 text-[#1a1f2e] dark:bg-white/10"
+                              isDark ? "bg-white/20 text-white" : "bg-white/60 text-foreground dark:bg-white/10"
                             }`}
                           >
                             <Icon className="h-5 w-5 stroke-[1.8]" />
                           </div>
                           <p
-                            className={`font-mono text-2xl font-bold leading-none ${isDark ? "text-white" : "text-[#1c1917] dark:text-foreground"}`}
+                            className={`font-mono text-2xl font-bold leading-none ${isDark ? "text-white" : "text-foreground"}`}
                           >
                             {String(stat.value).padStart(2, "0")}
                           </p>
                           <p
-                            className={`mt-2 text-sm font-semibold leading-tight ${isDark ? "text-white/90" : "text-[#1c1917] dark:text-foreground"}`}
+                            className={`mt-2 text-sm font-semibold leading-tight ${isDark ? "text-white/90" : "text-foreground"}`}
                           >
                             {stat.title}
                           </p>
                           <p
-                            className={`mt-1 text-xs font-medium leading-tight ${isDark ? "text-white/70" : "text-[#6b5c4f] dark:text-muted-foreground"}`}
+                            className={`mt-1 text-xs font-medium leading-tight ${isDark ? "text-white/70" : "text-muted-foreground"}`}
                           >
                             {stat.caption}
                           </p>

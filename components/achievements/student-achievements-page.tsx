@@ -181,7 +181,7 @@ export function StudentAchievementsPage({ data }: StudentAchievementsPageProps) 
         </div>
         <div className="grow-card rounded-lg! px-3 py-2.5 shadow-none">
           <p className="text-[11px] text-muted-foreground">Lessons completed</p>
-          <p className="mt-1 text-xl font-bold leading-none text-[#1c1917] dark:text-foreground">
+          <p className="mt-1 text-xl font-bold leading-none text-foreground">
             {summary.lessons_completed}
           </p>
           <p className="mt-1 text-[11px] text-muted-foreground">
@@ -190,11 +190,11 @@ export function StudentAchievementsPage({ data }: StudentAchievementsPageProps) 
           </p>
         </div>
         <div className="grow-card-accent rounded-lg! px-3 py-2.5 shadow-none">
-          <p className="text-[11px] text-[#6b5c4f] dark:text-muted-foreground">Certificates</p>
-          <p className="mt-1 text-xl font-bold leading-none text-[#1c1917] dark:text-foreground">
+          <p className="text-[11px] text-muted-foreground">Certificates</p>
+          <p className="mt-1 text-xl font-bold leading-none text-foreground">
             {summary.certificates}
           </p>
-          <p className="mt-1 text-[11px] text-[#6b5c4f] dark:text-muted-foreground">
+          <p className="mt-1 text-[11px] text-muted-foreground">
             credentials earned
           </p>
         </div>
@@ -226,10 +226,10 @@ export function StudentAchievementsPage({ data }: StudentAchievementsPageProps) 
             <section className="grow-card p-5 md:p-6">
               <div className="flex items-center justify-between gap-3">
                 <div>
-                  <h2 className="text-lg font-semibold text-[#1c1917] dark:text-foreground">
+                  <h2 className="text-lg font-semibold text-foreground">
                     Milestones
                   </h2>
-                  <p className="text-sm text-[#6b5c4f] dark:text-muted-foreground">
+                  <p className="text-sm text-muted-foreground">
                     {earnedCount} of {milestones.length} unlocked
                   </p>
                 </div>
@@ -262,10 +262,10 @@ export function StudentAchievementsPage({ data }: StudentAchievementsPageProps) 
                         <Icon className="h-5 w-5" />
                       </span>
                       <div className="min-w-0">
-                        <p className="font-medium text-[#1c1917] dark:text-foreground">
+                        <p className="font-medium text-foreground">
                           {milestone.title}
                         </p>
-                        <p className="text-sm text-[#6b5c4f] dark:text-muted-foreground">
+                        <p className="text-sm text-muted-foreground">
                           {milestone.description}
                         </p>
                       </div>
@@ -276,16 +276,16 @@ export function StudentAchievementsPage({ data }: StudentAchievementsPageProps) 
             </section>
 
             <section className="grow-card p-5 md:p-6">
-              <h2 className="text-lg font-semibold text-[#1c1917] dark:text-foreground">
+              <h2 className="text-lg font-semibold text-foreground">
                 Weekly goal
               </h2>
-              <p className="mt-1 text-sm text-[#6b5c4f] dark:text-muted-foreground">
+              <p className="mt-1 text-sm text-muted-foreground">
                 {summary.hours_completed}h of {summary.hours_goal}h learning time
               </p>
               <div className="mt-6 space-y-2">
                 <div className="flex justify-between text-sm">
-                  <span className="text-[#6b5c4f] dark:text-muted-foreground">Progress</span>
-                  <span className="font-medium text-[#1c1917] dark:text-foreground">
+                  <span className="text-muted-foreground">Progress</span>
+                  <span className="font-medium text-foreground">
                     {summary.weekly_goal_percent}%
                   </span>
                 </div>
@@ -296,11 +296,11 @@ export function StudentAchievementsPage({ data }: StudentAchievementsPageProps) 
               </div>
               <div className="mt-6 space-y-3 border-t border-[#ebe4da] pt-4 dark:border-border">
                 <div className="flex justify-between text-sm">
-                  <span className="text-[#6b5c4f] dark:text-muted-foreground">Quiz attempts</span>
+                  <span className="text-muted-foreground">Quiz attempts</span>
                   <span className="font-medium">{summary.quiz_attempts}</span>
                 </div>
                 <div className="flex justify-between text-sm">
-                  <span className="text-[#6b5c4f] dark:text-muted-foreground">Enrolled courses</span>
+                  <span className="text-muted-foreground">Enrolled courses</span>
                   <span className="font-medium">{summary.courses_enrolled}</span>
                 </div>
               </div>
@@ -311,8 +311,8 @@ export function StudentAchievementsPage({ data }: StudentAchievementsPageProps) 
         <TabsContent value="progress" className="space-y-4">
           {enrollments.length === 0 ? (
             <div className="grow-empty">
-              <BookOpen className="mx-auto h-10 w-10 text-[#c9bfb0] dark:text-muted-foreground" />
-              <p className="mt-3 text-sm text-[#6b5c4f] dark:text-muted-foreground">
+              <BookOpen className="mx-auto h-10 w-10 text-muted-foreground/50" />
+              <p className="mt-3 text-sm text-muted-foreground">
                 No course progress yet. Enroll in a course to get started.
               </p>
               <Button asChild className="grow-btn-primary mt-4">
@@ -323,7 +323,7 @@ export function StudentAchievementsPage({ data }: StudentAchievementsPageProps) 
             <>
               {inProgressCourses.length > 0 ? (
                 <section className="space-y-3">
-                  <h2 className="text-lg font-semibold text-[#1c1917] dark:text-foreground">
+                  <h2 className="text-lg font-semibold text-foreground">
                     In progress
                   </h2>
                   <div className="grid gap-4 lg:grid-cols-2">
@@ -331,10 +331,10 @@ export function StudentAchievementsPage({ data }: StudentAchievementsPageProps) 
                       <article key={enrollment.id} className="grow-card p-5">
                         <div className="flex items-start justify-between gap-3">
                           <div>
-                            <h3 className="font-semibold text-[#1c1917] dark:text-foreground">
+                            <h3 className="font-semibold text-foreground">
                               {enrollment.course.title}
                             </h3>
-                            <p className="mt-1 text-sm text-[#6b5c4f] dark:text-muted-foreground">
+                            <p className="mt-1 text-sm text-muted-foreground">
                               {enrollment.lessons_completed} of {enrollment.lessons_total} lessons
                             </p>
                           </div>
@@ -355,7 +355,7 @@ export function StudentAchievementsPage({ data }: StudentAchievementsPageProps) 
 
               {completedCourses.length > 0 ? (
                 <section className="space-y-3">
-                  <h2 className="text-lg font-semibold text-[#1c1917] dark:text-foreground">
+                  <h2 className="text-lg font-semibold text-foreground">
                     Completed
                   </h2>
                   <div className="grid gap-4 lg:grid-cols-2">
@@ -363,10 +363,10 @@ export function StudentAchievementsPage({ data }: StudentAchievementsPageProps) 
                       <article key={enrollment.id} className="grow-card-accent p-5">
                         <div className="flex items-start justify-between gap-3">
                           <div>
-                            <h3 className="font-semibold text-[#1c1917] dark:text-foreground">
+                            <h3 className="font-semibold text-foreground">
                               {enrollment.course.title}
                             </h3>
-                            <p className="mt-1 text-sm text-[#6b5c4f] dark:text-muted-foreground">
+                            <p className="mt-1 text-sm text-muted-foreground">
                               {enrollment.lessons_total} lessons completed
                             </p>
                           </div>
@@ -406,10 +406,10 @@ export function StudentAchievementsPage({ data }: StudentAchievementsPageProps) 
                 )}
               </div>
               <div>
-                <h3 className="text-sm font-semibold text-[#1c1917] dark:text-foreground">
+                <h3 className="text-sm font-semibold text-foreground">
                   Certificate photo (2×2)
                 </h3>
-                <p className="mt-0.5 max-w-md text-xs text-[#6b5c4f] dark:text-muted-foreground">
+                <p className="mt-0.5 max-w-md text-xs text-muted-foreground">
                   Upload a square ID-style photo. It is printed on your certificate PDF when you
                   download it.
                 </p>
@@ -442,15 +442,15 @@ export function StudentAchievementsPage({ data }: StudentAchievementsPageProps) 
 
           {certificates.length === 0 ? (
             <div className="grow-empty">
-              <Award className="mx-auto h-10 w-10 text-[#c9bfb0] dark:text-muted-foreground" />
-              <p className="mt-3 text-sm text-[#6b5c4f] dark:text-muted-foreground">
+              <Award className="mx-auto h-10 w-10 text-muted-foreground/50" />
+              <p className="mt-3 text-sm text-muted-foreground">
                 No certificates yet. Complete a course to earn one with a serial number and PDF.
               </p>
             </div>
           ) : (
             <section className="space-y-3">
               <div className="flex items-center justify-between">
-                <h3 className="text-lg font-semibold text-[#1c1917] dark:text-foreground">
+                <h3 className="text-lg font-semibold text-foreground">
                   Hall of Fame
                 </h3>
                 <span className="grow-badge">{certificates.length} earned</span>
@@ -468,28 +468,28 @@ export function StudentAchievementsPage({ data }: StudentAchievementsPageProps) 
                         </span>
                         <Award className="h-5 w-5 text-[#e85d4a]" />
                       </div>
-                      <p className="relative mt-3 text-[10px] uppercase tracking-[0.18em] text-[#8a7d72] dark:text-muted-foreground">
+                      <p className="relative mt-3 text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
                         Petrosphere Certificate
                       </p>
-                      <h4 className="relative mt-2 line-clamp-2 text-base font-bold text-[#1c1917] dark:text-foreground">
+                      <h4 className="relative mt-2 line-clamp-2 text-base font-bold text-foreground">
                         {cert.course_title ?? "Course certificate"}
                       </h4>
-                      <p className="relative mt-2 text-xs text-[#6b5c4f] dark:text-muted-foreground">
+                      <p className="relative mt-2 text-xs text-muted-foreground">
                         Issued {formatDate(cert.issued_at)}
                       </p>
                       {cert.serial_number ? (
-                        <p className="relative mt-1 font-mono text-[11px] text-[#1c1917] dark:text-foreground">
+                        <p className="relative mt-1 font-mono text-[11px] text-foreground">
                           {cert.serial_number}
                         </p>
                       ) : null}
                     </div>
                     <div className="p-4">
                       {cert.status === "held" ? (
-                        <p className="text-sm leading-6 text-[#6b5c4f] dark:text-muted-foreground">
+                        <p className="text-sm leading-6 text-muted-foreground">
                           This certificate is on hold until an admin releases it.
                         </p>
                       ) : cert.has_template === false ? (
-                        <p className="text-sm leading-6 text-[#6b5c4f] dark:text-muted-foreground">
+                        <p className="text-sm leading-6 text-muted-foreground">
                           This course does not have a certificate design yet. Your completion is
                           saved. Contact support and we will send your certificate once the design
                           is ready.
@@ -522,8 +522,8 @@ export function StudentAchievementsPage({ data }: StudentAchievementsPageProps) 
         <TabsContent value="history" className="space-y-4">
           {activity_history.length === 0 ? (
             <div className="grow-empty">
-              <History className="mx-auto h-10 w-10 text-[#c9bfb0] dark:text-muted-foreground" />
-              <p className="mt-3 text-sm text-[#6b5c4f] dark:text-muted-foreground">
+              <History className="mx-auto h-10 w-10 text-muted-foreground/50" />
+              <p className="mt-3 text-sm text-muted-foreground">
                 Your learning history will appear here as you complete lessons and quizzes.
               </p>
             </div>
@@ -539,17 +539,17 @@ export function StudentAchievementsPage({ data }: StudentAchievementsPageProps) 
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-start justify-between gap-2">
                         <div>
-                          <p className="font-medium text-[#1c1917] dark:text-foreground">
+                          <p className="font-medium text-foreground">
                             {item.label}
                           </p>
-                          <p className="text-sm text-[#6b5c4f] dark:text-muted-foreground">
+                          <p className="text-sm text-muted-foreground">
                             {item.detail}
                             {item.course_title && item.kind !== "course_completed"
                               ? ` · ${item.course_title}`
                               : null}
                           </p>
                         </div>
-                        <time className="shrink-0 text-xs text-[#6b5c4f] dark:text-muted-foreground">
+                        <time className="shrink-0 text-xs text-muted-foreground">
                           {formatDateTime(item.occurred_at)}
                         </time>
                       </div>

@@ -177,7 +177,7 @@ export default function TutorLandingPage() {
 
           <div className="mt-10 grid items-start gap-8 lg:mt-14 lg:grid-cols-[minmax(15rem,18.5rem)_1fr] lg:gap-12">
             <div className="max-w-[16.5rem] pt-1">
-              <p className="text-[15px] font-medium leading-[1.45] text-neutral-900 sm:text-base dark:text-neutral-300">
+              <p className="text-[15px] font-medium leading-[1.45] text-muted-foreground sm:text-base">
                 Courses, IELTS practice, and exam reviewers — structured guidance at every step.
               </p>
               <Link
@@ -475,7 +475,7 @@ export default function TutorLandingPage() {
                 Access courses, materials, and live sessions — start your learning journey today.
               </p>
               <Link href="/register" className="mt-7 inline-block">
-                <Button className="h-11 rounded-full bg-white px-7 font-semibold text-slate-900 hover:bg-slate-100">
+                <Button className="h-11 rounded-full bg-white px-7 font-semibold text-neutral-950 hover:bg-slate-100 dark:bg-card dark:text-foreground dark:hover:bg-muted">
                   Start learning
                 </Button>
               </Link>

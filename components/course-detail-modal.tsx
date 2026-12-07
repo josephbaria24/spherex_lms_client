@@ -173,7 +173,7 @@ export function CourseDetailsModal({
             )}
             <div className="absolute inset-0 bg-gradient-to-t from-[#1a1f2e]/80 via-[#1a1f2e]/20 to-transparent" />
             <div className="absolute bottom-3 left-3 right-12 flex flex-wrap items-center gap-1.5">
-              <span className="rounded-full bg-white/90 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#1c1917]">
+              <span className="rounded-full bg-white/90 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-foreground dark:bg-background/90">
                 {course.category}
               </span>
               <span className="rounded-full bg-[#FF4B1A] px-2.5 py-0.5 text-[10px] font-semibold text-white">

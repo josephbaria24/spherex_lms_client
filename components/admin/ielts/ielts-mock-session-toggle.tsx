@@ -1,20 +1,16 @@
 "use client"
 
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useState } from "react"
+import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { toast } from "sonner"
 import { ApiError, apiGet, apiPatch } from "@/lib/api"
-import { IELTS_ACADEMIC_MOCKS } from "@/lib/ielts-academic-materials"
-import { Switch } from "@/components/ui/switch"
-import { Button } from "@/components/ui/button"
-import { Checkbox } from "@/components/ui/checkbox"
 import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog"
+  IELTS_ACADEMIC_SKILL_GROUPS,
+  IELTS_INVENTORY_IDS,
+  isDeployedInventoryItem,
+} from "@/lib/ielts-academic-materials"
+import { Switch } from "@/components/ui/switch"
 import { cn } from "@/lib/utils"
 
 type CatalogFlags = {
@@ -23,12 +19,11 @@ type CatalogFlags = {
 }
 
 export function IeltsMockSessionToggle({ className }: { className?: string }) {
+  const pathname = usePathname()
   const [open, setOpen] = useState(false)
   const [openMockIds, setOpenMockIds] = useState<string[]>([])
   const [ready, setReady] = useState(false)
   const [saving, setSaving] = useState(false)
-  const [pickerOpen, setPickerOpen] = useState(false)
-  const [draftIds, setDraftIds] = useState<string[]>([])
 
   useEffect(() => {
     let cancelled = false
@@ -49,76 +44,32 @@ export function IeltsMockSessionToggle({ className }: { className?: string }) {
     }
   }, [])
 
-  const selectedMocks = useMemo(
-    () => IELTS_ACADEMIC_MOCKS.filter((mock) => openMockIds.includes(mock.id)),
-    [openMockIds],
+  const deployed = IELTS_ACADEMIC_SKILL_GROUPS.flatMap((group) =>
+    group.items.filter((item) => isDeployedInventoryItem(item, true, openMockIds)),
   )
+  const inventoryHref = `${pathname?.startsWith("/teacher/") ? "/teacher/ielts" : "/admin/ielts"}?view=inventory`
 
-  function openPicker(preselected?: string[]) {
-    const next =
-      preselected && preselected.length > 0
-        ? preselected
-        : openMockIds.length > 0
-          ? openMockIds
-          : IELTS_ACADEMIC_MOCKS.map((mock) => mock.id)
-    setDraftIds(next)
-    setPickerOpen(true)
-  }
-
-  async function persist(nextOpen: boolean, ids: string[]) {
+  async function onSwitchChange(next: boolean) {
+    const ids =
+      openMockIds.length > 0 ? openMockIds : open && !next ? [...IELTS_INVENTORY_IDS] : []
+    if (next && ids.length === 0) {
+      toast.error("Deploy at least one mock from the inventory first")
+      return
+    }
     setSaving(true)
     try {
       const data = await apiPatch<CatalogFlags>("/reviewers/ielts/mock-session", {
-        mock_session_open: nextOpen,
-        open_mock_ids: nextOpen ? ids : [],
+        mock_session_open: next,
+        open_mock_ids: ids,
       })
       setOpen(data.mock_session_open === true)
       setOpenMockIds(Array.isArray(data.open_mock_ids) ? data.open_mock_ids : [])
-      if (data.mock_session_open) {
-        const count = data.open_mock_ids?.length ?? 0
-        toast.success(
-          count === 1 ? "1 mock test is now open" : `${count} mock tests are now open`,
-        )
-      } else {
-        toast.success("Mock exam session closed")
-      }
+      toast.success(data.mock_session_open ? "Deployed mocks are live" : "Mock session paused")
     } catch (err) {
       toast.error(err instanceof ApiError ? err.message : "Could not update the mock exam session")
-      throw err
     } finally {
       setSaving(false)
     }
-  }
-
-  async function onSwitchChange(next: boolean) {
-    if (next) {
-      openPicker()
-      return
-    }
-    try {
-      await persist(false, [])
-    } catch {
-      // toast already shown
-    }
-  }
-
-  async function confirmStart() {
-    if (draftIds.length === 0) {
-      toast.error("Choose at least one mock test")
-      return
-    }
-    try {
-      await persist(true, draftIds)
-      setPickerOpen(false)
-    } catch {
-      // toast already shown
-    }
-  }
-
-  function toggleDraft(id: string, checked: boolean) {
-    setDraftIds((current) =>
-      checked ? Array.from(new Set([...current, id])) : current.filter((value) => value !== id),
-    )
   }
 
   return (
@@ -131,21 +82,19 @@ export function IeltsMockSessionToggle({ className }: { className?: string }) {
           <p className="mt-1 text-sm font-semibold leading-tight">Session lock</p>
           <p className="mt-0.5 text-xs text-muted-foreground">
             {open
-              ? selectedMocks.length > 0
-                ? `Open: ${selectedMocks.map((mock) => mock.day).join(", ")}`
+              ? deployed.length > 0
+                ? `${deployed.length} deployed ${deployed.length === 1 ? "mock is" : "mocks are"} live.`
                 : "Session is live"
-              : "Pick which academic mocks to unlock before starting."}
+              : openMockIds.length > 0
+                ? "Paused. The inventory selection is kept."
+                : "Deploy mocks from the inventory, then start the session."}
           </p>
-          {open ? (
-            <button
-              type="button"
-              className="mt-1 text-[11px] font-semibold text-[#FF4B1A] hover:underline"
-              onClick={() => openPicker(openMockIds)}
-              disabled={!ready || saving}
-            >
-              Change open tests
-            </button>
-          ) : null}
+          <Link
+            href={inventoryHref}
+            className="mt-1 inline-block text-[11px] font-semibold text-[#FF4B1A] hover:underline"
+          >
+            Open inventory
+          </Link>
         </div>
         <label className="flex shrink-0 flex-col items-end gap-1.5">
           <Switch
@@ -164,87 +113,6 @@ export function IeltsMockSessionToggle({ className }: { className?: string }) {
           </span>
         </label>
       </div>
-
-      <Dialog open={pickerOpen} onOpenChange={setPickerOpen}>
-        <DialogContent className="max-w-lg">
-          <DialogHeader>
-            <DialogTitle>{open ? "Change open mock tests" : "Start mock exam session"}</DialogTitle>
-            <DialogDescription>
-              Choose which academic mock tests students can open. Practice sets stay available either
-              way.
-            </DialogDescription>
-          </DialogHeader>
-
-          <div className="flex items-center justify-between gap-2">
-            <p className="text-xs text-muted-foreground">
-              {draftIds.length} of {IELTS_ACADEMIC_MOCKS.length} selected
-            </p>
-            <div className="flex gap-2">
-              <Button
-                type="button"
-                variant="ghost"
-                size="sm"
-                onClick={() => setDraftIds(IELTS_ACADEMIC_MOCKS.map((mock) => mock.id))}
-              >
-                Select all
-              </Button>
-              <Button type="button" variant="ghost" size="sm" onClick={() => setDraftIds([])}>
-                Clear
-              </Button>
-            </div>
-          </div>
-
-          <div className="max-h-[50vh] space-y-2 overflow-y-auto pr-1">
-            {IELTS_ACADEMIC_MOCKS.map((mock) => {
-              const checked = draftIds.includes(mock.id)
-              const fileLabels = mock.files.map((file) => file.title).join(" · ")
-              return (
-                <label
-                  key={mock.id}
-                  className={cn(
-                    "flex cursor-pointer items-start gap-3 rounded-xl border px-3 py-2.5 transition",
-                    checked
-                      ? "border-[#FF4B1A]/40 bg-[#FFF1EC] dark:border-[#FF4B1A]/30 dark:bg-[#FF4B1A]/10"
-                      : "border-border hover:bg-muted/40",
-                  )}
-                >
-                  <Checkbox
-                    checked={checked}
-                    onCheckedChange={(value) => toggleDraft(mock.id, value === true)}
-                    className="mt-0.5"
-                    aria-label={`Open ${mock.title}`}
-                  />
-                  <span className="min-w-0">
-                    <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#FF4B1A]">
-                      {mock.day}
-                    </span>
-                    <span className="mt-0.5 block text-sm font-semibold leading-tight">
-                      {mock.title}
-                    </span>
-                    <span className="mt-0.5 block text-xs text-muted-foreground">{fileLabels}</span>
-                    {mock.note ? (
-                      <span className="mt-1 block text-[11px] text-muted-foreground">{mock.note}</span>
-                    ) : null}
-                  </span>
-                </label>
-              )
-            })}
-          </div>
-
-          <DialogFooter>
-            <Button type="button" variant="outline" onClick={() => setPickerOpen(false)}>
-              Cancel
-            </Button>
-            <Button
-              type="button"
-              onClick={() => void confirmStart()}
-              disabled={saving || draftIds.length === 0}
-            >
-              {saving ? "Saving…" : open ? "Update open tests" : "Start session"}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
     </div>
   )
 }

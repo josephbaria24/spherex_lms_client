@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server"
 import { API_URL, SESSION_COOKIE } from "@/lib/api-config"
+import { staticMockAssetOpen } from "@/lib/ielts-academic-materials"
 import { canAccessAdminPanel, canAccessTeacherPanel, isStudent } from "@/lib/roles"
 import { getSessionClaims } from "@/lib/session-token"
 
@@ -30,19 +31,6 @@ function isPublicCatalogPath(pathname: string) {
   if (pathname === "/courses") return true
   if (pathname.startsWith("/courses/") && !isCourseLearnPath(pathname)) return true
   return false
-}
-
-const IELTS_MOCK_PATH_TO_ID: Record<string, string> = {
-  "/ielts-academic/academic-mock-1-questions.pdf": "mock-1",
-  "/ielts-academic/academic-mock-1-listening.mp3": "mock-1",
-  "/ielts-academic/academic-mock-2-questions.pdf": "mock-2",
-  "/ielts-academic/academic-mock-2-listening.mp3": "mock-2",
-  "/ielts-academic/academic-mock-3-questions.pdf": "mock-3",
-  "/ielts-academic/academic-mock-3-listening.mp3": "mock-3",
-  "/ielts-academic/academic-mock-4-questions.pdf": "mock-4",
-  "/ielts-academic/academic-mock-4-listening.mp3": "mock-4",
-  "/ielts-academic/academic-mock-5-questions.pdf": "mock-5",
-  "/ielts-academic/academic-mock-5-listening.mp3": "mock-5",
 }
 
 async function fetchIeltsCatalogFlags(url: string) {
@@ -101,11 +89,11 @@ export async function middleware(req: NextRequest) {
       if (flags.show_answer_keys) return NextResponse.next()
       return new NextResponse(null, { status: 404 })
     }
-    const mockId = IELTS_MOCK_PATH_TO_ID[pathname]
-    const allowed =
-      flags.mock_session_open &&
-      Boolean(mockId) &&
-      (flags.open_mock_ids.length === 0 || flags.open_mock_ids.includes(mockId))
+    const allowed = staticMockAssetOpen(
+      pathname,
+      flags.mock_session_open,
+      flags.open_mock_ids,
+    )
     if (allowed) return NextResponse.next()
     return new NextResponse(null, { status: 404 })
   }

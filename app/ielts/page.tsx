@@ -146,7 +146,7 @@ export default function IeltsHubPage() {
   }
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#f4f7f9] text-slate-800 dark:bg-background dark:text-foreground">
+    <div className="relative min-h-screen overflow-hidden bg-background text-foreground">
       <div className="pointer-events-none absolute inset-0" aria-hidden>
         <div className="absolute inset-0 bg-gradient-to-br from-sky-100/70 via-white to-indigo-50/60 dark:from-background dark:via-sky-950/20 dark:to-indigo-950/20" />
         <div className="absolute -left-16 top-28 h-72 w-72 rounded-full bg-teal-200/35 blur-3xl dark:bg-teal-500/10" />
@@ -170,15 +170,15 @@ export default function IeltsHubPage() {
               <HiLanguageSkill className="h-3.5 w-3.5" />
               IELTS Preparation
             </span>
-            <h1 className="mt-5 text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl dark:text-white">
+            <h1 className="mt-5 text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
               Practice by test
             </h1>
-            <p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-300">
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
               Choose Academic, General Training, or UKVI Life Skills. These are PetroAcademy practice
               sets, not official sample papers.
             </p>
             {track === "academic" && !loading && !error ? (
-              <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">
+              <p className="mt-3 text-sm text-muted-foreground">
                 {sorted.length} skills · {totalParts} practice sets
               </p>
             ) : null}
@@ -233,7 +233,7 @@ export default function IeltsHubPage() {
                     />
                     {!item.available ? (
                       <span className="absolute inset-0 flex items-center justify-center">
-                        <span className="inline-flex items-center gap-1 rounded-full bg-white/95 px-1.5 py-1 text-[9px] font-semibold text-neutral-500 shadow-sm sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-xs dark:bg-background/95 dark:text-muted-foreground">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-white/95 px-1.5 py-1 text-[9px] font-semibold text-muted-foreground shadow-sm sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-xs dark:bg-background/95 dark:text-muted-foreground">
                           <Ban className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                           <span className="sr-only sm:not-sr-only">Not available</span>
                         </span>
@@ -248,8 +248,8 @@ export default function IeltsHubPage() {
                     className={cn(
                       "mt-1.5 flex items-start gap-1 text-[11px] font-semibold leading-4 sm:mt-3 sm:text-[15px] sm:leading-snug",
                       item.available
-                        ? "text-slate-900 group-hover:text-[#FF4B1A] dark:text-white dark:group-hover:text-[#FF8A6A]"
-                        : "text-neutral-400 dark:text-muted-foreground",
+                        ? "text-foreground group-hover:text-[#FF4B1A] dark:text-white dark:group-hover:text-[#FF8A6A]"
+                        : "text-muted-foreground dark:text-muted-foreground",
                       selected && item.available && "text-[#FF4B1A] dark:text-[#FF8A6A]",
                     )}
                   >
@@ -279,22 +279,22 @@ export default function IeltsHubPage() {
           />
 
           {!track ? (
-            <p className="mt-10 text-center text-sm text-slate-500 dark:text-slate-400">
+            <p className="mt-10 text-center text-sm text-muted-foreground">
               Choose Academic, General Training, or UKVI Life Skills to see practice sets.
             </p>
           ) : track !== "academic" ? (
             <div className="mt-12 rounded-2xl border border-slate-200 bg-white p-8 text-center dark:border-border dark:bg-card">
-              <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
+              <h2 className="text-lg font-semibold text-foreground">
                 {track === "general" ? "IELTS General Training" : "IELTS for UKVI Life Skills"}
               </h2>
-              <p className="mx-auto mt-2 max-w-lg text-sm leading-6 text-slate-500 dark:text-slate-400">
+              <p className="mx-auto mt-2 max-w-lg text-sm leading-6 text-muted-foreground">
                 {track === "general"
                   ? "General Training practice — everyday reading and letter-style writing — is not published yet. The sets below Academic are not General Training papers."
                   : "UKVI Life Skills is speaking and listening only, for certain UK visa routes. Those practice sets are not published yet."}
               </p>
             </div>
           ) : loading ? (
-            <div className="mt-16 flex items-center justify-center gap-2 text-slate-500 dark:text-slate-400">
+            <div className="mt-16 flex items-center justify-center gap-2 text-muted-foreground">
               <Spinner size={28} />
               Loading IELTS practice…
             </div>
@@ -331,15 +331,15 @@ export default function IeltsHubPage() {
                         href={`/ielts/${group.id}`}
                         className="group flex items-start gap-3 rounded-xl border border-border/60 bg-white/70 px-3 py-3 transition-colors hover:border-border hover:bg-white dark:bg-card/40 dark:hover:bg-card/70"
                       >
-                        <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-500 dark:bg-muted dark:text-muted-foreground">
+                        <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-muted-foreground dark:bg-muted dark:text-muted-foreground">
                           <Icon className="h-4 w-4" />
                         </span>
                         <span className="min-w-0 flex-1">
                           <span className="flex items-center justify-between gap-2">
-                            <span className="text-sm font-medium text-slate-800 dark:text-foreground">
+                            <span className="text-sm font-medium text-foreground">
                               {group.title}
                             </span>
-                            <HiArrowRight className="h-3.5 w-3.5 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-slate-600 dark:text-muted-foreground" />
+                            <HiArrowRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-muted-foreground dark:text-muted-foreground" />
                           </span>
                           <span className="mt-0.5 block text-[11px] leading-4 text-muted-foreground">
                             {practiceCount} {practiceCount === 1 ? "set" : "sets"} · optional
@@ -354,10 +354,10 @@ export default function IeltsHubPage() {
               <div className="mt-14">
                 <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
                   <div>
-                    <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
+                    <h2 className="text-xl font-semibold text-foreground">
                       All practice sets
                     </h2>
-                    <p className="text-sm text-slate-500 dark:text-slate-400">
+                    <p className="text-sm text-muted-foreground">
                       Optional drills — not recorded live mocks
                     </p>
                   </div>

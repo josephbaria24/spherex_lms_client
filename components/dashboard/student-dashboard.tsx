@@ -133,14 +133,14 @@ export function StudentDashboard({ user, dashboard }: StudentDashboardProps) {
       <StudentOnboardingDialog user={user} enrollments={enrollments} />
       <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="space-y-2">
-          <span className="inline-flex items-center rounded-full border border-[#e8dfd3] bg-white/70 px-3 py-1 text-xs font-medium text-[#6b5c4f] dark:border-border dark:bg-card">
+          <span className="inline-flex items-center rounded-full border border-[#e8dfd3] bg-white/70 px-3 py-1 text-xs font-medium text-muted-foreground dark:border-border dark:bg-card">
             {new Date().toLocaleDateString(undefined, {
               weekday: "long",
               month: "short",
               day: "numeric",
             })}
           </span>
-          <h1 className="text-3xl font-bold tracking-tight text-[#1c1917] dark:text-foreground sm:text-4xl">
+          <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
             Hi, {name} —{" "}
             <span className="font-serif italic text-[#e85d4a]">today you grow</span>
           </h1>
@@ -203,7 +203,7 @@ export function StudentDashboard({ user, dashboard }: StudentDashboardProps) {
               Studying with you
             </p>
             {course_peers.length === 0 ? (
-              <p className="mt-3 flex-1 text-sm text-[#4a5c3a] dark:text-muted-foreground">
+              <p className="mt-3 flex-1 text-sm text-muted-foreground">
                 No classmates enrolled in your courses yet.
               </p>
             ) : (
@@ -214,7 +214,7 @@ export function StudentDashboard({ user, dashboard }: StudentDashboardProps) {
                     className="flex items-center justify-between gap-2 rounded-2xl bg-emerald-200/80 px-3 py-2 dark:bg-white/10"
                   >
                     <div className="flex min-w-0 items-center gap-2">
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/70 text-xs font-bold text-[#1c1917]">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/70 text-xs font-bold text-foreground dark:bg-background/70">
                         {peer.name
                           .split(" ")
                           .map((n) => n[0])
@@ -222,10 +222,10 @@ export function StudentDashboard({ user, dashboard }: StudentDashboardProps) {
                           .slice(0, 2)}
                       </span>
                       <div className="min-w-0">
-                        <p className="truncate text-sm font-semibold text-[#1c1917] dark:text-foreground">
+                        <p className="truncate text-sm font-semibold text-foreground">
                           {peer.name}
                         </p>
-                        <p className="truncate text-[10px] text-[#4a5c3a] dark:text-muted-foreground">
+                        <p className="truncate text-[10px] text-muted-foreground">
                           {peer.course_title}
                         </p>
                       </div>
@@ -360,7 +360,7 @@ export function StudentDashboard({ user, dashboard }: StudentDashboardProps) {
         {enrollments.length > 0 ? (
           <section className="lg:col-span-12">
             <div className="mb-2 flex items-center justify-between gap-2">
-              <h2 className="text-sm font-semibold text-[#1c1917] dark:text-foreground">Your courses</h2>
+              <h2 className="text-sm font-semibold text-foreground">Your courses</h2>
               <Link href="/courses" className="text-xs font-semibold text-[#e85d4a] hover:underline">
                 See all
               </Link>
@@ -374,7 +374,7 @@ export function StudentDashboard({ user, dashboard }: StudentDashboardProps) {
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="line-clamp-2 text-sm font-semibold text-[#1c1917] dark:text-foreground">
+                      <p className="line-clamp-2 text-sm font-semibold text-foreground">
                         {enrollment.course.title}
                       </p>
                       <p className="mt-1 inline-flex items-center gap-1 text-[11px] text-muted-foreground">

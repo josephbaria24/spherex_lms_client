@@ -149,7 +149,7 @@ export function CatalogTrackIntro({ track }: { track: CatalogTrackId }) {
   }
 
   return (
-    <p className="mb-6 text-sm leading-6 text-slate-600 dark:text-slate-300">
+    <p className="mb-6 text-sm leading-6 text-muted-foreground">
       Every course published by the organization, including workplace safety, first aid, and other
       training.
     </p>

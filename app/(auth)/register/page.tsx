@@ -47,13 +47,13 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#fbfbfb] p-4 text-neutral-950 sm:p-6 lg:p-10">
+    <div className="min-h-screen bg-background p-4 text-foreground sm:p-6 lg:p-10">
       <div className="mx-auto flex min-h-[calc(100vh-2rem)] max-w-6xl items-center justify-center sm:min-h-[calc(100vh-3rem)] lg:min-h-[calc(100vh-5rem)]">
-        <div className="grid w-full overflow-hidden rounded-[1.5rem] border border-neutral-200/80 bg-white shadow-[0_24px_80px_rgba(15,23,42,0.1)] lg:min-h-[760px] lg:grid-cols-[0.94fr_1.06fr]">
+        <div className="grid w-full overflow-hidden rounded-[1.5rem] border border-border bg-card shadow-[0_24px_80px_rgba(15,23,42,0.1)] lg:min-h-[760px] lg:grid-cols-[0.94fr_1.06fr]">
           <section className="flex min-w-0 flex-col px-6 py-8 sm:px-10 lg:px-16 lg:py-14">
             <Link
               href="/"
-              className="mb-6 inline-flex w-fit items-center gap-2 text-sm font-medium text-neutral-500 transition-colors hover:text-neutral-950"
+              className="mb-6 inline-flex w-fit items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
             >
               <ArrowLeft className="h-4 w-4" />
               Go back to the home page
@@ -61,16 +61,16 @@ export default function RegisterPage() {
 
             <div className="flex items-center gap-2.5">
               <SphereXLogo className="h-9 w-auto" priority />
-              <p className="text-[15px] font-semibold tracking-[-0.03em] text-neutral-950">
+              <p className="text-[15px] font-semibold tracking-[-0.03em] text-foreground">
                 Petro<span className="text-[#FF4B1A]">Academy</span>
               </p>
             </div>
 
             <div className="mt-12 max-w-md">
-              <h1 className="text-4xl font-extrabold leading-[1.05] tracking-[-0.04em] text-neutral-950 sm:text-5xl">
+              <h1 className="text-4xl font-extrabold leading-[1.05] tracking-[-0.04em] text-foreground sm:text-5xl">
                 Create your account
               </h1>
-              <p className="mt-4 text-[15px] leading-7 text-neutral-500">
+              <p className="mt-4 text-[15px] leading-7 text-muted-foreground">
                 Join PetroAcademy to enroll in courses, track progress, and earn certificates. We will
                 email a 6-digit code to confirm your address.
               </p>
@@ -82,11 +82,11 @@ export default function RegisterPage() {
                   Full name
                 </Label>
                 <div className="relative">
-                  <User className="pointer-events-none absolute left-5 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" />
+                  <User className="pointer-events-none absolute left-5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                   <Input
                     id="full-name"
                     type="text"
-                    className="h-12 rounded-xl border-neutral-200 bg-white pl-12 pr-5 text-sm text-neutral-950 shadow-none placeholder:text-neutral-400 focus-visible:ring-[#FF4B1A]/30 dark:bg-white dark:text-neutral-950"
+                    className="h-12 rounded-xl border-border bg-background pl-12 pr-5 text-sm text-foreground shadow-none placeholder:text-muted-foreground focus-visible:ring-[#FF4B1A]/30"
                     placeholder="Full name"
                     autoComplete="name"
                     value={fullName}
@@ -102,11 +102,11 @@ export default function RegisterPage() {
                   Email
                 </Label>
                 <div className="relative">
-                  <Mail className="pointer-events-none absolute left-5 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" />
+                  <Mail className="pointer-events-none absolute left-5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                   <Input
                     id="email"
                     type="email"
-                    className="h-12 rounded-xl border-neutral-200 bg-white pl-12 pr-5 text-sm text-neutral-950 shadow-none placeholder:text-neutral-400 focus-visible:ring-[#FF4B1A]/30 dark:bg-white dark:text-neutral-950"
+                    className="h-12 rounded-xl border-border bg-background pl-12 pr-5 text-sm text-foreground shadow-none placeholder:text-muted-foreground focus-visible:ring-[#FF4B1A]/30"
                     placeholder="Email address"
                     autoComplete="email"
                     value={email}
@@ -122,11 +122,11 @@ export default function RegisterPage() {
                   Password
                 </Label>
                 <div className="relative">
-                  <Lock className="pointer-events-none absolute left-5 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" />
+                  <Lock className="pointer-events-none absolute left-5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                   <Input
                     id="password"
                     type={showPassword ? "text" : "password"}
-                    className="h-12 rounded-xl border-neutral-200 bg-white pl-12 pr-12 text-sm text-neutral-950 shadow-none placeholder:text-neutral-400 focus-visible:ring-[#FF4B1A]/30 dark:bg-white dark:text-neutral-950"
+                    className="h-12 rounded-xl border-border bg-background pl-12 pr-12 text-sm text-foreground shadow-none placeholder:text-muted-foreground focus-visible:ring-[#FF4B1A]/30"
                     placeholder="Password (min. 8 characters)"
                     autoComplete="new-password"
                     value={password}
@@ -137,7 +137,7 @@ export default function RegisterPage() {
                   />
                   <button
                     type="button"
-                    className="absolute right-5 top-1/2 -translate-y-1/2 text-neutral-400 transition-colors hover:text-neutral-950"
+                    className="absolute right-5 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors hover:text-foreground"
                     onClick={() => setShowPassword((v) => !v)}
                     aria-label={showPassword ? "Hide password" : "Show password"}
                   >
@@ -151,11 +151,11 @@ export default function RegisterPage() {
                   Confirm password
                 </Label>
                 <div className="relative">
-                  <Lock className="pointer-events-none absolute left-5 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" />
+                  <Lock className="pointer-events-none absolute left-5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                   <Input
                     id="confirm-password"
                     type={showPassword ? "text" : "password"}
-                    className="h-12 rounded-xl border-neutral-200 bg-white pl-12 pr-5 text-sm text-neutral-950 shadow-none placeholder:text-neutral-400 focus-visible:ring-[#FF4B1A]/30 dark:bg-white dark:text-neutral-950"
+                    className="h-12 rounded-xl border-border bg-background pl-12 pr-5 text-sm text-foreground shadow-none placeholder:text-muted-foreground focus-visible:ring-[#FF4B1A]/30"
                     placeholder="Confirm password"
                     autoComplete="new-password"
                     value={confirmPassword}
@@ -168,7 +168,7 @@ export default function RegisterPage() {
               </div>
 
               {error && (
-                <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-700">
+                <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-700 dark:border-red-900/50 dark:bg-red-950/40 dark:text-red-300">
                   {error}
                 </div>
               )}
@@ -191,7 +191,7 @@ export default function RegisterPage() {
                 )}
               </Button>
 
-              <p className="text-center text-sm text-neutral-500">
+              <p className="text-center text-sm text-muted-foreground">
                 Already have an account?{" "}
                 <Link href="/login" className="font-semibold text-[#FF4B1A] hover:underline">
                   Sign in

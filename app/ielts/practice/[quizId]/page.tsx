@@ -33,16 +33,16 @@ export default function IeltsPracticePage({
 
   if (!access.unlocked) {
     return (
-      <div className="min-h-screen bg-[#f4f7f9] text-slate-800 dark:bg-background dark:text-foreground">
+      <div className="min-h-screen bg-background text-foreground">
         <LandingHeader />
         <main className="mx-auto flex max-w-lg flex-col items-center px-4 pb-20 pt-32 text-center">
           <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#FFE8E0] text-[#FF4B1A] dark:bg-[#FF4B1A]/15">
             <Lock className="h-5 w-5" />
           </span>
-          <h1 className="mt-4 text-2xl font-semibold text-slate-900 dark:text-white">
+          <h1 className="mt-4 text-2xl font-semibold text-foreground">
             This IELTS training is locked
           </h1>
-          <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
+          <p className="mt-2 text-sm leading-6 text-muted-foreground">
             Request access and wait for an admin to accept it, or enter the code they send you.
           </p>
           <Button
@@ -52,7 +52,7 @@ export default function IeltsPracticePage({
           >
             Request access
           </Button>
-          <Link href={backHref} className="mt-4 text-sm font-medium text-slate-500 hover:underline">
+          <Link href={backHref} className="mt-4 text-sm font-medium text-muted-foreground hover:underline">
             {backLabel}
           </Link>
         </main>

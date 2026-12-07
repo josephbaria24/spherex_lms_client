@@ -59,7 +59,7 @@ export function JoinOrgSection({ variant = "default" }: JoinOrgSectionProps) {
   if (hasAnyOrganization(memberships)) {
     return (
       <section className={cn(isGrowStyle ? "grow-card-lime p-6" : shellClass)}>
-        <h2 className="text-xl font-semibold text-[#1c1917] dark:text-foreground">
+        <h2 className="text-xl font-semibold text-foreground">
           Organizations
         </h2>
         <ul className="mt-4 space-y-2">
@@ -68,7 +68,7 @@ export function JoinOrgSection({ variant = "default" }: JoinOrgSectionProps) {
               key={m.id}
               className="flex items-center justify-between rounded-2xl bg-white/60 px-3 py-2 text-sm dark:bg-white/10"
             >
-              <span className="font-medium text-[#1c1917] dark:text-foreground">
+              <span className="font-medium text-foreground">
                 {m.organization.name}
               </span>
               <Badge className="grow-badge">{m.role}</Badge>
@@ -93,10 +93,10 @@ export function JoinOrgSection({ variant = "default" }: JoinOrgSectionProps) {
             : shellClass,
         )}
       >
-        <h2 className="text-xl font-semibold text-[#1c1917] dark:text-foreground">
+        <h2 className="text-xl font-semibold text-foreground">
           {showStudentJoin ? "Join with a code" : "Join an organization"}
         </h2>
-        <p className="mt-1 text-sm text-[#6b5c4f] dark:text-muted-foreground">
+        <p className="mt-1 text-sm text-muted-foreground">
           {showStudentJoin
             ? "Use an organization student code or a course access code from your training provider."
             : "Have a teacher code from your organization? Enter it below to join as an instructor."}
@@ -148,13 +148,13 @@ function CourseUnlockedDialog({
           <DialogTitle className="text-xl">
             {course?.created ? "You're in" : "Already enrolled"}
           </DialogTitle>
-          <DialogDescription className="text-sm leading-relaxed text-[#6b5c4f] dark:text-muted-foreground">
+          <DialogDescription className="text-sm leading-relaxed text-muted-foreground">
             {course ? (
               <>
                 {course.created
                   ? "Your course access code worked. Open "
                   : "You already have access to "}
-                <span className="font-semibold text-[#1c1917] dark:text-foreground">
+                <span className="font-semibold text-foreground">
                   {course.title}
                 </span>
                 {course.created ? " to start learning." : "."}
@@ -227,7 +227,7 @@ export function StudentJoinBanner({
             type="button"
             onClick={dismissBanner}
             aria-label="Hide for a day"
-            className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full text-[#9a6b5c] transition hover:bg-white/80 hover:text-[#1c1917] dark:text-[#FFB09A] dark:hover:bg-white/10 dark:hover:text-white"
+            className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full text-muted-foreground transition hover:bg-white/80 hover:text-foreground dark:text-[#FFB09A] dark:hover:bg-white/10 dark:hover:text-white"
           >
             <X className="h-4 w-4" />
           </button>
@@ -235,7 +235,7 @@ export function StudentJoinBanner({
             <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#FF4B1A]">
               Access code
             </p>
-            <h2 className="mt-0.5 text-sm font-semibold leading-5 text-[#1c1917] dark:text-foreground">
+            <h2 className="mt-0.5 text-sm font-semibold leading-5 text-foreground">
               Join with an org or course code
             </h2>
           </div>
@@ -257,10 +257,10 @@ export function StudentJoinBanner({
   return (
     <>
       <section className="grow-card-lime border border-dashed border-[#a8c97a] p-6 dark:border-lime-500/30">
-        <h2 className="text-lg font-bold text-[#1c1917] dark:text-foreground">
+        <h2 className="text-lg font-bold text-foreground">
           Join with a code
         </h2>
-        <p className="mt-1 text-sm text-[#4a5c3a] dark:text-muted-foreground">
+        <p className="mt-1 text-sm text-muted-foreground">
           Enter an organization student code to unlock free org courses, or a course access code to
           enroll in a specific course.
         </p>

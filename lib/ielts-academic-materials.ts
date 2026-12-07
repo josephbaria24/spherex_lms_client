@@ -327,6 +327,54 @@ export const IELTS_MOCK_PATH_TO_ID: Record<string, string> = Object.fromEntries(
 
 export const IELTS_MOCK_IDS = IELTS_ACADEMIC_MOCKS.map((mock) => mock.id)
 
+const INVENTORY_SKILL_PREFIXES = ["listening", "reading", "writing", "speaking"] as const
+
+/** Deployable mock papers, one id per skill (listening-mock-1, writing-mock-2, …). */
+export const IELTS_INVENTORY_IDS: string[] = IELTS_ACADEMIC_SKILL_GROUPS.flatMap((group) =>
+  group.items.filter((item) => item.mockId).map((item) => item.id),
+)
+
+export function inventoryItemForPracticeTitle(title: string): IeltsSkillMockItem | null {
+  const needle = title.trim().toLowerCase()
+  if (!needle) return null
+  for (const group of IELTS_ACADEMIC_SKILL_GROUPS) {
+    for (const item of group.items) {
+      if (item.practiceTitle?.trim().toLowerCase() === needle) return item
+    }
+  }
+  return null
+}
+
+/**
+ * A deployed shelf entry is live when the session is open and the id is selected.
+ * Legacy day ids (mock-1) still open every skill on that day.
+ * An open session with an empty list keeps the old “all mocks” behavior.
+ */
+export function isDeployedInventoryItem(
+  item: { id: string; mockId: string | null },
+  mockSessionOpen: boolean,
+  openMockIds: string[] | null | undefined,
+): boolean {
+  if (!item.mockId) return false
+  if (!mockSessionOpen) return false
+  if (!openMockIds || openMockIds.length === 0) return true
+  if (openMockIds.includes(item.id)) return true
+  return openMockIds.includes(item.mockId)
+}
+
+/** Turn a saved selection into per-skill ids, expanding legacy day packs. */
+export function expandInventorySelection(openMockIds: string[]): string[] {
+  const selected = new Set(openMockIds)
+  const out: string[] = []
+  for (const group of IELTS_ACADEMIC_SKILL_GROUPS) {
+    for (const item of group.items) {
+      if (!item.mockId) continue
+      if (selected.has(item.id) || selected.has(item.mockId)) out.push(item.id)
+    }
+  }
+  return out
+}
+
 export function isMockOpenForSession(
   mockId: string,
   mockSessionOpen: boolean,
@@ -334,5 +382,22 @@ export function isMockOpenForSession(
 ): boolean {
   if (!mockSessionOpen) return false
   if (!openMockIds || openMockIds.length === 0) return true
-  return openMockIds.includes(mockId)
+  if (openMockIds.includes(mockId)) return true
+  return INVENTORY_SKILL_PREFIXES.some((skill) => openMockIds.includes(`${skill}-${mockId}`))
+}
+
+/** Question papers and listening audio follow the skill that was deployed. */
+export function staticMockAssetOpen(
+  pathname: string,
+  mockSessionOpen: boolean,
+  openMockIds: string[],
+): boolean {
+  const mockId = IELTS_MOCK_PATH_TO_ID[pathname]
+  if (!mockSessionOpen || !mockId) return false
+  if (openMockIds.length === 0) return true
+  if (openMockIds.includes(mockId)) return true
+  const listening = openMockIds.includes(`listening-${mockId}`)
+  const reading = openMockIds.includes(`reading-${mockId}`)
+  if (pathname.endsWith(".mp3")) return listening
+  return listening || reading
 }

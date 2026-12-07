@@ -145,7 +145,7 @@ export function UserSettingsPage() {
       <JoinOrgSection variant="grow" />
 
       <section className="grow-card p-6">
-        <h2 className="text-xl font-semibold text-[#1c1917] dark:text-foreground">
+        <h2 className="text-xl font-semibold text-foreground">
           Profile information
         </h2>
         <form onSubmit={saveProfile} className="mt-5 space-y-4">
@@ -193,14 +193,14 @@ export function UserSettingsPage() {
       </section>
 
       <section className="grow-card-muted p-6">
-        <h2 className="text-xl font-semibold text-[#1c1917] dark:text-foreground">
+        <h2 className="text-xl font-semibold text-foreground">
           Notifications
         </h2>
         <div className="mt-5 space-y-4">
           <div className="flex items-center justify-between gap-4">
             <div className="space-y-0.5">
               <Label>Email notifications</Label>
-              <p className="text-sm text-[#6b5c4f] dark:text-muted-foreground">
+              <p className="text-sm text-muted-foreground">
                 Receive email updates about your courses
               </p>
             </div>
@@ -215,7 +215,7 @@ export function UserSettingsPage() {
           <div className="flex items-center justify-between gap-4">
             <div className="space-y-0.5">
               <Label>Training reminders</Label>
-              <p className="text-sm text-[#6b5c4f] dark:text-muted-foreground">
+              <p className="text-sm text-muted-foreground">
                 Get notified before training sessions
               </p>
             </div>
@@ -230,7 +230,7 @@ export function UserSettingsPage() {
           <div className="flex items-center justify-between gap-4">
             <div className="space-y-0.5">
               <Label>Course updates</Label>
-              <p className="text-sm text-[#6b5c4f] dark:text-muted-foreground">
+              <p className="text-sm text-muted-foreground">
                 Notifications about new course content
               </p>
             </div>

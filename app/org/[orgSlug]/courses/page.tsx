@@ -104,7 +104,7 @@ export default function OrgCoursesPage() {
                           type="button"
                           variant="secondary"
                           size="icon"
-                          className="h-8 w-8 rounded-full bg-white/95 text-neutral-800 shadow-sm hover:bg-white"
+                          className="h-8 w-8 rounded-full bg-white/95 text-foreground shadow-sm hover:bg-white"
                           aria-label={`Course actions for ${course.title}`}
                         >
                           <MoreVertical className="h-4 w-4" />

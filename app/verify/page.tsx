@@ -11,14 +11,14 @@ export default function VerifyCertificatePage() {
   const [serial, setSerial] = useState("")
 
   return (
-    <div className="min-h-screen bg-[#fbfbfb] text-neutral-950 dark:bg-background dark:text-foreground">
+    <div className="min-h-screen bg-background text-foreground">
       <LandingHeader />
       <main className="mx-auto max-w-lg px-4 pb-20 pt-28">
         <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#FF4B1A]">
           PetroAcademy
         </p>
         <h1 className="mt-2 text-3xl font-semibold tracking-tight">Verify a certificate</h1>
-        <p className="mt-2 text-sm leading-6 text-neutral-500 dark:text-muted-foreground">
+        <p className="mt-2 text-sm leading-6 text-muted-foreground">
           Enter the serial number printed on a Petrosphere certificate of completion.
         </p>
         <form

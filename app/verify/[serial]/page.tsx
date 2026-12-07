@@ -57,18 +57,18 @@ export default function VerifySerialPage() {
   }, [serial])
 
   return (
-    <div className="min-h-screen bg-[#fbfbfb] text-neutral-950 dark:bg-background dark:text-foreground">
+    <div className="min-h-screen bg-background text-foreground">
       <LandingHeader />
       <main className="mx-auto max-w-3xl px-4 pb-20 pt-28">
         <Link href="/verify" className="text-sm font-medium text-[#FF4B1A] hover:underline">
           Check another serial
         </Link>
         {loading ? (
-          <p className="mt-6 text-sm text-neutral-500">Looking up {serial}…</p>
+          <p className="mt-6 text-sm text-muted-foreground">Looking up {serial}…</p>
         ) : error || !certificate ? (
           <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-6 dark:border-amber-500/30 dark:bg-amber-950/20">
             <h1 className="text-xl font-semibold">Certificate not found</h1>
-            <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-300">
+            <p className="mt-2 text-sm text-muted-foreground">
               {error ?? "No certificate matches that serial number."}
             </p>
             <p className="mt-2 font-mono text-sm">{serial}</p>
@@ -84,15 +84,15 @@ export default function VerifySerialPage() {
             <p className="mt-1 text-lg font-medium">{certificate.title}</p>
             <dl className="mt-6 grid gap-3 text-sm sm:grid-cols-2">
               <div>
-                <dt className="text-neutral-500">Holder</dt>
+                <dt className="text-muted-foreground">Holder</dt>
                 <dd className="font-semibold">{certificate.holder_name}</dd>
               </div>
               <div>
-                <dt className="text-neutral-500">Serial</dt>
+                <dt className="text-muted-foreground">Serial</dt>
                 <dd className="font-mono font-semibold">{certificate.serial_number}</dd>
               </div>
               <div>
-                <dt className="text-neutral-500">Issued</dt>
+                <dt className="text-muted-foreground">Issued</dt>
                 <dd className="font-semibold">
                   {new Date(certificate.issued_at).toLocaleDateString(undefined, {
                     year: "numeric",
@@ -106,7 +106,7 @@ export default function VerifySerialPage() {
               <div className="mt-6 overflow-x-auto">
                 <table className="w-full min-w-[32rem] text-left text-sm">
                   <thead>
-                    <tr className="border-b border-[#ebe4da] text-xs uppercase tracking-wide text-neutral-500 dark:border-border">
+                    <tr className="border-b border-[#ebe4da] text-xs uppercase tracking-wide text-muted-foreground dark:border-border">
                       <th className="py-2 pr-3 font-medium">Skill</th>
                       <th className="py-2 pr-3 font-medium">Test</th>
                       <th className="py-2 pr-3 font-medium">Score</th>
@@ -128,7 +128,7 @@ export default function VerifySerialPage() {
                 </table>
               </div>
             ) : null}
-            <p className="mt-6 text-sm leading-6 text-neutral-500 dark:text-muted-foreground">
+            <p className="mt-6 text-sm leading-6 text-muted-foreground">
               {certificate.disclaimer}
             </p>
             <Button asChild variant="outline" className="mt-6 rounded-full">

@@ -62,7 +62,7 @@ function CoursePromoCard({ course }: { course: CatalogCourse }) {
       <div className="flex flex-1 flex-col p-2.5 lg:p-4">
         <div className="flex flex-wrap items-center gap-1.5">
           {course.category ? (
-            <span className="rounded-full bg-[#f3ede4] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-[#6b5c4f] dark:bg-muted dark:text-muted-foreground">
+            <span className="rounded-full bg-[#f3ede4] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-muted-foreground dark:bg-muted">
               {course.category}
             </span>
           ) : null}
@@ -76,10 +76,10 @@ function CoursePromoCard({ course }: { course: CatalogCourse }) {
           </span>
         </div>
 
-        <h3 className="mt-1.5 line-clamp-2 text-sm font-bold leading-snug text-[#1c1917] lg:mt-2 lg:text-base dark:text-foreground">
+        <h3 className="mt-1.5 line-clamp-2 text-sm font-bold leading-snug text-foreground lg:mt-2 lg:text-base">
           {course.title}
         </h3>
-        <p className="mt-1 hidden flex-1 text-xs text-[#5c5368] lg:line-clamp-2 dark:text-muted-foreground">
+        <p className="mt-1 hidden flex-1 text-xs text-muted-foreground lg:line-clamp-2">
           {course.description?.trim() ||
             "Start learning with structured lessons from expert organizations."}
         </p>
@@ -183,10 +183,10 @@ export function DashboardCourseCarousel() {
           <p className="text-xs font-semibold uppercase tracking-wide text-[#6b5c7a] dark:text-violet-300/80">
             Discover courses
           </p>
-          <h3 className="mt-2 text-2xl font-bold text-[#1c1917] dark:text-foreground">
+          <h3 className="mt-2 text-2xl font-bold text-foreground">
             Explore what organizations offer
           </h3>
-          <p className="mt-2 max-w-md text-sm text-[#5c5368] dark:text-muted-foreground">
+          <p className="mt-2 max-w-md text-sm text-muted-foreground">
             Browse the catalog and enroll in your next learning path.
           </p>
           <Button

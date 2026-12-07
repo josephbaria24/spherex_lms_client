@@ -70,7 +70,7 @@ export function IeltsTrainingCatalog() {
                 />
                 {unavailable ? (
                   <span className="absolute inset-0 flex items-center justify-center">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-white/95 px-2 py-1 text-[9px] font-semibold text-neutral-500 shadow-sm sm:px-2.5 sm:text-[10px] dark:bg-background/95 dark:text-muted-foreground">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-white/95 px-2 py-1 text-[9px] font-semibold text-muted-foreground shadow-sm sm:px-2.5 sm:text-[10px] dark:bg-background/95">
                       <Ban className="h-3 w-3" />
                       Not available
                     </span>
@@ -83,10 +83,10 @@ export function IeltsTrainingCatalog() {
                 ) : null}
               </span>
               <span className={cn("block space-y-0.5 p-2 sm:space-y-1 sm:p-4", unavailable && "opacity-45")}>
-                <span className="block text-xs font-semibold leading-4 text-neutral-950 sm:text-[15px] sm:leading-snug dark:text-foreground">
+                <span className="block text-xs font-semibold leading-4 text-foreground sm:text-[15px] sm:leading-snug">
                   {item.title}
                 </span>
-                <span className="line-clamp-2 block text-[10px] leading-4 text-neutral-500 sm:text-sm sm:leading-5 dark:text-muted-foreground">
+                <span className="line-clamp-2 block text-[10px] leading-4 text-muted-foreground sm:text-sm sm:leading-5">
                   {item.description}
                 </span>
               </span>
@@ -99,7 +99,7 @@ export function IeltsTrainingCatalog() {
 
       {groups.length > 0 ? (
         <div className="space-y-2 sm:space-y-3">
-          <h3 className="text-sm font-semibold text-[#1c1917] dark:text-foreground">Practice sets</h3>
+          <h3 className="text-sm font-semibold text-foreground">Practice sets</h3>
           <div className="grid min-w-0 grid-cols-2 gap-2 sm:gap-3 xl:grid-cols-3">
             {groups.map((group) => (
               <button
@@ -111,12 +111,12 @@ export function IeltsTrainingCatalog() {
                 )}
               >
                 <span className="flex items-center justify-between gap-2">
-                  <span className="line-clamp-2 text-xs font-semibold leading-4 text-neutral-950 sm:text-[15px] dark:text-foreground">
+                  <span className="line-clamp-2 text-xs font-semibold leading-4 text-foreground sm:text-[15px]">
                     {group.title}
                   </span>
-                  {!access.unlocked ? <Lock className="h-3.5 w-3.5 shrink-0 text-neutral-500" /> : null}
+                  {!access.unlocked ? <Lock className="h-3.5 w-3.5 shrink-0 text-muted-foreground" /> : null}
                 </span>
-                <span className="mt-1 line-clamp-2 block text-[10px] leading-4 text-neutral-500 sm:text-sm dark:text-muted-foreground">
+                <span className="mt-1 line-clamp-2 block text-[10px] leading-4 text-muted-foreground sm:text-sm">
                   {group.description || `${group.quiz_count} practice sets`}
                 </span>
               </button>
