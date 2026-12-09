@@ -221,7 +221,7 @@ export const IELTS_ACADEMIC_SKILL_GROUPS: IeltsSkillMockGroup[] = [
   },
   {
     skill: "Writing",
-    blurb: "Academic writing mock — Task 1 chart and Task 2 essay in one hour.",
+    blurb: "Cambridge IELTS 16 Academic Writing — Task 1 visual and Task 2 essay in one hour.",
     items: [
       {
         id: "writing-mock-1",
@@ -258,10 +258,10 @@ export const IELTS_ACADEMIC_SKILL_GROUPS: IeltsSkillMockGroup[] = [
       {
         id: "writing-mock-5",
         mockId: "mock-5",
-        title: "Mock test 5",
+        title: "Mock test 5 (archived)",
         day: "Day 5",
-        practiceTitle: "IELTS Writing — Mock Test 5",
-        ctaLabel: "Take Writing mock",
+        ctaLabel: "Archived",
+        primaryFile: IELTS_ACADEMIC_KEYS.find((k) => k.id === "writing-examples"),
       },
       {
         id: "writing-examples",
@@ -274,7 +274,7 @@ export const IELTS_ACADEMIC_SKILL_GROUPS: IeltsSkillMockGroup[] = [
   },
   {
     skill: "Speaking",
-    blurb: "Academic speaking mock — Parts 1, 2, and 3 in one sitting.",
+    blurb: "Cambridge IELTS 16 Academic Speaking — Parts 1, 2, and 3 in one sitting.",
     items: [
       {
         id: "speaking-mock-1",
@@ -311,10 +311,9 @@ export const IELTS_ACADEMIC_SKILL_GROUPS: IeltsSkillMockGroup[] = [
       {
         id: "speaking-mock-5",
         mockId: "mock-5",
-        title: "Mock test 5",
+        title: "Mock test 5 (archived)",
         day: "Day 5",
-        practiceTitle: "IELTS Speaking — Mock Test 5",
-        ctaLabel: "Take Speaking mock",
+        ctaLabel: "Archived",
       },
     ],
   },

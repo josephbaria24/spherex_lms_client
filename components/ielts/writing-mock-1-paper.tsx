@@ -1,7 +1,6 @@
 "use client"
 
 import { Textarea } from "@/components/ui/textarea"
-import { WritingDataTable } from "@/components/ielts/writing-data-table"
 import { cn } from "@/lib/utils"
 
 type QuizQuestion = {
@@ -14,7 +13,7 @@ function wordCount(value: string) {
 }
 
 export function isWritingMock1Quiz(title: string, count: number) {
-  return /writing\s*[—-]\s*mock test 1/i.test(title) && count >= 2
+  return /writing\s*[—-]\s*mock test 1(?!\s*\(archived\))/i.test(title) && count >= 2
 }
 
 export function writingMock1Ids(questions: QuizQuestion[]) {
@@ -71,33 +70,29 @@ export function WritingMock1Paper({
 
   return (
     <div className="space-y-10 rounded-xl border border-slate-200 bg-white px-4 py-6 text-slate-800 shadow-sm dark:border-border dark:bg-card dark:text-slate-100 sm:px-8">
-      <section
-        ref={(el) => inputRef(0, el)}
-        className="scroll-mt-56 space-y-4"
-      >
+      <h1 className="text-2xl font-bold uppercase tracking-wide text-[#1a237e] dark:text-indigo-200 sm:text-3xl">
+        Academic Writing Practice Test 1
+      </h1>
+      <p className="text-sm text-slate-500">Cambridge IELTS 16 Academic</p>
+
+      <section ref={(el) => inputRef(0, el)} className="scroll-mt-56 space-y-4">
         <h2 className="text-2xl font-bold uppercase tracking-wide text-[#1a237e] dark:text-indigo-200">
           Writing Task 1
         </h2>
         <p>You should spend about 20 minutes on this task.</p>
-        <p className="italic">
+        <p>
           <strong>
-            The table below shows the percentage of staff who cycled to work at four companies in 2016 and
-            2025.
+            The charts below show the changes in ownership of electrical appliances and amount of time spent
+            doing housework in households in one country between 1920 and 2019.
           </strong>
         </p>
-        <p className="italic">
-          <strong>Write a report for a university lecturer describing the information below.</strong>
-        </p>
-        <p>You should write at least 150 words.</p>
-        <WritingDataTable
-          title="Staff cycling to work (%)"
-          headers={["Company", "2016", "2025"]}
-          rows={[
-            ["Northwind Logistics", "8", "21"],
-            ["Harbor Clinic", "12", "18"],
-            ["Lumen Software", "15", "34"],
-            ["Oak and Co. Retail", "4", "9"],
-          ]}
+        <p>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</p>
+        <p>Write at least 150 words.</p>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/ielts-academic/writing-ielts16/task1-test1.png"
+          alt="Charts showing appliance ownership and housework time, 1920–2019"
+          className="mx-auto w-full max-w-2xl border border-slate-200 bg-white object-contain"
         />
         <TaskBox
           value={answers[task1.id] ?? ""}
@@ -111,18 +106,27 @@ export function WritingMock1Paper({
         ref={(el) => inputRef(1, el)}
         className="scroll-mt-56 space-y-4 border-t border-slate-200 pt-8 dark:border-border"
       >
-        <h2 className="text-2xl font-bold uppercase tracking-wide text-[#1a237e] dark:text-indigo-200">
+        <h2 className="text-xl font-bold uppercase tracking-wide text-[#1a237e] dark:text-indigo-200">
           Writing Task 2
         </h2>
         <p>You should spend about 40 minutes on this task.</p>
+        <p>Write about the following topic:</p>
         <p>
           <strong>
-            Some universities require students to take a part-time job while they are studying. Do the
-            advantages of this requirement outweigh the disadvantages?
+            In some countries, more and more people are becoming interested in finding out about the history of
+            the house or building they live in.
           </strong>
         </p>
-        <p>Give reasons for your answer and include any relevant examples from your own knowledge or experience.</p>
-        <p>You should write at least 250 words.</p>
+        <p>
+          <strong>What are the reasons for this?</strong>
+        </p>
+        <p>
+          <strong>How can people research this?</strong>
+        </p>
+        <p>
+          Give reasons for your answer and include any relevant examples from your own knowledge or experience.
+        </p>
+        <p>Write at least 250 words.</p>
         <TaskBox
           value={answers[task2.id] ?? ""}
           minimum={250}

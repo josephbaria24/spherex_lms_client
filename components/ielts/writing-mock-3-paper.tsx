@@ -1,7 +1,6 @@
 "use client"
 
 import { Textarea } from "@/components/ui/textarea"
-import { WritingDataTable } from "@/components/ielts/writing-data-table"
 import { cn } from "@/lib/utils"
 
 type QuizQuestion = {
@@ -14,7 +13,7 @@ function wordCount(value: string) {
 }
 
 export function isWritingMock3Quiz(title: string, count: number) {
-  return /writing\s*[—-]\s*mock test 3/i.test(title) && count >= 2
+  return /writing\s*[—-]\s*mock test 3(?!\s*\(archived\))/i.test(title) && count >= 2
 }
 
 export function writingMock3Ids(questions: QuizQuestion[]) {
@@ -74,46 +73,26 @@ export function WritingMock3Paper({
       <h1 className="text-2xl font-bold uppercase tracking-wide text-[#1a237e] dark:text-indigo-200 sm:text-3xl">
         Academic Writing Practice Test 3
       </h1>
+      <p className="text-sm text-slate-500">Cambridge IELTS 16 Academic</p>
 
       <section ref={(el) => inputRef(0, el)} className="scroll-mt-56 space-y-4">
-        <h2 className="text-xl font-bold uppercase tracking-wide text-[#1a237e] dark:text-indigo-200">
+        <h2 className="text-2xl font-bold uppercase tracking-wide text-[#1a237e] dark:text-indigo-200">
           Writing Task 1
         </h2>
         <p>You should spend about 20 minutes on this task.</p>
         <p>
           <strong>
-            The tables below show how people in a coastal town travelled to work in 2010 and 2024, and
-            the average journey time for each method.
+            The plans below show the site of an airport now and how it will look after redevelopment next year.
           </strong>
         </p>
-        <p>
-          <strong>Write a report for a university lecturer describing the information below.</strong>
-        </p>
-        <p>You should write at least 150 words.</p>
-        <div className="space-y-6">
-          <WritingDataTable
-            title="Share of commuters (%)"
-            headers={["Transport", "2010", "2024"]}
-            rows={[
-              ["Car", "62", "41"],
-              ["Bus", "18", "22"],
-              ["Train", "11", "24"],
-              ["Bicycle", "5", "9"],
-              ["Walking", "4", "4"],
-            ]}
-          />
-          <WritingDataTable
-            title="Average journey time (minutes)"
-            headers={["Transport", "2010", "2024"]}
-            rows={[
-              ["Car", "34", "41"],
-              ["Bus", "28", "26"],
-              ["Train", "22", "19"],
-              ["Bicycle", "18", "18"],
-              ["Walking", "12", "12"],
-            ]}
-          />
-        </div>
+        <p>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</p>
+        <p>Write at least 150 words.</p>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/ielts-academic/writing-ielts16/task1-test3.png"
+          alt="Airport site plans now and after redevelopment"
+          className="mx-auto w-full max-w-2xl border border-slate-200 bg-white object-contain"
+        />
         <TaskBox
           value={answers[task1.id] ?? ""}
           minimum={150}
@@ -130,13 +109,20 @@ export function WritingMock3Paper({
           Writing Task 2
         </h2>
         <p>You should spend about 40 minutes on this task.</p>
+        <p>Write about the following topic:</p>
         <p>
           <strong>
-            In many countries, people are living longer. What problems does this cause for society, and
-            what can governments and individuals do to address them?
+            Many manufactured food and drink products contain high levels of sugar, which causes many health
+            problems. Sugary products should be made more expensive to encourage people to consume less sugar.
           </strong>
         </p>
-        <p>You should write at least 250 words.</p>
+        <p>
+          <strong>Do you agree or disagree?</strong>
+        </p>
+        <p>
+          Give reasons for your answer and include any relevant examples from your own knowledge or experience.
+        </p>
+        <p>Write at least 250 words.</p>
         <TaskBox
           value={answers[task2.id] ?? ""}
           minimum={250}

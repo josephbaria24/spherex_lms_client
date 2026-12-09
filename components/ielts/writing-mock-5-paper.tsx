@@ -13,7 +13,8 @@ function wordCount(value: string) {
 }
 
 export function isWritingMock5Quiz(title: string, count: number) {
-  return /writing\s*[—-]\s*mock test 5/i.test(title) && count >= 2
+  // Mock 5 was archived when Cambridge IELTS 16 Tests 1–4 replaced productive mocks.
+  return /writing\s*[—-]\s*mock test 5(?!\s*\(archived\))/i.test(title) && count >= 2
 }
 
 export function writingMock5Ids(questions: QuizQuestion[]) {

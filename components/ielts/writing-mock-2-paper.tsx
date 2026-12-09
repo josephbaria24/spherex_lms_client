@@ -1,7 +1,6 @@
 "use client"
 
 import { Textarea } from "@/components/ui/textarea"
-import { WritingDataTable } from "@/components/ielts/writing-data-table"
 import { cn } from "@/lib/utils"
 
 type QuizQuestion = {
@@ -14,7 +13,7 @@ function wordCount(value: string) {
 }
 
 export function isWritingMock2Quiz(title: string, count: number) {
-  return /writing\s*[—-]\s*mock test 2/i.test(title) && count >= 2
+  return /writing\s*[—-]\s*mock test 2(?!\s*\(archived\))/i.test(title) && count >= 2
 }
 
 export function writingMock2Ids(questions: QuizQuestion[]) {
@@ -74,6 +73,7 @@ export function WritingMock2Paper({
       <h1 className="text-2xl font-bold uppercase tracking-wide text-[#1a237e] dark:text-indigo-200 sm:text-3xl">
         Academic Writing Practice Test 2
       </h1>
+      <p className="text-sm text-slate-500">Cambridge IELTS 16 Academic</p>
 
       <section ref={(el) => inputRef(0, el)} className="scroll-mt-56 space-y-4">
         <h2 className="text-2xl font-bold uppercase tracking-wide text-[#1a237e] dark:text-indigo-200">
@@ -81,21 +81,16 @@ export function WritingMock2Paper({
         </h2>
         <p>You should spend about 20 minutes on this task.</p>
         <p>
-          The table below shows the average hours of unpaid community volunteering per week in Riverside
-          County in 2019 and 2024.
+          <strong>The diagram below shows the manufacturing process for making sugar from sugar cane.</strong>
         </p>
-        <p>Write a report for a university lecturer describing the information below.</p>
-        <WritingDataTable
-          title="Average hours of unpaid community volunteering per week, Riverside County"
-          headers={["Age group", "Men 2019", "Women 2019", "Men 2024", "Women 2024"]}
-          rows={[
-            ["16–24", "1.2", "1.4", "0.8", "1.1"],
-            ["25–44", "0.9", "1.1", "1.6", "1.8"],
-            ["45–64", "1.5", "2.0", "2.2", "2.6"],
-            ["65+", "2.4", "2.1", "3.0", "2.7"],
-          ]}
+        <p>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</p>
+        <p>Write at least 150 words.</p>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/ielts-academic/writing-ielts16/task1-test2.png"
+          alt="Diagram of sugar manufacturing from sugar cane"
+          className="mx-auto w-full max-w-2xl border border-slate-200 bg-white object-contain"
         />
-        <p>You should write at least 150 words.</p>
         <TaskBox
           value={answers[task1.id] ?? ""}
           minimum={150}
@@ -112,14 +107,20 @@ export function WritingMock2Paper({
           Writing Task 2
         </h2>
         <p>You should spend about 40 minutes on this task.</p>
+        <p>Write about the following topic:</p>
         <p>
           <strong>
-            Some people think public libraries are no longer necessary because information is available
-            online. Others believe libraries still play an important social role. Discuss both these views
-            and give your own opinion.
+            In their advertising, businesses nowadays usually emphasise that their products are new in some
+            way.
           </strong>
         </p>
-        <p>You should write at least 250 words.</p>
+        <p>
+          <strong>Why is this? Do you think it is a positive or negative development?</strong>
+        </p>
+        <p>
+          Give reasons for your answer and include any relevant examples from your own knowledge or experience.
+        </p>
+        <p>Write at least 250 words.</p>
         <TaskBox
           value={answers[task2.id] ?? ""}
           minimum={250}

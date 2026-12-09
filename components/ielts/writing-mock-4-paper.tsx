@@ -1,7 +1,6 @@
 "use client"
 
 import { Textarea } from "@/components/ui/textarea"
-import { WritingDataTable } from "@/components/ielts/writing-data-table"
 import { cn } from "@/lib/utils"
 
 type QuizQuestion = {
@@ -14,7 +13,7 @@ function wordCount(value: string) {
 }
 
 export function isWritingMock4Quiz(title: string, count: number) {
-  return /writing\s*[—-]\s*mock test 4/i.test(title) && count >= 2
+  return /writing\s*[—-]\s*mock test 4(?!\s*\(archived\))/i.test(title) && count >= 2
 }
 
 export function writingMock4Ids(questions: QuizQuestion[]) {
@@ -74,42 +73,24 @@ export function WritingMock4Paper({
       <h1 className="text-2xl font-bold uppercase tracking-wide text-[#1a237e] dark:text-indigo-200 sm:text-3xl">
         Academic Writing Practice Test 4
       </h1>
+      <p className="text-sm text-slate-500">Cambridge IELTS 16 Academic</p>
 
       <section ref={(el) => inputRef(0, el)} className="scroll-mt-56 space-y-4">
-        <h2 className="text-xl font-bold uppercase tracking-wide text-[#1a237e] dark:text-indigo-200">
+        <h2 className="text-2xl font-bold uppercase tracking-wide text-[#1a237e] dark:text-indigo-200">
           Writing Task 1
         </h2>
         <p>You should spend about 20 minutes on this task.</p>
         <p>
-          <strong>
-            The table below shows visitor numbers at two museums in 2024, and the ticket income of each
-            museum.
-          </strong>
+          <strong>The diagram below shows the process for recycling plastic bottles.</strong>
         </p>
-        <p>
-          <strong>Write a report for a university lecturer describing the information below.</strong>
-        </p>
-        <p>You should write at least 150 words.</p>
-        <div className="space-y-6">
-          <WritingDataTable
-            title="Visitors in 2024 (thousands)"
-            headers={["Visitor type", "River Museum", "Hill Gallery"]}
-            rows={[
-              ["Local residents", "84", "40"],
-              ["School groups", "22", "11"],
-              ["Tourists", "61", "93"],
-              ["Researchers", "7", "4"],
-            ]}
-          />
-          <WritingDataTable
-            title="Ticket income in 2024 (£ millions)"
-            headers={["Museum", "Income"]}
-            rows={[
-              ["River Museum", "2.4"],
-              ["Hill Gallery", "3.1"],
-            ]}
-          />
-        </div>
+        <p>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</p>
+        <p>Write at least 150 words.</p>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/ielts-academic/writing-ielts16/task1-test4.png"
+          alt="Diagram of plastic bottle recycling process"
+          className="mx-auto w-full max-w-2xl border border-slate-200 bg-white object-contain"
+        />
         <TaskBox
           value={answers[task1.id] ?? ""}
           minimum={150}
@@ -126,13 +107,20 @@ export function WritingMock4Paper({
           Writing Task 2
         </h2>
         <p>You should spend about 40 minutes on this task.</p>
+        <p>Write about the following topic:</p>
         <p>
           <strong>
-            Some parents give their children a weekly allowance. Others believe children should earn
-            money by doing household tasks. Discuss both these views and give your own opinion.
+            In the future all cars, buses and trucks will be driverless. The only people travelling inside
+            these vehicles will be passengers.
           </strong>
         </p>
-        <p>You should write at least 250 words.</p>
+        <p>
+          <strong>Do you think the advantages of driverless vehicles outweigh the disadvantages?</strong>
+        </p>
+        <p>
+          Give reasons for your answer and include any relevant examples from your own knowledge or experience.
+        </p>
+        <p>Write at least 250 words.</p>
         <TaskBox
           value={answers[task2.id] ?? ""}
           minimum={250}
